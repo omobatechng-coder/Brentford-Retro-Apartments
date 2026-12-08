@@ -5,7 +5,7 @@ $bankAcc    = Settings::get('bank_account_number');
 $bankHolder = Settings::get('bank_account_name', $hotelName);
 ?>
 <section class="breadcrumb-section">
-  <div class="breadcrumb-bg"><?= MediaManager::pictureTag(1, 'Reservation Confirmation', '', false) ?></div>
+  <div class="breadcrumb-bg"><?= MediaManager::pictureTag(8, 'Reservation Confirmation', '', false) ?></div>
   <div class="breadcrumb-scrim"></div>
   <div class="container breadcrumb-inner">
     <h1>Reservation Received</h1>

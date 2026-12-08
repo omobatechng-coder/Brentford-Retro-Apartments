@@ -211,6 +211,36 @@ function render_public(string $viewFile, array $data = []): never
 // --- Public Page Routing ---
 if ($route === '' || $route === 'home') {
     $heroSlides = Database::fetchAll('SELECT * FROM hero_slides WHERE is_active = 1 ORDER BY sort_order ASC, id ASC');
+    $heroBackgrounds = [];
+    $seenHeroMedia = [];
+    foreach ($heroSlides as $hs) {
+        $mid = (int)$hs['media_id'];
+        if ($mid > 0 && empty($seenHeroMedia[$mid])) {
+            $seenHeroMedia[$mid] = true;
+            $heroBackgrounds[] = [
+                'media_id' => $mid,
+                'alt'      => (string)($hs['headline'] ?: 'Brentford Retro Apartments'),
+            ];
+        }
+    }
+    // Dynamically include every additional uploaded real photo so uploading more photos automatically enriches the Hero rotation
+    $extraHeroMedia = Database::fetchAll(
+        "SELECT id, title, alt_text FROM media_library
+         WHERE is_visible = 1
+           AND section_tag IN ('hero', 'rooms', 'cafe', 'reception', 'gallery', 'general')
+         ORDER BY sort_order ASC, id ASC"
+    );
+    foreach ($extraHeroMedia as $em) {
+        $mid = (int)$em['id'];
+        if (empty($seenHeroMedia[$mid])) {
+            $seenHeroMedia[$mid] = true;
+            $heroBackgrounds[] = [
+                'media_id' => $mid,
+                'alt'      => (string)($em['alt_text'] ?: $em['title'] ?: 'Brentford Retro Apartments'),
+            ];
+        }
+    }
+
     $sections   = Database::fetchAll('SELECT * FROM homepage_sections WHERE is_published = 1 ORDER BY sort_order ASC, id ASC');
     $rooms      = Database::fetchAll('SELECT * FROM room_categories WHERE is_published = 1 ORDER BY sort_order ASC, id ASC');
     $amenities  = Database::fetchAll('SELECT * FROM amenities WHERE is_active = 1 ORDER BY sort_order ASC, id ASC');
@@ -222,13 +252,14 @@ if ($route === '' || $route === 'home') {
     );
 
     render_public('home.php', [
-        'pageKey'    => 'home',
-        'seo'        => Settings::seo('home'),
-        'heroSlides' => $heroSlides,
-        'sections'   => $sections,
-        'rooms'      => $rooms,
-        'amenities'  => $amenities,
-        'gallery'    => $gallery,
+        'pageKey'         => 'home',
+        'seo'             => Settings::seo('home'),
+        'heroSlides'      => $heroSlides,
+        'heroBackgrounds' => $heroBackgrounds,
+        'sections'        => $sections,
+        'rooms'           => $rooms,
+        'amenities'       => $amenities,
+        'gallery'         => $gallery,
     ]);
 }
 

@@ -1,7 +1,7 @@
 <?php
 $hotelName   = Settings::get('hotel_name', 'Brentford Retro Apartments');
 $heroId      = (int)($page['hero_media_id'] ?? Settings::get('about_media_id', '8'));
-$aboutPhoto2 = (int)Settings::get('about_secondary_media_id', '2');
+$aboutPhoto2 = (int)Settings::get('about_secondary_media_id', '3');
 ?>
 <section class="breadcrumb-section">
   <div class="breadcrumb-bg"><?= MediaManager::pictureTag($heroId, $hotelName, '', false) ?></div>

@@ -1,5 +1,5 @@
 <section class="breadcrumb-section">
-  <div class="breadcrumb-bg"><?= MediaManager::pictureTag(2, 'Suites at Brentford Retro Apartments', '', false) ?></div>
+  <div class="breadcrumb-bg"><?= MediaManager::pictureTag(3, 'Suites at Brentford Retro Apartments', '', false) ?></div>
   <div class="breadcrumb-scrim"></div>
   <div class="container breadcrumb-inner">
     <h1>Our Signature Suites</h1>

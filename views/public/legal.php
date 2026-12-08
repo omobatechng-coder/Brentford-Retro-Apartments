@@ -1,5 +1,5 @@
 <section class="breadcrumb-section">
-  <div class="breadcrumb-bg"><?= MediaManager::pictureTag(1, $page['title'] ?? 'Policy', '', false) ?></div>
+  <div class="breadcrumb-bg"><?= MediaManager::pictureTag(8, $page['title'] ?? 'Policy', '', false) ?></div>
   <div class="breadcrumb-scrim"></div>
   <div class="container breadcrumb-inner">
     <h1><?= e($page['title'] ?? 'Hotel Policy') ?></h1>

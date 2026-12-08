@@ -34,7 +34,7 @@
     drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
   }
 
-  // Hero Image + Text Slider (Sona Pill/Dot Indicators)
+  // Hero Image + Text Slider (Dynamically Interchanges Across All Uploaded Real Photos)
   const bgSlides = Array.from(document.querySelectorAll('.hero-slide'));
   const textSlides = Array.from(document.querySelectorAll('.hero-text-slide'));
   const dots = Array.from(document.querySelectorAll('.hero-dot'));
@@ -42,19 +42,19 @@
     let idx = 0;
     const activate = (next) => {
       bgSlides[idx].classList.remove('active');
-      if (textSlides[idx]) textSlides[idx].classList.remove('active');
+      if (textSlides.length) textSlides[idx % textSlides.length].classList.remove('active');
       if (dots[idx]) dots[idx].classList.remove('active');
       idx = (next + bgSlides.length) % bgSlides.length;
       bgSlides[idx].classList.add('active');
-      if (textSlides[idx]) textSlides[idx].classList.add('active');
+      if (textSlides.length) textSlides[idx % textSlides.length].classList.add('active');
       if (dots[idx]) dots[idx].classList.add('active');
     };
-    let timer = setInterval(() => activate(idx + 1), 6500);
+    let timer = setInterval(() => activate(idx + 1), 5000);
     dots.forEach((d, i) => {
       d.addEventListener('click', () => {
         clearInterval(timer);
         activate(i);
-        timer = setInterval(() => activate(idx + 1), 6500);
+        timer = setInterval(() => activate(idx + 1), 5000);
       });
     });
   }

@@ -14,7 +14,7 @@ if (!$firstValidId) {
 }
 ?>
 <section class="breadcrumb-section">
-  <div class="breadcrumb-bg"><?= MediaManager::pictureTag(1, 'Reservations at Brentford Retro Apartments', '', false) ?></div>
+  <div class="breadcrumb-bg"><?= MediaManager::pictureTag(8, 'Reservations at Brentford Retro Apartments', '', false) ?></div>
   <div class="breadcrumb-scrim"></div>
   <div class="container breadcrumb-inner">
     <h1>Reserve Your Stay</h1>

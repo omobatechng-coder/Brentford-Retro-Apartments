@@ -1,5 +1,5 @@
 <section class="breadcrumb-section">
-  <div class="breadcrumb-bg"><?= MediaManager::pictureTag(5, 'Photo Gallery', '', false) ?></div>
+  <div class="breadcrumb-bg"><?= MediaManager::pictureTag(13, 'Photo Gallery', '', false) ?></div>
   <div class="breadcrumb-scrim"></div>
   <div class="container breadcrumb-inner">
     <h1>Photo Gallery</h1>

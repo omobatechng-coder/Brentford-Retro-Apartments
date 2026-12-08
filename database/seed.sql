@@ -17,22 +17,22 @@ ON DUPLICATE KEY UPDATE name = VALUES(name), permissions_json = VALUES(permissio
 
 -- 2. CENTRAL MEDIA LIBRARY (Managed photography: all replaceable/reorderable in Admin)
 INSERT INTO media_library (id, filename, webp_filename, thumb_filename, original_name, mime_type, file_size, width, height, title, alt_text, section_tag, focal_x, focal_y, is_visible, sort_order) VALUES
-(1, 'hero-lobby.jpg', 'hero-lobby.webp', 'thumb_hero-lobby.jpg', 'hero-lobby.jpg', 'image/jpeg', 194500, 1600, 900, 'Brentford Grand Lobby', 'Warm walnut wood and burgundy velvet reception lobby at Brentford Retro Apartments, Kaduna', 'hero', 50, 50, 1, 1),
-(2, 'hero-suite.jpg', 'hero-suite.webp', 'thumb_hero-suite.jpg', 'hero-suite.jpg', 'image/jpeg', 185000, 1600, 900, 'Vintage Elegance Signature Suite', 'Sunlit classic suite interior at Brentford Retro Apartments, Ungwan Rimi, Kaduna', 'hero', 50, 50, 1, 2),
-(3, 'room-studio.jpg', 'room-studio.webp', 'thumb_room-studio.jpg', 'room-studio.jpg', 'image/jpeg', 69530, 1024, 571, 'Studio Room Bedroom', 'Studio Room at Brentford Retro Apartments featuring queen bed, warm wood headboard, bedside reading lamps and en-suite bathroom', 'rooms', 50, 50, 1, 3),
-(4, 'room-executive.jpg', 'room-executive.webp', 'thumb_room-executive.jpg', 'room-executive.jpg', 'image/jpeg', 164000, 1400, 1050, 'Executive Suite', 'Executive Suite at Brentford Retro Apartments featuring king bed, sitting area and executive work desk', 'rooms', 50, 50, 1, 4),
-(5, 'room-vip.jpg', 'room-vip.webp', 'thumb_room-vip.jpg', 'room-vip.jpg', 'image/jpeg', 200000, 1400, 1050, 'VIP Suite', 'VIP Suite at Brentford Retro Apartments with private lounge and luxury bath access', 'rooms', 50, 50, 1, 5),
-(6, 'room-presidential.jpg', 'room-presidential.webp', 'thumb_room-presidential.jpg', 'room-presidential.jpg', 'image/jpeg', 245000, 1400, 1050, 'Presidential Suite', 'Presidential Suite at Brentford Retro Apartments with sprawling lounge and classic elegance', 'rooms', 50, 50, 1, 6),
-(7, 'cafe-lounge.jpg', 'cafe-lounge.webp', 'thumb_cafe-lounge.jpg', 'cafe-lounge.jpg', 'image/jpeg', 95390, 1024, 571, 'Brentford In-House Cafe Interior', 'In-house cafe interior with warm wood paneling, display shelving, and brass dining tables at Brentford Retro Apartments', 'cafe', 50, 50, 1, 7),
-(8, 'reception-desk.jpg', 'reception-desk.webp', 'thumb_reception-desk.jpg', 'reception-desk.jpg', 'image/jpeg', 74458, 778, 584, 'Front Desk & Reception', 'Modern reception desk with warm wood slat feature wall, ambient circular lighting, and marble floors at Brentford Retro Apartments, Kaduna', 'reception', 50, 50, 1, 8),
-(9, 'luxury-bath.jpg', 'luxury-bath.webp', 'thumb_luxury-bath.jpg', 'luxury-bath.jpg', 'image/jpeg', 171000, 1400, 1050, 'En-Suite Luxury Bathroom', 'En-suite marble bathroom with rain shower and soaking bath at Brentford Retro Apartments', 'bathrooms', 50, 50, 1, 9),
+(1, 'hero-lobby.jpg', 'hero-lobby.webp', 'thumb_hero-lobby.jpg', 'hero-lobby.jpg', 'image/jpeg', 194500, 1600, 900, 'Archived Placeholder Lobby', 'Archived placeholder image', 'archived', 50, 50, 0, 99),
+(2, 'hero-suite.jpg', 'hero-suite.webp', 'thumb_hero-suite.jpg', 'hero-suite.jpg', 'image/jpeg', 185000, 1600, 900, 'Archived Placeholder Suite', 'Archived placeholder image', 'archived', 50, 50, 0, 99),
+(3, 'room-studio.jpg', 'room-studio.webp', 'thumb_room-studio.jpg', 'room-studio.jpg', 'image/jpeg', 69530, 1024, 571, 'Studio Room Bedroom', 'Studio Room at Brentford Retro Apartments featuring queen bed, warm wood headboard, bedside reading lamps and en-suite bathroom', 'rooms', 50, 50, 1, 1),
+(4, 'room-executive.jpg', 'room-executive.webp', 'thumb_room-executive.jpg', 'room-executive.jpg', 'image/jpeg', 164000, 1400, 1050, 'Executive Suite', 'Executive Suite at Brentford Retro Apartments featuring king bed, sitting area and executive work desk', 'rooms_pending', 50, 50, 1, 20),
+(5, 'room-vip.jpg', 'room-vip.webp', 'thumb_room-vip.jpg', 'room-vip.jpg', 'image/jpeg', 200000, 1400, 1050, 'VIP Suite', 'VIP Suite at Brentford Retro Apartments with private lounge and luxury bath access', 'rooms_pending', 50, 50, 1, 21),
+(6, 'room-presidential.jpg', 'room-presidential.webp', 'thumb_room-presidential.jpg', 'room-presidential.jpg', 'image/jpeg', 245000, 1400, 1050, 'Presidential Suite', 'Presidential Suite at Brentford Retro Apartments with sprawling lounge and classic elegance', 'rooms_pending', 50, 50, 1, 22),
+(7, 'cafe-lounge.jpg', 'cafe-lounge.webp', 'thumb_cafe-lounge.jpg', 'cafe-lounge.jpg', 'image/jpeg', 95390, 1024, 571, 'Brentford In-House Cafe Interior', 'In-house cafe interior with warm wood paneling, display shelving, and brass dining tables at Brentford Retro Apartments', 'cafe', 50, 50, 1, 2),
+(8, 'reception-desk.jpg', 'reception-desk.webp', 'thumb_reception-desk.jpg', 'reception-desk.jpg', 'image/jpeg', 74458, 778, 584, 'Front Desk & Reception', 'Modern reception desk with warm wood slat feature wall, ambient circular lighting, and marble floors at Brentford Retro Apartments, Kaduna', 'reception', 50, 50, 1, 3),
+(9, 'luxury-bath.jpg', 'luxury-bath.webp', 'thumb_luxury-bath.jpg', 'luxury-bath.jpg', 'image/jpeg', 171000, 1400, 1050, 'Archived Placeholder Bath', 'Archived placeholder image', 'archived', 50, 50, 0, 99),
 (10, 'brentford-crest.jpg', 'brentford-crest.webp', 'thumb_brentford-crest.jpg', 'brentford-official-logo.jpg', 'image/jpeg', 13015, 442, 331, 'Brentford Official Logo', 'Brentford Retro Apartments official gold brand logo', 'brand', 50, 50, 1, 10),
-(11, 'cafe-seating.jpg', 'cafe-seating.webp', 'thumb_cafe-seating.jpg', 'cafe-seating.jpg', 'image/jpeg', 93776, 1024, 571, 'Brentford Cafe Dining Tables', 'Warm leather armchairs and brass-base dining tables inside Brentford Cafe, Ungwan Rimi, Kaduna', 'cafe', 50, 50, 1, 11),
-(12, 'cafe-banquette.jpg', 'cafe-banquette.webp', 'thumb_cafe-banquette.jpg', 'cafe-banquette.jpg', 'image/jpeg', 84528, 1024, 571, 'Brentford Cafe Lounge Booths', 'Comfortable leather banquette seating inside Brentford Retro Apartments Cafe and Lounge', 'cafe', 50, 50, 1, 12),
-(13, 'room-studio-lounge.jpg', 'room-studio-lounge.webp', 'thumb_room-studio-lounge.jpg', 'room-studio-lounge.jpg', 'image/jpeg', 61552, 1024, 571, 'Studio Room Sitting Area & Smart TV', 'Studio Room lounge corner with plush beige armchairs, nested wooden tables and wall-mounted Smart TV at Brentford Retro Apartments', 'rooms', 50, 50, 1, 13),
-(14, 'room-studio-seating.jpg', 'room-studio-seating.webp', 'thumb_room-studio-seating.jpg', 'room-studio-seating.jpg', 'image/jpeg', 63011, 1024, 571, 'Studio Room Lounge & Sofa Seating', 'Studio Room spacious seating area with twin velvet armchairs, sofa and Smart TV at Brentford Retro Apartments', 'rooms', 50, 50, 1, 14),
-(15, 'room-studio-kitchenette.jpg', 'room-studio-kitchenette.webp', 'thumb_room-studio-kitchenette.jpg', 'room-studio-kitchenette.jpg', 'image/jpeg', 46083, 1024, 571, 'Studio Room Private Kitchenette', 'Studio Room private kitchenette with marble countertop, sink, microwave and electric kettle at Brentford Retro Apartments', 'rooms', 50, 50, 1, 15)
-ON DUPLICATE KEY UPDATE title = VALUES(title), alt_text = VALUES(alt_text), width = VALUES(width), height = VALUES(height), file_size = VALUES(file_size);
+(11, 'cafe-seating.jpg', 'cafe-seating.webp', 'thumb_cafe-seating.jpg', 'cafe-seating.jpg', 'image/jpeg', 93776, 1024, 571, 'Brentford Cafe Dining Tables', 'Warm leather armchairs and brass-base dining tables inside Brentford Cafe, Ungwan Rimi, Kaduna', 'cafe', 50, 50, 1, 5),
+(12, 'cafe-banquette.jpg', 'cafe-banquette.webp', 'thumb_cafe-banquette.jpg', 'cafe-banquette.jpg', 'image/jpeg', 84528, 1024, 571, 'Brentford Cafe Lounge Booths', 'Comfortable leather banquette seating inside Brentford Retro Apartments Cafe and Lounge', 'cafe', 50, 50, 1, 6),
+(13, 'room-studio-lounge.jpg', 'room-studio-lounge.webp', 'thumb_room-studio-lounge.jpg', 'room-studio-lounge.jpg', 'image/jpeg', 61552, 1024, 571, 'Studio Room Sitting Area & Smart TV', 'Studio Room lounge corner with plush beige armchairs, nested wooden tables and wall-mounted Smart TV at Brentford Retro Apartments', 'rooms', 50, 50, 1, 4),
+(14, 'room-studio-seating.jpg', 'room-studio-seating.webp', 'thumb_room-studio-seating.jpg', 'room-studio-seating.jpg', 'image/jpeg', 63011, 1024, 571, 'Studio Room Lounge & Sofa Seating', 'Studio Room spacious seating area with twin velvet armchairs, sofa and Smart TV at Brentford Retro Apartments', 'rooms', 50, 50, 1, 7),
+(15, 'room-studio-kitchenette.jpg', 'room-studio-kitchenette.webp', 'thumb_room-studio-kitchenette.jpg', 'room-studio-kitchenette.jpg', 'image/jpeg', 46083, 1024, 571, 'Studio Room Private Kitchenette', 'Studio Room private kitchenette with marble countertop, sink, microwave and electric kettle at Brentford Retro Apartments', 'rooms', 50, 50, 1, 8)
+ON DUPLICATE KEY UPDATE title = VALUES(title), alt_text = VALUES(alt_text), section_tag = VALUES(section_tag), is_visible = VALUES(is_visible), width = VALUES(width), height = VALUES(height), file_size = VALUES(file_size), sort_order = VALUES(sort_order);
 
 -- 3. SITE SETTINGS (Migrated directly from preview NEW.html; 100% Admin Editable)
 INSERT INTO site_settings (setting_key, setting_group, setting_value, is_secret) VALUES
@@ -59,7 +59,7 @@ INSERT INTO site_settings (setting_key, setting_group, setting_value, is_secret)
 ('default_booking_approval', 'operations', 'admin_approval', 0),
 ('logo_media_id', 'brand', '10', 0),
 ('about_media_id', 'brand', '8', 0),
-('about_secondary_media_id', 'brand', '2', 0),
+('about_secondary_media_id', 'brand', '3', 0),
 ('cafe_hero_media_id', 'cafe', '7', 0),
 ('cafe_hours', 'cafe', 'Daily Service (Continental Breakfast, Coffee & Light Meals)', 0),
 ('cafe_intro', 'cafe', 'In-house cafe serving continental breakfast, coffee and light meals daily.', 0),
@@ -110,11 +110,13 @@ INSERT INTO site_settings (setting_key, setting_group, setting_value, is_secret)
 ('session_timeout_minutes', 'security', '60', 0)
 ON DUPLICATE KEY UPDATE setting_group = VALUES(setting_group);
 
--- 4. HERO SLIDES (Exact migrated copy from preview NEW.html; zero em dashes; 100% Admin Editable)
+-- 4. HERO SLIDES (100% Real Uploaded Brentford Photography; auto-expands with every newly uploaded photo)
 INSERT INTO hero_slides (id, eyebrow, headline, subheadline, cta_primary_text, cta_primary_url, cta_secondary_text, cta_secondary_url, media_id, overlay_opacity, is_active, sort_order) VALUES
-(1, 'Est. Kaduna | Vintage Elegance, Modern Comfort', 'Where Classic Charm Meets Executive Luxury', 'Brentford Retro Apartments blends timeless design and vintage elegance with the finest modern amenities. Your distinguished home in the heart of Ungwan Rimi, Kaduna.', 'Explore Our Suites', '/rooms', 'Reserve Your Stay', '/reservations', 1, 0.45, 1, 1),
-(2, 'House 1, Queen Amina Road, Ungwan Rimi', 'Old-World Warmth, New-World Comfort', 'Classic design, rich tones, ornate detailing, and executive-grade amenities in the serene neighbourhood of Ungwan Rimi, Kaduna.', 'Discover Our Suites', '/rooms', 'View Photo Gallery', '/gallery', 2, 0.42, 1, 2)
-ON DUPLICATE KEY UPDATE headline = VALUES(headline), eyebrow = VALUES(eyebrow), subheadline = VALUES(subheadline);
+(1, 'Est. Kaduna | Vintage Elegance, Modern Comfort', 'Where Classic Charm Meets Executive Luxury', 'Brentford Retro Apartments blends timeless design and vintage elegance with the finest modern amenities. Your distinguished home in the heart of Ungwan Rimi, Kaduna.', 'Explore Our Suites', '/rooms', 'Reserve Your Stay', '/reservations', 3, 0.45, 1, 1),
+(2, 'House 1, Queen Amina Road, Ungwan Rimi', 'Old-World Warmth, New-World Comfort', 'Enjoy continental breakfast, freshly brewed coffee, and light meals inside our serene in-house Cafe and Lounge in Ungwan Rimi, Kaduna.', 'Explore Cafe & Lounge', '/cafe', 'Reserve Your Stay', '/reservations', 7, 0.42, 1, 2),
+(3, 'Executive Comfort in Kaduna', 'A Retro Soul, A Modern Heart', 'Thoughtfully furnished suites with private lounge seating, Smart TV, high-speed Wi-Fi, full air conditioning, and uninterrupted power backup.', 'View Signature Suites', '/rooms', 'View Photo Gallery', '/gallery', 13, 0.44, 1, 3),
+(4, '24/7 Reception & Concierge', 'Your Distinguished Home in Kaduna', 'Arrive anytime to warm, attentive hospitality, fenced on-site parking, and seamless WhatsApp reservation support.', 'Book Your Stay', '/reservations', 'Our Story', '/about', 8, 0.44, 1, 4)
+ON DUPLICATE KEY UPDATE headline = VALUES(headline), eyebrow = VALUES(eyebrow), subheadline = VALUES(subheadline), media_id = VALUES(media_id);
 
 -- 5. HOMEPAGE SECTIONS (Allows Admin to reorder, edit headings, hide/publish, or add custom sections)
 INSERT IGNORE INTO homepage_sections (id, section_key, section_type, eyebrow, heading, subheading, cta_text, cta_url, is_published, sort_order) VALUES
@@ -179,12 +181,12 @@ INSERT IGNORE INTO physical_rooms (id, category_id, room_number, floor_label, st
 -- 7. EXACT 7 AMENITIES FROM preview NEW.html
 INSERT IGNORE INTO amenities (id, name, icon_key, short_description, full_description, media_id, is_featured, is_verified, is_active, sort_order) VALUES
 (1, '24/7 Front Desk', 'concierge', 'Round-the-clock reception and concierge assistance.', 'Round-the-clock reception and concierge assistance at House 1, Queen Amina Road, Ungwan Rimi, Kaduna.', 8, 1, 0, 1, 1),
-(2, 'High-Speed Wi-Fi', 'wifi', 'Fast, secure internet across all rooms and lounges.', 'Fast, secure wireless internet available across all suites, workspaces, and lounges.', 4, 1, 1, 1, 2),
+(2, 'High-Speed Wi-Fi', 'wifi', 'Fast, secure internet across all rooms and lounges.', 'Fast, secure wireless internet available across all suites, workspaces, and lounges.', 13, 1, 1, 1, 2),
 (3, 'Cafe', 'cafe', 'In-house cafe serving continental breakfast, coffee and light meals daily.', 'In-house cafe serving continental breakfast, freshly brewed coffee and light meals daily.', 7, 1, 0, 1, 3),
-(4, 'Full Air Conditioning', 'climate', 'Individually controlled climate in every suite.', 'Individually controlled air conditioning across every suite and private lounge.', 2, 1, 1, 1, 4),
+(4, 'Full Air Conditioning', 'climate', 'Individually controlled climate in every suite.', 'Individually controlled air conditioning across every suite and private lounge.', 3, 1, 1, 1, 4),
 (5, 'Secure Parking', 'parking', 'Fenced, guarded on-site parking for all guests.', 'Fenced, guarded on-site parking within our Ungwan Rimi premises for all resident guests.', 8, 1, 1, 1, 5),
-(6, 'Housekeeping', 'housekeeping', 'Daily cleaning with crisp linens and vintage touches.', 'Daily cleaning with crisp linens, attentive servicing, and vintage hospitality touches.', 3, 1, 1, 1, 6),
-(7, 'Power Backup', 'power', 'Uninterrupted electricity, day and night.', 'Uninterrupted electricity day and night so every modern comfort remains available.', 1, 1, 1, 1, 7);
+(6, 'Housekeeping', 'housekeeping', 'Daily cleaning with crisp linens and vintage touches.', 'Daily cleaning with crisp linens, attentive servicing, and vintage hospitality touches.', 14, 1, 1, 1, 6),
+(7, 'Power Backup', 'power', 'Uninterrupted electricity, day and night.', 'Uninterrupted electricity day and night so every modern comfort remains available.', 11, 1, 1, 1, 7);
 
 -- 8. CAFE CATEGORIES (Ready for management to add verified menu items & prices in Admin)
 INSERT IGNORE INTO cafe_categories (id, name, description, sort_order, is_active) VALUES
@@ -192,7 +194,7 @@ INSERT IGNORE INTO cafe_categories (id, name, description, sort_order, is_active
 (2, 'Coffee & Hot Beverages', 'Freshly brewed coffee and tea selections.', 2, 1),
 (3, 'Light Meals & Refreshments', 'Daily light meals and lounge refreshments.', 3, 1);
 
--- 9. GALLERY ITEMS (Managed through Media Library)
+-- 9. GALLERY ITEMS (100% Real Uploaded Brentford Photography; managed in Admin)
 INSERT IGNORE INTO gallery_items (id, media_id, category, caption, is_featured, is_visible, sort_order) VALUES
 (1, 8, 'lobby_reception', 'Reception and Front Desk at House 1, Queen Amina Road', 1, 1, 1),
 (2, 3, 'suites', 'Studio Room: Queen Bed, Wood Headboard and En-Suite Bath', 1, 1, 2),
@@ -201,11 +203,7 @@ INSERT IGNORE INTO gallery_items (id, media_id, category, caption, is_featured, 
 (5, 11, 'cafe_lounge', 'Brentford Cafe: Brass Pedestal Tables and Leather Armchairs', 1, 1, 5),
 (6, 12, 'cafe_lounge', 'Brentford Cafe: Cozy Leather Banquette Seating', 0, 1, 6),
 (7, 14, 'suites', 'Studio Room: Spacious Twin-Armchair and Sofa Seating', 0, 1, 7),
-(8, 15, 'suites', 'Studio Room: Private Kitchenette with Microwave and Kettle', 0, 1, 8),
-(9, 4, 'suites', 'Executive Suite: Mid-Century Elegance and Work Lounge', 0, 1, 9),
-(10, 5, 'suites', 'VIP Suite: Private Lounge and Distinguished Comfort', 0, 1, 10),
-(11, 6, 'suites', 'Presidential Suite: Grand Lounge and Executive Luxury', 0, 1, 11),
-(12, 9, 'bathrooms', 'En-Suite Bathroom: Classic Marble and Rain Shower', 0, 1, 12);
+(8, 15, 'suites', 'Studio Room: Private Kitchenette with Microwave and Kettle', 0, 1, 8);
 
 -- 11. WEBSITE CMS PAGES
 INSERT IGNORE INTO website_pages (slug, title, subtitle, hero_media_id, body_html, is_published) VALUES
@@ -215,7 +213,7 @@ INSERT IGNORE INTO website_pages (slug, title, subtitle, hero_media_id, body_htm
 <blockquote>"Old-world warmth, new-world comfort. Brentford is not just a place to stay. It is a place to remember."</blockquote>
 <p><em>The Brentford Experience</em></p>', 1),
 
-('privacy-policy', 'Privacy Policy & Data Protection', 'Aligned with the Nigeria Data Protection Act (NDPA) 2023', 1,
+('privacy-policy', 'Privacy Policy & Data Protection', 'Aligned with the Nigeria Data Protection Act (NDPA) 2023', 8,
 '<h2>1. Our Commitment to Your Privacy</h2>
 <p>Brentford Retro Apartments, located at House 1, Queen Amina Road, Ungwan Rimi, Kaduna State, Nigeria, processes personal data in accordance with the <strong>Nigeria Data Protection Act (NDPA) 2023</strong>.</p>
 <h2>2. Information We Collect</h2>
@@ -231,7 +229,7 @@ INSERT IGNORE INTO website_pages (slug, title, subtitle, hero_media_id, body_htm
 <h2>5. Cookies</h2>
 <p>Essential cookies are used for secure form protection (CSRF) and session handling. Optional analytics cookies are controlled through our privacy consent banner.</p>', 1),
 
-('terms', 'Booking Terms & Conditions', 'Reservation and Stay Policies for Brentford Retro Apartments, Kaduna', 1,
+('terms', 'Booking Terms & Conditions', 'Reservation and Stay Policies for Brentford Retro Apartments, Kaduna', 8,
 '<h2>1. Reservations & Confirmation</h2>
 <p>Every reservation submitted on our website generates an official Booking Reference (e.g., BRA-2026-0001) stored in our reservation database. Bookings are confirmed by management upon room availability check and payment verification.</p>
 <h2>2. Check-In & Check-Out</h2>
@@ -263,16 +261,14 @@ INSERT IGNORE INTO whatsapp_templates (template_key, title, meta_template_name, 
 
 -- 13. SEO METADATA FOR ALL PUBLIC PAGES (Zero em dashes)
 INSERT IGNORE INTO seo_metadata (page_key, meta_title, meta_description, canonical_path, og_title, og_description, og_media_id, robots_directive, schema_type) VALUES
-('home', 'Brentford Retro Apartments | Boutique Hotel & Serviced Apartments in Ungwan Rimi, Kaduna', 'Brentford Retro Apartments combines classic design and vintage elegance with executive modern amenities at House 1, Queen Amina Road, Ungwan Rimi, Kaduna State.', '/', 'Brentford Retro Apartments | Kaduna', 'Where Classic Charm Meets Executive Luxury in Ungwan Rimi, Kaduna.', 1, 'index, follow', 'Hotel'),
-('about', 'About Us | Brentford Retro Apartments Kaduna', 'Discover Brentford Retro Apartments at House 1, Queen Amina Road, Ungwan Rimi, Kaduna. Old-world warmth meets new-world executive comfort.', '/about', 'About Brentford Retro Apartments', 'A Retro Soul, A Modern Heart in Kaduna.', 8, 'index, follow', 'AboutPage'),
-('rooms', 'Our Signature Suites | Brentford Retro Apartments Kaduna', 'Explore Studio Rooms, Executive Suites, VIP Suites, and Presidential Suites at Brentford Retro Apartments in Ungwan Rimi, Kaduna. Check live availability online.', '/rooms', 'Our Signature Suites | Brentford Retro Apartments', 'Compare suites, rates, and live availability in Kaduna.', 4, 'index, follow', 'Hotel'),
-('reservations', 'Book Your Stay | Reservations at Brentford Retro Apartments Kaduna', 'Check live suite availability and submit your reservation online at Brentford Retro Apartments, Ungwan Rimi, Kaduna with integrated WhatsApp confirmation.', '/reservations', 'Book Your Stay | Brentford Retro Apartments', 'Direct suite reservations in Ungwan Rimi, Kaduna.', 2, 'index, follow', 'ReservationPackage'),
-('amenities', 'Executive Modern Amenities | Brentford Retro Apartments Kaduna', '24/7 Front Desk, High-Speed Wi-Fi, Cafe, Full Air Conditioning, Secure Parking, Housekeeping, and Power Backup at Brentford Retro Apartments Kaduna.', '/amenities', 'Amenities | Brentford Retro Apartments', 'Everything You Need, Done Beautifully.', 1, 'index, follow', 'Hotel'),
+('home', 'Brentford Retro Apartments | Boutique Hotel & Serviced Apartments in Ungwan Rimi, Kaduna', 'Brentford Retro Apartments combines classic design and vintage elegance with executive modern amenities at House 1, Queen Amina Road, Ungwan Rimi, Kaduna State.', '/', 'Brentford Retro Apartments | Kaduna', 'Where Classic Charm Meets Executive Luxury in Ungwan Rimi, Kaduna.', 3, 'index, follow', 'Hotel'),
+('about', 'Our Story | Brentford Retro Apartments Kaduna', 'Discover Brentford Retro Apartments at House 1, Queen Amina Road, Ungwan Rimi, Kaduna. Old-world warmth meets new-world executive comfort.', '/about', 'About Brentford Retro Apartments', 'A Retro Soul, A Modern Heart in Kaduna.', 8, 'index, follow', 'AboutPage'),
+('rooms', 'Our Signature Suites | Brentford Retro Apartments Kaduna', 'Explore Studio Rooms, Executive Suites, VIP Suites, and Presidential Suites at Brentford Retro Apartments in Ungwan Rimi, Kaduna.', '/rooms', 'Our Signature Suites | Brentford Retro Apartments', 'Compare suites and rates in Kaduna.', 3, 'index, follow', 'Hotel'),
+('reservations', 'Book Your Stay | Reservations at Brentford Retro Apartments Kaduna', 'Check suite availability and submit your reservation online at Brentford Retro Apartments, Ungwan Rimi, Kaduna with integrated WhatsApp confirmation.', '/reservations', 'Book Your Stay | Brentford Retro Apartments', 'Direct suite reservations in Ungwan Rimi, Kaduna.', 8, 'index, follow', 'ReservationPackage'),
+('amenities', 'Executive Modern Amenities | Brentford Retro Apartments Kaduna', '24/7 Front Desk, High-Speed Wi-Fi, Cafe, Full Air Conditioning, Secure Parking, Housekeeping, and Power Backup at Brentford Retro Apartments Kaduna.', '/amenities', 'Amenities | Brentford Retro Apartments', 'Everything You Need, Done Beautifully.', 7, 'index, follow', 'Hotel'),
 ('cafe', 'In-House Cafe & Lounge | Brentford Retro Apartments Kaduna', 'In-house cafe serving continental breakfast, coffee and light meals daily at Brentford Retro Apartments, Ungwan Rimi, Kaduna.', '/cafe', 'Brentford Cafe & Lounge', 'Continental breakfast, coffee and light meals daily.', 7, 'index, follow', 'Restaurant'),
-('gallery', 'Photo Gallery | Brentford Retro Apartments Kaduna', 'Explore photographs of our suites, reception, cafe, and classic interiors at Brentford Retro Apartments in Ungwan Rimi, Kaduna.', '/gallery', 'Gallery | Brentford Retro Apartments', 'Inside Brentford Retro Apartments, Kaduna.', 5, 'index, follow', 'ImageGallery'),
-('offers', 'Special Offers & Packages | Brentford Retro Apartments Kaduna', 'View current direct booking offers and accommodation packages published by Brentford Retro Apartments in Kaduna.', '/offers', 'Special Offers | Brentford Retro Apartments', 'Accommodation offers and packages in Kaduna.', 6, 'index, follow', 'OfferCatalog'),
+('gallery', 'Photo Gallery | Brentford Retro Apartments Kaduna', 'Explore photographs of our suites, reception, cafe, and interiors at Brentford Retro Apartments in Ungwan Rimi, Kaduna.', '/gallery', 'Gallery | Brentford Retro Apartments', 'Inside Brentford Retro Apartments, Kaduna.', 13, 'index, follow', 'ImageGallery'),
 ('location', 'Location & Directions | House 1, Queen Amina Road, Ungwan Rimi, Kaduna', 'Find Brentford Retro Apartments at House 1, Queen Amina Road, Ungwan Rimi, Kaduna State with Google Maps and arrival information.', '/location', 'Location | Brentford Retro Apartments Kaduna', 'House 1, Queen Amina Road, Ungwan Rimi, Kaduna State.', 8, 'index, follow', 'LodgingBusiness'),
-('contact', 'Contact & Reservations | Brentford Retro Apartments Kaduna', 'Contact Brentford Retro Apartments on WhatsApp (0812 101 6655), telephone (0905 555 0267), or submit an online enquiry or guest feedback.', '/contact', 'Contact Brentford Retro Apartments', 'Reservations, enquiries and guest support in Kaduna.', 8, 'index, follow', 'ContactPage'),
-('faqs', 'Frequently Asked Questions | Brentford Retro Apartments Kaduna', 'Answers to guest questions about location, check-in/check-out times, suite bookings, and amenities at Brentford Retro Apartments Kaduna.', '/faqs', 'FAQs | Brentford Retro Apartments', 'Helpful answers for your stay in Kaduna.', 1, 'index, follow', 'FAQPage'),
-('privacy-policy', 'Privacy Policy (NDPA 2023) | Brentford Retro Apartments', 'How Brentford Retro Apartments safeguards guest personal data under the Nigeria Data Protection Act 2023.', '/privacy-policy', 'Privacy Policy | Brentford Retro Apartments', 'NDPA 2023 Guest Privacy Policy.', 1, 'index, follow', 'WebPage'),
-('terms', 'Booking Terms & Conditions | Brentford Retro Apartments', 'Official reservation, check-in, payment, and cancellation terms for Brentford Retro Apartments, Kaduna.', '/terms', 'Booking Terms | Brentford Retro Apartments', 'Reservation and stay terms.', 1, 'index, follow', 'WebPage');
+('contact', 'Contact & Reservations | Brentford Retro Apartments Kaduna', 'Contact Brentford Retro Apartments on WhatsApp (0812 101 6655), telephone (0905 555 0267), or submit an online enquiry.', '/contact', 'Contact Brentford Retro Apartments', 'Reservations, enquiries and guest support in Kaduna.', 8, 'index, follow', 'ContactPage'),
+('privacy-policy', 'Privacy Policy (NDPA 2023) | Brentford Retro Apartments', 'How Brentford Retro Apartments safeguards guest personal data under the Nigeria Data Protection Act 2023.', '/privacy-policy', 'Privacy Policy | Brentford Retro Apartments', 'NDPA 2023 Guest Privacy Policy.', 8, 'index, follow', 'WebPage'),
+('terms', 'Booking Terms & Conditions | Brentford Retro Apartments', 'Official reservation, check-in, payment, and cancellation terms for Brentford Retro Apartments, Kaduna.', '/terms', 'Booking Terms | Brentford Retro Apartments', 'Reservation and stay terms.', 8, 'index, follow', 'WebPage');

@@ -36,12 +36,12 @@ class MediaManager
         }
         return [
             'id'             => 0,
-            'filename'       => 'hero-lobby.jpg',
-            'webp_filename'  => 'hero-lobby.webp',
-            'thumb_filename' => 'thumb_hero-lobby.jpg',
+            'filename'       => 'room-studio.jpg',
+            'webp_filename'  => 'room-studio.webp',
+            'thumb_filename' => 'thumb_room-studio.jpg',
             'alt_text'       => Settings::get('hotel_name', 'Brentford Retro Apartments'),
-            'width'          => 1600,
-            'height'         => 900,
+            'width'          => 1024,
+            'height'         => 571,
             'focal_x'        => 50,
             'focal_y'        => 50,
         ];

@@ -12,7 +12,7 @@ $gaId         = Settings::get('ga_measurement_id', '');
 $gscCode      = Settings::get('gsc_verification_code', '');
 
 $canonicalUrl = app_url($seo['canonical_path'] ?? '/');
-$ogImageUrl   = app_url(ltrim(MediaManager::url((int)($seo['og_media_id'] ?? 1)), '/'));
+$ogImageUrl   = app_url(ltrim(MediaManager::url((int)($seo['og_media_id'] ?? 3)), '/'));
 
 $schemaJson = [
     '@context'    => 'https://schema.org',

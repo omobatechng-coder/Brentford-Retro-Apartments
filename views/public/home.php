@@ -2,21 +2,22 @@
 $todayTomorrow  = date('Y-m-d', strtotime('+1 day'));
 $dayAfter       = date('Y-m-d', strtotime('+2 days'));
 $aboutMedia1    = (int)Settings::get('about_media_id', '8');
-$aboutMedia2    = (int)Settings::get('about_secondary_media_id', '2');
+$aboutMedia2    = (int)Settings::get('about_secondary_media_id', '3');
 $hotelName      = Settings::get('hotel_name', 'Brentford Retro Apartments');
 $address        = Settings::get('official_address', 'House 1, Queen Amina Road, Ungwan Rimi, Kaduna State, Nigeria');
 $waNumber       = Settings::get('whatsapp_number', '+2348121016655');
 $waDisplay      = Settings::get('whatsapp_display', '0812 101 6655');
 $phoneNumber    = Settings::get('phone_number', '+2349055550267');
 $phoneDisplay   = Settings::get('phone_display', '0905 555 0267');
+$bgList         = !empty($heroBackgrounds) ? $heroBackgrounds : array_map(fn($s) => ['media_id' => (int)$s['media_id'], 'alt' => $s['headline']], $heroSlides);
 ?>
 
-<!-- SONA HERO SECTION: Full-Bleed Image Slider + Floating Apple Glass Booking Card -->
+<!-- SONA HERO SECTION: Full-Bleed Dynamic Real-Photo Slider + Floating Apple Glass Booking Card -->
 <section class="hero-section" aria-label="Featured property showcase">
   <div class="hero-slides">
-    <?php foreach ($heroSlides as $i => $slide): ?>
+    <?php foreach ($bgList as $i => $bg): ?>
       <div class="hero-slide <?= $i === 0 ? 'active' : '' ?>">
-        <?= MediaManager::pictureTag((int)$slide['media_id'], $slide['headline'], '', $i > 0) ?>
+        <?= MediaManager::pictureTag((int)$bg['media_id'], (string)$bg['alt'], '', $i > 0) ?>
       </div>
     <?php endforeach; ?>
   </div>
@@ -73,7 +74,7 @@ $phoneDisplay   = Settings::get('phone_display', '0905 555 0267');
         <div class="gb-field">
           <label for="hbSuite">Preferred Suite:</label>
           <select id="hbSuite" name="suite">
-            <option value="">All Available Suites</option>
+            <option value="">All Suites</option>
             <?php foreach ($rooms as $r): ?>
               <option value="<?= (int)$r['id'] ?>"><?= e($r['name']) ?> (<?= e(money($r['base_rate'])) ?>/night)</option>
             <?php endforeach; ?>
@@ -84,10 +85,10 @@ $phoneDisplay   = Settings::get('phone_display', '0905 555 0267');
     </div>
   </div>
 
-  <?php if (count($heroSlides) > 1): ?>
+  <?php if (count($bgList) > 1): ?>
     <div class="hero-dots" aria-label="Hero slide navigation">
-      <?php foreach ($heroSlides as $i => $slide): ?>
-        <button class="hero-dot <?= $i === 0 ? 'active' : '' ?>" type="button" aria-label="View slide <?= $i + 1 ?>"></button>
+      <?php foreach ($bgList as $i => $bg): ?>
+        <button class="hero-dot <?= $i === 0 ? 'active' : '' ?>" type="button" aria-label="View photograph <?= $i + 1 ?>"></button>
       <?php endforeach; ?>
     </div>
   <?php endif; ?>
