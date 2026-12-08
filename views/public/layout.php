@@ -47,7 +47,7 @@ $schemaJson = [
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($seo['meta_title'] ?? $hotelName) ?></title>
   <meta name="description" content="<?= e($seo['meta_description'] ?? '') ?>">
-  <meta name="robots" content="<?= e($seo['robots_directive'] ?? 'index, follow') ?>">
+  <meta name="robots" content="<?= is_staging() ? 'noindex, nofollow' : e($seo['robots_directive'] ?? 'index, follow') ?>">
   <link rel="canonical" href="<?= e($canonicalUrl) ?>">
   <link rel="icon" href="<?= e(MediaManager::url($logoMediaId, true)) ?>" type="image/jpeg">
 
@@ -59,7 +59,7 @@ $schemaJson = [
   <meta property="og:url" content="<?= e($canonicalUrl) ?>">
   <meta property="og:image" content="<?= e($ogImageUrl) ?>">
   <meta name="twitter:card" content="summary_large_image">
-  <?php if ($gscCode !== ''): ?>
+  <?php if ($gscCode !== '' && !is_staging()): ?>
   <meta name="google-site-verification" content="<?= e($gscCode) ?>">
   <?php endif; ?>
 
@@ -70,13 +70,18 @@ $schemaJson = [
   <link rel="stylesheet" href="/assets/css/public.css?v=202612">
 
   <script type="application/ld+json"><?= json_encode($schemaJson, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
-  <?php if ($gaId !== ''): ?>
+  <?php if ($gaId !== '' && !is_staging()): ?>
   <script async src="https://www.googletagmanager.com/gtag/js?id=<?= e($gaId) ?>"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','<?= e($gaId) ?>');</script>
   <?php endif; ?>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<?php if (is_staging()): ?>
+<div style="background:#681117;color:#FBF8F1;font-size:.76rem;text-align:center;padding:.38rem 1rem;letter-spacing:.06em;border-bottom:1px solid rgba(226,195,116,.35);">
+  <strong>STAGING PREVIEW ENVIRONMENT</strong> · Test Data Only · Search Engine Indexing Disabled · Live Payments &amp; External Notifications Blocked
+</div>
+<?php endif; ?>
 
 <div class="topbar">
   <div class="topbar-inner">

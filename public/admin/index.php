@@ -971,6 +971,21 @@ if ($method === 'POST') {
         } elseif ($action === 'restore_backup') {
             $r = BackupService::restoreBackup((int)$_POST['id'], $adminId);
             flash($r['ok'] ? 'success' : 'error', $r['ok'] ? "Database restored cleanly from {$r['filename']} (pre-restore snapshot saved)." : $r['error']);
+        } elseif ($action === 'reset_staging_data' && is_staging()) {
+            $pdo = Database::pdo();
+            $pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
+            foreach (['reservations', 'reservation_history', 'guests', 'payments', 'invoices', 'housekeeping_tasks', 'maintenance_tickets', 'frontdesk_notes', 'guest_feedback', 'enquiries', 'communications_log', 'activity_logs', 'visitor_analytics', 'rate_rules', 'blackout_dates', 'special_offers', 'cafe_items'] as $tbl) {
+                $pdo->exec("TRUNCATE TABLE `{$tbl}`");
+            }
+            $pdo->exec("UPDATE physical_rooms SET status = 'clean_ready', is_bookable = 1");
+            $pdo->exec("UPDATE room_categories SET base_rate = 70000 WHERE id = 1");
+            $pdo->exec("UPDATE room_categories SET base_rate = 100000 WHERE id = 2");
+            $pdo->exec("UPDATE room_categories SET base_rate = 150000 WHERE id = 3");
+            $pdo->exec("UPDATE room_categories SET base_rate = 200000 WHERE id = 4");
+            $pdo->exec('SET FOREIGN_KEY_CHECKS = 1');
+            Settings::flush();
+            Logger::activity('staging_reset', 'system', 'staging', 'Reset staging test data to clean baseline', $adminId);
+            flash('success', 'Staging test data has been reset cleanly to the initial Brentford Retro Apartments baseline.');
         }
         redirect('/admin?module=backups');
     }

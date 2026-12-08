@@ -1,3 +1,19 @@
+<?php if (is_staging()): ?>
+<div class="card" style="border-color:var(--burgundy);background:#FFFDF9;">
+  <div class="card-head">
+    <div>
+      <h2 style="color:var(--burgundy);">Staging Preview Test Data Reset</h2>
+      <small style="color:var(--muted);">Clears test reservations, test payments, test guests, housekeeping/maintenance tickets, enquiries, feedback, and resets rooms/rates cleanly without touching your 3 staging admin accounts.</small>
+    </div>
+    <form method="post" action="/admin?module=backups" onsubmit="return confirm('Reset all staging test data back to the clean initial Brentford Retro Apartments seed?');">
+      <?= csrf_field() ?>
+      <input type="hidden" name="action" value="reset_staging_data">
+      <button class="btn btn-danger btn-sm" type="submit">Reset Staging Test Data</button>
+    </form>
+  </div>
+</div>
+<?php endif; ?>
+
 <div class="card">
   <div class="card-head">
     <div>

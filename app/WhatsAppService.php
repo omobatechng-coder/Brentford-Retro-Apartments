@@ -127,6 +127,15 @@ class WhatsAppService
             'created_by'     => Auth::id() ?: null,
         ]);
 
+        if (is_staging()) {
+            $err = 'Automated WhatsApp Cloud API delivery is disabled in staging preview to prevent unintended real customer notifications. Click-to-Chat link prepared for safe inspection.';
+            Database::update('communications_log', [
+                'status'            => 'prepared',
+                'provider_response' => $err,
+            ], 'id = ?', [$logId]);
+            return ['ok' => false, 'error' => $err, 'fallback_url' => self::clickToChatUrl($guestWa, $body)];
+        }
+
         if (!$enabled || $phoneId === '' || $token === '') {
             $err = 'WhatsApp Business Cloud API is not configured. Use Click-to-Chat fallback or configure API credentials in Settings.';
             Database::update('communications_log', [

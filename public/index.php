@@ -28,9 +28,28 @@ if ($route === 'sitemap.xml') {
     exit;
 }
 
+// --- Health Check Endpoint (Verifies PHP + MySQL Connectivity) ---
+if ($route === 'healthz') {
+    try {
+        $dbOk = (int)Database::fetchColumn('SELECT 1', [], 0) === 1;
+        json_response([
+            'ok'          => $dbOk,
+            'database'    => $dbOk ? 'connected' : 'error',
+            'environment' => $APP_CONFIG['app_env'] ?? 'production',
+            'timestamp'   => date('c'),
+        ], $dbOk ? 200 : 503);
+    } catch (Throwable $e) {
+        json_response(['ok' => false, 'database' => 'error'], 503);
+    }
+}
+
 // --- Technical SEO: Robots.txt ---
 if ($route === 'robots.txt') {
     header('Content-Type: text/plain; charset=utf-8');
+    if (is_staging()) {
+        echo "User-agent: *\nDisallow: /\n";
+        exit;
+    }
     echo "User-agent: *\n";
     echo "Allow: /\n";
     echo "Disallow: /admin\n";

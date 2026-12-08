@@ -6,9 +6,27 @@ define('PUBLIC_PATH', BASE_PATH . '/public');
 define('VIEWS_PATH', BASE_PATH . '/views');
 define('STORAGE_PATH', BASE_PATH . '/storage');
 
-// Load configuration
+// Load configuration (supports cPanel config/config.php OR staging environment variables)
 $configPath = BASE_PATH . '/config/config.php';
-if (!is_file($configPath)) {
+if (is_file($configPath)) {
+    $APP_CONFIG = require $configPath;
+} elseif (getenv('BRENTFORD_ENV_CONFIG') === '1') {
+    $APP_CONFIG = [
+        'app_env'     => getenv('APP_ENV') ?: 'staging',
+        'app_url'     => getenv('APP_URL') ?: 'https://brentford-retro-staging.onrender.com',
+        'app_key'     => getenv('APP_KEY') ?: bin2hex(random_bytes(32)),
+        'timezone'    => getenv('APP_TIMEZONE') ?: 'Africa/Lagos',
+        'force_https' => false, // Terminated by Render HTTPS proxy
+        'db'          => [
+            'host'     => getenv('DB_HOST') ?: '127.0.0.1',
+            'port'     => (int)(getenv('DB_PORT') ?: 3306),
+            'database' => getenv('DB_DATABASE') ?: 'brentford_staging',
+            'username' => getenv('DB_USERNAME') ?: 'brentford_stg',
+            'password' => getenv('DB_PASSWORD') ?: '',
+            'charset'  => 'utf8mb4',
+        ],
+    ];
+} else {
     // Allow setup.php to run before config.php exists
     if (basename($_SERVER['SCRIPT_NAME'] ?? '') !== 'setup.php') {
         http_response_code(503);
@@ -16,8 +34,6 @@ if (!is_file($configPath)) {
         exit;
     }
     $APP_CONFIG = [];
-} else {
-    $APP_CONFIG = require $configPath;
 }
 
 date_default_timezone_set($APP_CONFIG['timezone'] ?? 'Africa/Lagos');
@@ -29,14 +45,13 @@ ini_set('display_errors', $isDev ? '1' : '0');
 ini_set('log_errors', '1');
 ini_set('error_log', STORAGE_PATH . '/logs/php_errors.log');
 
+$isHttpsReq = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+
 // HTTPS enforcement when enabled
-if (!empty($APP_CONFIG['force_https']) && PHP_SAPI !== 'cli') {
-    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
-    if (!$isHttps && !empty($_SERVER['HTTP_HOST'])) {
-        header('Location: https://' . $_SERVER['HTTP_HOST'] . ($_SERVER['REQUEST_URI'] ?? '/'), true, 301);
-        exit;
-    }
+if (!empty($APP_CONFIG['force_https']) && PHP_SAPI !== 'cli' && !$isHttpsReq && !empty($_SERVER['HTTP_HOST'])) {
+    header('Location: https://' . $_SERVER['HTTP_HOST'] . ($_SERVER['REQUEST_URI'] ?? '/'), true, 301);
+    exit;
 }
 
 // Security headers (web requests)
@@ -45,17 +60,19 @@ if (PHP_SAPI !== 'cli' && !headers_sent()) {
     header('X-Frame-Options: SAMEORIGIN');
     header('Referrer-Policy: strict-origin-when-cross-origin');
     header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
+    if (($APP_CONFIG['app_env'] ?? '') === 'staging') {
+        header('X-Robots-Tag: noindex, nofollow');
+    }
 }
 
 // Hardened PHP session
 if (PHP_SAPI !== 'cli' && session_status() === PHP_SESSION_NONE) {
-    $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
     session_name('BRENTFORD_SESS');
     session_set_cookie_params([
         'lifetime' => 0,
         'path'     => '/',
         'domain'   => '',
-        'secure'   => $secure,
+        'secure'   => $isHttpsReq,
         'httponly' => true,
         'samesite' => 'Lax',
     ]);

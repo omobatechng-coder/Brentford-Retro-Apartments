@@ -38,10 +38,18 @@ function wa_digits(string $phone): string
     return preg_replace('/[^0-9]/', '', $norm) ?? '';
 }
 
+function is_staging(): bool
+{
+    global $APP_CONFIG;
+    return ($APP_CONFIG['app_env'] ?? '') === 'staging';
+}
+
 function app_url(string $path = ''): string
 {
     global $APP_CONFIG;
-    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    $scheme = $isHttps ? 'https' : 'http';
     if (!empty($_SERVER['HTTP_HOST'])) {
         $base = $scheme . '://' . $_SERVER['HTTP_HOST'];
     } else {

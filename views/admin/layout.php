@@ -102,6 +102,9 @@ $navGroups = [
         <h1><?= e($pageTitle ?? 'Dashboard') ?></h1>
       </div>
       <div class="topbar-right">
+        <?php if (is_staging()): ?>
+          <span class="badge badge-danger" style="font-size:.7rem;">STAGING PREVIEW · TEST DATA</span>
+        <?php endif; ?>
         <span style="color:var(--muted);"><?= date('D, d M Y') ?></span>
         <a class="btn btn-sm btn-outline" href="/admin?module=frontdesk">Front Desk</a>
         <a class="btn btn-sm btn-primary" href="/admin?module=reservations">+ Walk-In / Booking</a>

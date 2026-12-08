@@ -30,6 +30,14 @@ class Mailer
             'created_by'     => Auth::id() ?: null,
         ]);
 
+        if (is_staging()) {
+            Database::update('communications_log', [
+                'status'            => 'prepared',
+                'provider_response' => 'Staging mode: outbound SMTP email suppressed so real guests are never contacted during testing.',
+            ], 'id = ?', [$logId]);
+            return ['ok' => false, 'log_id' => $logId, 'error' => 'Staging mode: live SMTP delivery is suppressed.'];
+        }
+
         $smtpEnabled = Settings::get('smtp_enabled', '0') === '1';
         $smtpHost    = Settings::get('smtp_host', '');
         $fromEmail   = Settings::get('smtp_from_email', '') ?: ('no-reply@' . ($_SERVER['HTTP_HOST'] ?? 'brentfordretro.local'));
@@ -148,6 +156,14 @@ class Mailer
             'status'         => 'queued',
             'created_by'     => Auth::id() ?: null,
         ]);
+
+        if (is_staging()) {
+            Database::update('communications_log', [
+                'status'            => 'prepared',
+                'provider_response' => 'Staging mode: outbound SMS suppressed so real phone numbers are never contacted during testing.',
+            ], 'id = ?', [$logId]);
+            return ['ok' => false, 'log_id' => $logId, 'error' => 'Staging mode: live SMS delivery is suppressed.'];
+        }
 
         if (Settings::get('sms_enabled', '0') !== '1' || Settings::get('sms_api_key', '') === '') {
             Database::update('communications_log', [

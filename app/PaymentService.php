@@ -173,6 +173,9 @@ class PaymentService
      */
     public static function verifyPaystackTransaction(string $reference): array
     {
+        if (is_staging() && !str_starts_with(Settings::get('paystack_secret_key', ''), 'sk_test_')) {
+            return ['ok' => false, 'error' => 'Live payment settlement is disabled in staging mode. Use sandbox test keys (sk_test_) or manual test payment records.'];
+        }
         $secret = Settings::get('paystack_secret_key', '');
         if ($secret === '' || Settings::get('paystack_enabled', '0') !== '1') {
             return ['ok' => false, 'error' => 'Paystack integration is not configured.'];

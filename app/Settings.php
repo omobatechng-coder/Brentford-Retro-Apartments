@@ -102,6 +102,12 @@ class Settings
                 'url' => '/admin?module=settings',
             ];
         }
+        $unitCount = (int)Database::fetchColumn('SELECT COUNT(*) FROM physical_rooms', [], 0);
+        $alerts[] = [
+            'type' => 'inventory',
+            'label' => "Confirm actual physical room inventory before live launch (currently {$unitCount} starter physical room unit(s) configured across 4 categories).",
+            'url' => '/admin?module=rooms',
+        ];
         return $alerts;
     }
 }
