@@ -1,0 +1,10 @@
+config/config.php
+storage/backups/*.sql
+storage/backups/*.gz
+storage/logs/*.log
+storage/private/*
+!storage/private/.gitkeep
+!storage/backups/.gitkeep
+!storage/logs/.gitkeep
+*.zip
+.DS_Store
