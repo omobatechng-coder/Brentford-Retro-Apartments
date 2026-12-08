@@ -38,7 +38,6 @@ $bankHolder = Settings::get('bank_account_name', $hotelName);
           <tr><td class="r-o">Guest Name:</td><td><?= e($booking['guest_name']) ?></td></tr>
           <tr><td class="r-o">Phone / WhatsApp:</td><td><?= e($booking['guest_phone']) ?></td></tr>
           <tr><td class="r-o">Suite Category:</td><td><?= e($booking['category_name']) ?></td></tr>
-          <tr><td class="r-o">Allocated Room:</td><td><?= !empty($booking['room_number']) ? 'Room ' . e($booking['room_number']) : 'Assigned at check-in' ?></td></tr>
           <tr><td class="r-o">Check In:</td><td><?= e(format_date_human($booking['check_in_date'])) ?> (<?= e(Settings::get('checkin_time', '1:00 PM')) ?>)</td></tr>
           <tr><td class="r-o">Check Out:</td><td><?= e(format_date_human($booking['check_out_date'])) ?> (<?= e(Settings::get('checkout_time', '12:00 PM')) ?>)</td></tr>
           <tr><td class="r-o">Stay Duration:</td><td><?= (int)$booking['nights'] ?> night(s) | <?= (int)$booking['adults'] + (int)$booking['children'] ?> guest(s)</td></tr>
@@ -47,31 +46,27 @@ $bankHolder = Settings::get('bank_account_name', $hotelName);
 
       <div class="rate-summary">
         <div class="rate-row"><span>Room Rate (<?= (int)$booking['nights'] ?> night(s) x <?= e(money($booking['nightly_rate'])) ?>)</span><span><?= e(money($booking['subtotal'])) ?></span></div>
-        <?php if ((float)$booking['discount_amount'] > 0): ?>
-          <div class="rate-row" style="color:var(--success);"><span>Discount</span><span>-<?= e(money($booking['discount_amount'])) ?></span></div>
-        <?php endif; ?>
         <?php if ((float)$booking['extra_charges'] > 0): ?>
           <div class="rate-row"><span>Additional Services</span><span><?= e(money($booking['extra_charges'])) ?></span></div>
         <?php endif; ?>
         <div class="rate-row total"><span>Total Stay Amount</span><span><?= e(money($booking['total_amount'])) ?></span></div>
-        <div class="rate-row" style="border:none;font-size:13.5px;"><span>Verified Paid: <?= e(money($booking['amount_paid'])) ?></span><span>Outstanding Balance: <strong><?= e(money($booking['balance_due'])) ?></strong></span></div>
       </div>
 
-      <?php if (!empty($booking['hold_expires_at']) && $booking['status'] === 'pending'): ?>
-        <div class="alert alert-warning" style="margin-top:16px;">
-          <strong>Temporary Hold Active:</strong> Your suite is provisionally held until <strong><?= e(date('d M Y, g:i A', strtotime($booking['hold_expires_at']))) ?></strong> pending WhatsApp confirmation and payment verification by management.
-        </div>
-      <?php endif; ?>
-
-      <div style="background:rgba(233, 246, 239, 0.85);border:1px solid #B7E2CA;border-radius:12px;padding:22px;margin-top:22px;">
-        <h3 style="color:#156635;font-size:21px;margin-bottom:8px;">Complete Your Booking via WhatsApp</h3>
-        <p style="font-size:15px;color:#2E593F;margin-bottom:16px;">Click below to send your complete booking details to our reservations desk (<?= e(Settings::get('whatsapp_display', '0812 101 6655')) ?>). Our team will confirm availability, provide payment instructions, and issue your official confirmation.</p>
+      <div style="background:rgba(233, 246, 239, 0.90);border:1px solid #B7E2CA;border-radius:12px;padding:22px;margin-top:22px;">
+        <h3 style="color:#156635;font-size:21px;margin-bottom:8px;">Send Your Booking Request on WhatsApp</h3>
+        <?php if (!empty($autoOpenWhatsApp)): ?>
+          <p id="waRedirectNotice" style="font-size:14.5px;color:#156635;font-weight:600;margin-bottom:12px;">
+            Opening WhatsApp (<?= e(Settings::get('whatsapp_display', '0812 101 6655')) ?>) with your pre-filled booking request in a moment...
+            <button type="button" id="cancelWaRedirect" style="background:none;border:none;color:var(--burgundy);text-decoration:underline;cursor:pointer;font-weight:600;margin-left:8px;">Stay on this page</button>
+          </p>
+        <?php endif; ?>
+        <p style="font-size:15px;color:#2E593F;margin-bottom:16px;">Click below if WhatsApp does not open automatically. Your complete reservation request is pre-filled for our reservations desk (<?= e(Settings::get('whatsapp_display', '0812 101 6655')) ?>).</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
-          <a id="openWhatsAppBooking" class="btn btn-whatsapp" href="<?= e($waUrl) ?>" target="_blank" rel="noopener">Send Booking Details on WhatsApp</a>
+          <a id="openWhatsAppBooking" class="btn btn-whatsapp" href="<?= e($waUrl) ?>" target="_blank" rel="noopener">Open WhatsApp with Booking Request</a>
           <button type="button" class="btn btn-gold-outline btn-sm" onclick="window.print()">Print Confirmation Summary</button>
         </div>
-        <details>
-          <summary style="cursor:pointer;font-size:13.5px;color:#156635;font-weight:700;">Preview Prepared WhatsApp Message</summary>
+        <details open>
+          <summary style="cursor:pointer;font-size:13.5px;color:#156635;font-weight:700;">Pre-Filled WhatsApp Booking Message</summary>
           <pre style="white-space:pre-wrap;font-family:var(--font-sans);font-size:13.5px;background:#fff;border:1px solid #D3EBD9;padding:14px;border-radius:8px;margin-top:10px;color:var(--ink);"><?= e($waPreview) ?></pre>
         </details>
       </div>
@@ -86,3 +81,22 @@ $bankHolder = Settings::get('bank_account_name', $hotelName);
     </div>
   </div>
 </section>
+
+<?php if (!empty($autoOpenWhatsApp)): ?>
+<script>
+(function () {
+  var waUrl = <?= json_encode($waUrl, JSON_UNESCAPED_SLASHES) ?>;
+  var notice = document.getElementById('waRedirectNotice');
+  var cancelBtn = document.getElementById('cancelWaRedirect');
+  var timer = setTimeout(function () {
+    window.location.href = waUrl;
+  }, 1200);
+  if (cancelBtn) {
+    cancelBtn.addEventListener('click', function () {
+      clearTimeout(timer);
+      if (notice) notice.textContent = 'Automatic redirect paused. Click the green button below whenever you are ready to send via WhatsApp.';
+    });
+  }
+})();
+</script>
+<?php endif; ?>

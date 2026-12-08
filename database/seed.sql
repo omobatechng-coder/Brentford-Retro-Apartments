@@ -24,7 +24,7 @@ INSERT INTO media_library (id, filename, webp_filename, thumb_filename, original
 (5, 'room-vip.jpg', 'room-vip.webp', 'thumb_room-vip.jpg', 'room-vip.jpg', 'image/jpeg', 200000, 1400, 1050, 'VIP Suite', 'VIP Suite at Brentford Retro Apartments with private lounge and luxury bath access', 'rooms', 50, 50, 1, 5),
 (6, 'room-presidential.jpg', 'room-presidential.webp', 'thumb_room-presidential.jpg', 'room-presidential.jpg', 'image/jpeg', 245000, 1400, 1050, 'Presidential Suite', 'Presidential Suite at Brentford Retro Apartments with sprawling lounge and classic elegance', 'rooms', 50, 50, 1, 6),
 (7, 'cafe-lounge.jpg', 'cafe-lounge.webp', 'thumb_cafe-lounge.jpg', 'cafe-lounge.jpg', 'image/jpeg', 95390, 1024, 571, 'Brentford In-House Cafe Interior', 'In-house cafe interior with warm wood paneling, display shelving, and brass dining tables at Brentford Retro Apartments', 'cafe', 50, 50, 1, 7),
-(8, 'reception-desk.jpg', 'reception-desk.webp', 'thumb_reception-desk.jpg', 'reception-desk.jpg', 'image/jpeg', 212000, 1400, 1050, 'Front Desk & Reception', 'Reception and concierge desk at Brentford Retro Apartments, House 1 Queen Amina Road, Kaduna', 'reception', 50, 50, 1, 8),
+(8, 'reception-desk.jpg', 'reception-desk.webp', 'thumb_reception-desk.jpg', 'reception-desk.jpg', 'image/jpeg', 74458, 778, 584, 'Front Desk & Reception', 'Modern reception desk with warm wood slat feature wall, ambient circular lighting, and marble floors at Brentford Retro Apartments, Kaduna', 'reception', 50, 50, 1, 8),
 (9, 'luxury-bath.jpg', 'luxury-bath.webp', 'thumb_luxury-bath.jpg', 'luxury-bath.jpg', 'image/jpeg', 171000, 1400, 1050, 'En-Suite Luxury Bathroom', 'En-suite marble bathroom with rain shower and soaking bath at Brentford Retro Apartments', 'bathrooms', 50, 50, 1, 9),
 (10, 'brentford-crest.jpg', 'brentford-crest.webp', 'thumb_brentford-crest.jpg', 'brentford-official-logo.jpg', 'image/jpeg', 13015, 442, 331, 'Brentford Official Logo', 'Brentford Retro Apartments official gold brand logo', 'brand', 50, 50, 1, 10),
 (11, 'cafe-seating.jpg', 'cafe-seating.webp', 'thumb_cafe-seating.jpg', 'cafe-seating.jpg', 'image/jpeg', 93776, 1024, 571, 'Brentford Cafe Dining Tables', 'Warm leather armchairs and brass-base dining tables inside Brentford Cafe, Ungwan Rimi, Kaduna', 'cafe', 50, 50, 1, 11),
@@ -194,17 +194,17 @@ INSERT IGNORE INTO cafe_categories (id, name, description, sort_order, is_active
 
 -- 9. GALLERY ITEMS (Managed through Media Library)
 INSERT IGNORE INTO gallery_items (id, media_id, category, caption, is_featured, is_visible, sort_order) VALUES
-(1, 3, 'suites', 'Studio Room: Queen Bed, Wood Headboard and En-Suite Bath', 1, 1, 1),
-(2, 13, 'suites', 'Studio Room: Plush Armchairs and Smart TV Lounge', 1, 1, 2),
+(1, 8, 'lobby_reception', 'Reception and Front Desk at House 1, Queen Amina Road', 1, 1, 1),
+(2, 3, 'suites', 'Studio Room: Queen Bed, Wood Headboard and En-Suite Bath', 1, 1, 2),
 (3, 7, 'cafe_lounge', 'In-House Cafe Interior: Warm Wood Paneling and Dining Lounge', 1, 1, 3),
-(4, 11, 'cafe_lounge', 'Brentford Cafe: Brass Pedestal Tables and Leather Armchairs', 1, 1, 4),
-(5, 12, 'cafe_lounge', 'Brentford Cafe: Cozy Leather Banquette Seating', 1, 1, 5),
-(6, 14, 'suites', 'Studio Room: Spacious Twin-Armchair and Sofa Seating', 0, 1, 6),
-(7, 15, 'suites', 'Studio Room: Private Kitchenette with Microwave and Kettle', 0, 1, 7),
-(8, 4, 'suites', 'Executive Suite: Mid-Century Elegance and Work Lounge', 0, 1, 8),
-(9, 5, 'suites', 'VIP Suite: Private Lounge and Distinguished Comfort', 0, 1, 9),
-(10, 6, 'suites', 'Presidential Suite: Grand Lounge and Executive Luxury', 0, 1, 10),
-(11, 8, 'lobby_reception', 'Reception and Front Desk at House 1, Queen Amina Road', 0, 1, 11),
+(4, 13, 'suites', 'Studio Room: Plush Armchairs and Smart TV Lounge', 1, 1, 4),
+(5, 11, 'cafe_lounge', 'Brentford Cafe: Brass Pedestal Tables and Leather Armchairs', 1, 1, 5),
+(6, 12, 'cafe_lounge', 'Brentford Cafe: Cozy Leather Banquette Seating', 0, 1, 6),
+(7, 14, 'suites', 'Studio Room: Spacious Twin-Armchair and Sofa Seating', 0, 1, 7),
+(8, 15, 'suites', 'Studio Room: Private Kitchenette with Microwave and Kettle', 0, 1, 8),
+(9, 4, 'suites', 'Executive Suite: Mid-Century Elegance and Work Lounge', 0, 1, 9),
+(10, 5, 'suites', 'VIP Suite: Private Lounge and Distinguished Comfort', 0, 1, 10),
+(11, 6, 'suites', 'Presidential Suite: Grand Lounge and Executive Luxury', 0, 1, 11),
 (12, 9, 'bathrooms', 'En-Suite Bathroom: Classic Marble and Rain Shower', 0, 1, 12);
 
 -- 11. WEBSITE CMS PAGES
@@ -244,7 +244,7 @@ INSERT IGNORE INTO website_pages (slug, title, subtitle, hero_media_id, body_htm
 -- 12. WHATSAPP TEMPLATES
 INSERT IGNORE INTO whatsapp_templates (template_key, title, meta_template_name, language_code, body_template, is_approved, is_active) VALUES
 ('new_reservation', 'Guest New Reservation Request', 'brentford_new_reservation', 'en',
-'New Hotel Reservation\nHello {{hotel_name}}.\nI would like to make a reservation.\n\nBooking Reference: {{booking_ref}}\nGuest Name: {{guest_name}}\nGuest Phone: {{guest_phone}}\nRoom: {{room_category}}\nAllocated Unit: {{room_number}}\nCheck-in: {{check_in}} ({{checkin_time}})\nCheck-out: {{check_out}} ({{checkout_time}})\nNumber of Guests: {{guests}}\nNumber of Nights: {{nights}}\nRoom Rate: {{nightly_rate}}\nTotal: {{total_amount}}\nSpecial Requests: {{special_requests}}\n\nPlease confirm availability and provide payment instructions.', 1, 1),
+'New Hotel Reservation Request\nHello {{hotel_name}},\nI would like to book a suite.\n\nBooking Reference: {{booking_ref}}\nGuest Name: {{guest_name}}\nGuest Phone: {{guest_phone}}\nSuite: {{room_category}}\nCheck-in: {{check_in}} ({{checkin_time}})\nCheck-out: {{check_out}} ({{checkout_time}})\nGuests: {{guests}}\nNights: {{nights}}\nRate per Night: {{nightly_rate}}\nTotal Amount: {{total_amount}}\nSpecial Requests: {{special_requests}}\n\nPlease confirm availability and share payment details.', 1, 1),
 
 ('payment_instructions', 'Payment Instructions to Guest', 'brentford_payment_instructions', 'en',
 'Hello {{guest_name}}, thank you for choosing {{hotel_name}}.\n\nYour reservation *{{booking_ref}}* for *{{room_category}}* ({{check_in}} to {{check_out}}, {{nights}} night(s)) has been received.\n\nTotal Amount: {{total_amount}}\nOutstanding Balance: {{balance_due}}\n\nPayment Details:\nBank: {{bank_name}}\nAccount Name: {{bank_account_name}}\nAccount Number: {{bank_account_number}}\n\nPlease reply with your payment reference quoting {{booking_ref}} for verification.', 0, 1),

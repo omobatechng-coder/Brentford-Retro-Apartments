@@ -146,7 +146,8 @@ if (!$firstValidId) {
             By submitting, you agree to our <a href="/terms" style="color:var(--burgundy);">Booking Terms</a> and <a href="/privacy-policy" style="color:var(--burgundy);">Privacy Policy (NDPA 2023)</a>.
           </div>
 
-          <button class="gb-submit" type="submit">Submit Reservation</button>
+          <button class="gb-submit" type="submit">Book &amp; Send via WhatsApp</button>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center;">Saves your booking reference and opens WhatsApp (<?= e(Settings::get('whatsapp_display', '0812 101 6655')) ?>) with your pre-filled booking request.</p>
         </form>
       </aside>
     </div>

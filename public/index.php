@@ -148,6 +148,7 @@ if ($method === 'POST') {
         if ($created['ok']) {
             $ref = $created['reservation']['booking_ref'];
             $_SESSION['last_booking_wa_url_' . $ref] = $created['whatsapp_url'];
+            $_SESSION['auto_open_whatsapp_' . $ref] = true;
             // Attempt optional guest email confirmation if email supplied and SMTP enabled
             if (!empty($created['reservation']['guest_email']) && Settings::get('smtp_enabled', '0') === '1') {
                 Mailer::send(
@@ -158,7 +159,7 @@ if ($method === 'POST') {
                     (int)$created['reservation']['guest_id']
                 );
             }
-            flash('success', "Reservation {$ref} has been saved! Proceed to WhatsApp below to send your complete booking details to our desk.");
+            flash('success', "Reservation {$ref} has been saved! Opening WhatsApp with your pre-filled booking request.");
             redirect('/booking/' . rawurlencode($ref));
         }
         flash('error', $created['error']);
@@ -335,12 +336,16 @@ if (preg_match('#^booking/([A-Z0-9-]+)$#i', $route, $m)) {
             WhatsAppService::renderTemplate('new_reservation', $booking)
         );
     $waPreview = WhatsAppService::renderTemplate('new_reservation', $booking);
+    $autoFlagKey = 'auto_open_whatsapp_' . $booking['booking_ref'];
+    $autoOpenWhatsApp = !empty($_SESSION[$autoFlagKey]);
+    unset($_SESSION[$autoFlagKey]);
     render_public('booking-confirmation.php', [
-        'pageKey'   => 'booking-confirmation',
-        'seo'       => ['meta_title' => 'Reservation ' . $booking['booking_ref'] . ' | ' . Settings::get('hotel_name'), 'meta_description' => 'Reservation confirmation details', 'canonical_path' => '/booking/' . $booking['booking_ref'], 'robots_directive' => 'noindex, nofollow'],
-        'booking'   => $booking,
-        'waUrl'     => $waUrl,
-        'waPreview' => $waPreview,
+        'pageKey'          => 'booking-confirmation',
+        'seo'              => ['meta_title' => 'Reservation ' . $booking['booking_ref'] . ' | ' . Settings::get('hotel_name'), 'meta_description' => 'Reservation confirmation details', 'canonical_path' => '/booking/' . $booking['booking_ref'], 'robots_directive' => 'noindex, nofollow'],
+        'booking'          => $booking,
+        'waUrl'            => $waUrl,
+        'waPreview'        => $waPreview,
+        'autoOpenWhatsApp' => $autoOpenWhatsApp,
     ]);
 }
 
