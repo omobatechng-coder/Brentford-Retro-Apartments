@@ -23,11 +23,13 @@ INSERT INTO media_library (id, filename, webp_filename, thumb_filename, original
 (4, 'room-executive.jpg', 'room-executive.webp', 'thumb_room-executive.jpg', 'room-executive.jpg', 'image/jpeg', 164000, 1400, 1050, 'Executive Suite', 'Executive Suite at Brentford Retro Apartments featuring king bed, sitting area and executive work desk', 'rooms', 50, 50, 1, 4),
 (5, 'room-vip.jpg', 'room-vip.webp', 'thumb_room-vip.jpg', 'room-vip.jpg', 'image/jpeg', 200000, 1400, 1050, 'VIP Suite', 'VIP Suite at Brentford Retro Apartments with private lounge and luxury bath access', 'rooms', 50, 50, 1, 5),
 (6, 'room-presidential.jpg', 'room-presidential.webp', 'thumb_room-presidential.jpg', 'room-presidential.jpg', 'image/jpeg', 245000, 1400, 1050, 'Presidential Suite', 'Presidential Suite at Brentford Retro Apartments with sprawling lounge and classic elegance', 'rooms', 50, 50, 1, 6),
-(7, 'cafe-lounge.jpg', 'cafe-lounge.webp', 'thumb_cafe-lounge.jpg', 'cafe-lounge.jpg', 'image/jpeg', 204000, 1400, 1050, 'Brentford In-House Cafe', 'In-house cafe and lounge at Brentford Retro Apartments serving coffee and continental breakfast', 'cafe', 50, 50, 1, 7),
+(7, 'cafe-lounge.jpg', 'cafe-lounge.webp', 'thumb_cafe-lounge.jpg', 'cafe-lounge.jpg', 'image/jpeg', 95390, 1024, 571, 'Brentford In-House Cafe Interior', 'In-house cafe interior with warm wood paneling, display shelving, and brass dining tables at Brentford Retro Apartments', 'cafe', 50, 50, 1, 7),
 (8, 'reception-desk.jpg', 'reception-desk.webp', 'thumb_reception-desk.jpg', 'reception-desk.jpg', 'image/jpeg', 212000, 1400, 1050, 'Front Desk & Reception', 'Reception and concierge desk at Brentford Retro Apartments, House 1 Queen Amina Road, Kaduna', 'reception', 50, 50, 1, 8),
 (9, 'luxury-bath.jpg', 'luxury-bath.webp', 'thumb_luxury-bath.jpg', 'luxury-bath.jpg', 'image/jpeg', 171000, 1400, 1050, 'En-Suite Luxury Bathroom', 'En-suite marble bathroom with rain shower and soaking bath at Brentford Retro Apartments', 'bathrooms', 50, 50, 1, 9),
-(10, 'brentford-crest.jpg', 'brentford-crest.webp', 'thumb_brentford-crest.jpg', 'brentford-crest.jpg', 'image/jpeg', 199000, 1024, 1024, 'Brentford Retro Apartments Crest', 'Brentford Retro Apartments official emblem logo', 'brand', 50, 50, 1, 10)
-ON DUPLICATE KEY UPDATE title = VALUES(title), alt_text = VALUES(alt_text);
+(10, 'brentford-crest.jpg', 'brentford-crest.webp', 'thumb_brentford-crest.jpg', 'brentford-official-logo.jpg', 'image/jpeg', 13015, 442, 331, 'Brentford Official Logo', 'Brentford Retro Apartments official gold brand logo', 'brand', 50, 50, 1, 10),
+(11, 'cafe-seating.jpg', 'cafe-seating.webp', 'thumb_cafe-seating.jpg', 'cafe-seating.jpg', 'image/jpeg', 93776, 1024, 571, 'Brentford Cafe Dining Tables', 'Warm leather armchairs and brass-base dining tables inside Brentford Cafe, Ungwan Rimi, Kaduna', 'cafe', 50, 50, 1, 11),
+(12, 'cafe-banquette.jpg', 'cafe-banquette.webp', 'thumb_cafe-banquette.jpg', 'cafe-banquette.jpg', 'image/jpeg', 84528, 1024, 571, 'Brentford Cafe Lounge Booths', 'Comfortable leather banquette seating inside Brentford Retro Apartments Cafe and Lounge', 'cafe', 50, 50, 1, 12)
+ON DUPLICATE KEY UPDATE title = VALUES(title), alt_text = VALUES(alt_text), width = VALUES(width), height = VALUES(height), file_size = VALUES(file_size);
 
 -- 3. SITE SETTINGS (Migrated directly from preview NEW.html; 100% Admin Editable)
 INSERT INTO site_settings (setting_key, setting_group, setting_value, is_secret) VALUES
@@ -191,13 +193,15 @@ INSERT IGNORE INTO cafe_categories (id, name, description, sort_order, is_active
 INSERT IGNORE INTO gallery_items (id, media_id, category, caption, is_featured, is_visible, sort_order) VALUES
 (1, 1, 'lobby_reception', 'Grand Lobby at Brentford Retro Apartments, Kaduna', 1, 1, 1),
 (2, 8, 'lobby_reception', 'Reception and Front Desk at House 1, Queen Amina Road', 1, 1, 2),
-(3, 7, 'cafe_lounge', 'In-House Cafe: Continental Breakfast, Coffee and Light Meals', 1, 1, 3),
-(4, 5, 'suites', 'VIP Suite: Private Lounge and Distinguished Comfort', 1, 1, 4),
-(5, 6, 'suites', 'Presidential Suite: Grand Lounge and Executive Luxury', 1, 1, 5),
-(6, 3, 'suites', 'Studio Room: Warm Vintage Decor and Queen Bed', 0, 1, 6),
-(7, 4, 'suites', 'Executive Suite: Mid-Century Elegance and Work Lounge', 0, 1, 7),
-(8, 9, 'bathrooms', 'En-Suite Bathroom: Classic Marble and Rain Shower', 0, 1, 8),
-(9, 2, 'experience', 'Vintage Elegance, Modern Comfort in Ungwan Rimi', 0, 1, 9);
+(3, 7, 'cafe_lounge', 'In-House Cafe Interior: Warm Wood Paneling and Dining Lounge', 1, 1, 3),
+(4, 11, 'cafe_lounge', 'Brentford Cafe: Brass Pedestal Tables and Leather Armchairs', 1, 1, 4),
+(5, 12, 'cafe_lounge', 'Brentford Cafe: Cozy Leather Banquette Seating', 1, 1, 5),
+(6, 5, 'suites', 'VIP Suite: Private Lounge and Distinguished Comfort', 0, 1, 6),
+(7, 6, 'suites', 'Presidential Suite: Grand Lounge and Executive Luxury', 0, 1, 7),
+(8, 3, 'suites', 'Studio Room: Warm Vintage Decor and Queen Bed', 0, 1, 8),
+(9, 4, 'suites', 'Executive Suite: Mid-Century Elegance and Work Lounge', 0, 1, 9),
+(10, 9, 'bathrooms', 'En-Suite Bathroom: Classic Marble and Rain Shower', 0, 1, 10),
+(11, 2, 'experience', 'Vintage Elegance, Modern Comfort in Ungwan Rimi', 0, 1, 11);
 
 -- 10. FAQS (Factual only)
 INSERT IGNORE INTO faqs (id, question, answer, category, is_published, sort_order) VALUES

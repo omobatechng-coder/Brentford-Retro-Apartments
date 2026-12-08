@@ -15,7 +15,7 @@ $step = $loginStep ?? 'credentials';
     body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1.5rem;background:linear-gradient(135deg,#1F1713 0%,#3B1B1D 100%);}
     .login-card{background:#fff;border:1px solid #E6DDD0;border-radius:14px;padding:2.3rem;width:100%;max-width:430px;box-shadow:0 24px 60px rgba(0,0,0,.35);}
     .login-head{text-align:center;margin-bottom:1.6rem;}
-    .login-head img{width:64px;height:64px;border-radius:12px;margin:0 auto .85rem;border:1.5px solid #C29B38;object-fit:cover;}
+    .login-head img{width:112px;height:84px;border-radius:10px;margin:0 auto .85rem;border:1.5px solid #C29B38;background:#26282E;padding:4px;object-fit:contain;}
   </style>
 </head>
 <body>

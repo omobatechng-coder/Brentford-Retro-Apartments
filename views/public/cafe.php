@@ -24,8 +24,27 @@ foreach ($byCat as $arr) { $totalMenuItems += count($arr); }
         <span><?= e(Settings::get('cafe_hours')) ?></span>
       </div>
     </div>
-    <div class="about-pic-frame" style="aspect-ratio:4/3;"><?= MediaManager::pictureTag($cafeHero, 'In-House Cafe interior') ?></div>
+    <div class="about-pic-frame" style="aspect-ratio:16/10;"><?= MediaManager::pictureTag($cafeHero, 'In-House Cafe interior') ?></div>
   </div>
+
+  <?php if (!empty($cafePhotos)): ?>
+    <div class="container" style="margin-bottom:56px;">
+      <div class="section-title" style="margin-bottom:30px;">
+        <span>Inside Our Lounge</span>
+        <h2>Cafe &amp; Dining Spaces</h2>
+      </div>
+      <div class="gallery-grid">
+        <?php foreach ($cafePhotos as $cp): $fullUrl = MediaManager::url((int)$cp['id']); ?>
+          <div class="gallery-item" data-lightbox-src="<?= e($fullUrl) ?>" data-lightbox-caption="<?= e($cp['title'] ?: 'Brentford Cafe') ?>" tabindex="0" role="button" aria-label="View <?= e($cp['title'] ?: 'Brentford Cafe') ?>">
+            <?= MediaManager::pictureTag((int)$cp['id'], $cp['alt_text'] ?: $cp['title']) ?>
+            <?php if (!empty($cp['title'])): ?>
+              <div class="gallery-caption"><?= e($cp['title']) ?></div>
+            <?php endif; ?>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  <?php endif; ?>
 
   <?php if (!empty($specials)): ?>
     <div class="container" style="margin-bottom:56px;">

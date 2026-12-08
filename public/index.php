@@ -403,6 +403,7 @@ if ($route === 'amenities') {
 if ($route === 'cafe') {
     $categories = Database::fetchAll('SELECT * FROM cafe_categories WHERE is_active = 1 ORDER BY sort_order ASC');
     $items = Database::fetchAll('SELECT * FROM cafe_items WHERE is_available = 1 ORDER BY is_daily_special DESC, sort_order ASC, id ASC');
+    $cafePhotos = Database::fetchAll("SELECT * FROM media_library WHERE section_tag = 'cafe' AND is_visible = 1 ORDER BY sort_order ASC, id ASC");
     $byCat = [];
     foreach ($items as $it) {
         $byCat[(int)$it['category_id']][] = $it;
@@ -414,6 +415,7 @@ if ($route === 'cafe') {
         'categories' => $categories,
         'byCat'      => $byCat,
         'specials'   => $specials,
+        'cafePhotos' => $cafePhotos,
     ]);
 }
 

@@ -42,7 +42,7 @@ a:hover { text-decoration: underline; }
   padding: 1.25rem 1.2rem; border-bottom: 1px solid rgba(194, 155, 56, 0.16);
   display: flex; align-items: center; gap: 0.75rem;
 }
-.sidebar-brand img { width: 40px; height: 40px; border-radius: 8px; border: 1px solid rgba(194,155,56,.4); object-fit: cover; }
+.sidebar-brand img { width: 54px; height: 40px; border-radius: 7px; border: 1px solid rgba(194,155,56,.45); background: #26282E; padding: 2px; object-fit: contain; flex-shrink: 0; }
 .sidebar-brand strong { display: block; font-family: var(--font-serif); font-size: 1rem; color: #fff; line-height: 1.15; }
 .sidebar-brand small { display: block; font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); }
 
