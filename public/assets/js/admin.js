@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BRENTFORD RETRO APARTMENTS — Admin Dashboard Interactive JS
+   BRENTFORD RETRO APARTMENTS - Admin Dashboard Interactive JS
    Sidebar drawer, live upload preview, drag-and-drop media reordering
    ========================================================================== */
 (function () {

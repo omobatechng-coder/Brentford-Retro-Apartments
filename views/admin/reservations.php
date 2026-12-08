@@ -2,7 +2,7 @@
 <div class="card" style="border-color:var(--gold);">
   <div class="card-head">
     <div>
-      <h2>Booking <?= e($detail['booking_ref']) ?> — <?= e($detail['guest_name']) ?></h2>
+      <h2>Booking <?= e($detail['booking_ref']) ?> - <?= e($detail['guest_name']) ?></h2>
       <small style="color:var(--muted);">Source: <?= e(human_status($detail['source'])) ?> · Created <?= e($detail['created_at']) ?></small>
     </div>
     <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
@@ -119,8 +119,8 @@
         <?php foreach ($detailHistory as $h): ?>
           <li style="padding:.4rem 0;border-bottom:1px solid #EFE8DC;">
             <strong><?= e(human_status($h['action'])) ?></strong>
-            <?php if ($h['new_status']): ?> (<?= e($h['old_status'] ?: '—') ?> &rarr; <?= e($h['new_status']) ?>)<?php endif; ?>
-            <?php if ($h['notes']): ?> — <?= e($h['notes']) ?><?php endif; ?>
+            <?php if ($h['new_status']): ?> (<?= e($h['old_status'] ?: '-') ?> &rarr; <?= e($h['new_status']) ?>)<?php endif; ?>
+            <?php if ($h['notes']): ?> - <?= e($h['notes']) ?><?php endif; ?>
             <div style="color:var(--muted);font-size:.73rem;"><?= e($h['created_at']) ?></div>
           </li>
         <?php endforeach; ?>

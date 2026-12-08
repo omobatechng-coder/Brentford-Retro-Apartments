@@ -15,7 +15,7 @@
           <div class="field"><label>Page Title</label><input type="text" name="title" value="<?= e($pg['title']) ?>" required></div>
           <div class="field"><label>Subtitle</label><input type="text" name="subtitle" value="<?= e($pg['subtitle'] ?? '') ?>"></div>
           <div class="field"><label>Banner Image</label>
-            <select name="hero_media_id"><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>" <?= (int)$pg['hero_media_id'] === (int)$m['id'] ? 'selected' : '' ?>>#<?= (int)$m['id'] ?> — <?= e($m['title']) ?></option><?php endforeach; ?></select>
+            <select name="hero_media_id"><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>" <?= (int)$pg['hero_media_id'] === (int)$m['id'] ? 'selected' : '' ?>>#<?= (int)$m['id'] ?> - <?= e($m['title']) ?></option><?php endforeach; ?></select>
           </div>
         </div>
         <div class="field"><label>Page Body (HTML supported)</label><textarea name="body_html" rows="8"><?= e($pg['body_html']) ?></textarea></div>
@@ -34,7 +34,7 @@
       <input type="hidden" name="action" value="add_gallery_item">
       <div class="form-row">
         <div class="field"><label>Image from Media Library</label>
-          <select name="media_id" required><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>">#<?= (int)$m['id'] ?> — <?= e($m['title']) ?></option><?php endforeach; ?></select>
+          <select name="media_id" required><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>">#<?= (int)$m['id'] ?> - <?= e($m['title']) ?></option><?php endforeach; ?></select>
         </div>
         <div class="field"><label>Category</label>
           <select name="category"><option value="suites">Suites</option><option value="lobby_reception">Lobby &amp; Reception</option><option value="cafe_lounge">Café &amp; Lounge</option><option value="bathrooms">Bathrooms</option><option value="experience">Experience</option></select>

@@ -13,7 +13,7 @@
             <td><?= e($rm['category_name']) ?></td>
             <td><span class="badge <?= status_badge_class($rm['status']) ?>"><?= e(human_status($rm['status'])) ?></span></td>
             <td><?= (int)$rm['is_bookable'] && !in_array($rm['status'], ['maintenance','out_of_service'], true) ? '<span style="color:var(--success);font-weight:600;">Yes</span>' : '<span style="color:var(--danger);font-weight:600;">Blocked</span>' ?></td>
-            <td><?= e($rm['last_cleaned_at'] ?: '—') ?></td>
+            <td><?= e($rm['last_cleaned_at'] ?: '-') ?></td>
             <td>
               <form method="post" action="/admin?module=housekeeping" style="display:inline-flex;gap:.35rem;align-items:center;">
                 <?= csrf_field() ?>

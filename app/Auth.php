@@ -135,7 +135,7 @@ class Auth
             return ['status' => 'error', 'message' => $lockedUntil ? 'Too many failed attempts. Account locked for 15 minutes.' : 'Invalid credentials.'];
         }
 
-        // Password verified — check if TOTP 2FA is enabled
+        // Password verified - check if TOTP 2FA is enabled
         if ((int)$admin['totp_enabled'] === 1 && !empty($admin['totp_secret'])) {
             $_SESSION['pending_2fa_admin_id'] = (int)$admin['id'];
             $_SESSION['pending_2fa_expires']  = time() + 300;

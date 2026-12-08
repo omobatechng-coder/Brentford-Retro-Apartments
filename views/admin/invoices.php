@@ -7,7 +7,7 @@
       <select name="reservation_id" required style="padding:.4rem .6rem;border:1px solid var(--line);border-radius:6px;">
         <option value="">Select booking to issue invoice...</option>
         <?php foreach ($allBookings as $b): ?>
-          <option value="<?= (int)$b['id'] ?>"><?= e($b['booking_ref']) ?> — <?= e($b['guest_name']) ?></option>
+          <option value="<?= (int)$b['id'] ?>"><?= e($b['booking_ref']) ?> - <?= e($b['guest_name']) ?></option>
         <?php endforeach; ?>
       </select>
       <button class="btn btn-sm btn-primary" type="submit">Generate Invoice</button>
@@ -23,7 +23,7 @@
           <tr>
             <td><strong><?= e($inv['invoice_number']) ?></strong></td>
             <td><span class="badge <?= $inv['document_type'] === 'receipt' ? 'badge-success' : 'badge-info' ?>"><?= e(ucfirst($inv['document_type'])) ?></span></td>
-            <td><a href="/admin?module=reservations&view_id=<?= (int)$inv['reservation_id'] ?>"><?= e($inv['booking_ref']) ?></a> — <?= e($inv['guest_name']) ?></td>
+            <td><a href="/admin?module=reservations&view_id=<?= (int)$inv['reservation_id'] ?>"><?= e($inv['booking_ref']) ?></a> - <?= e($inv['guest_name']) ?></td>
             <td><?= e(money($inv['total_amount'], true)) ?></td>
             <td style="color:var(--success);"><?= e(money($inv['amount_paid'], true)) ?></td>
             <td style="color:<?= (float)$inv['balance_due'] > 0 ? 'var(--danger)' : 'var(--muted)' ?>;"><?= e(money($inv['balance_due'], true)) ?></td>

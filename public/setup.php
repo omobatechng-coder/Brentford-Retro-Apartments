@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Brentford Retro Apartments — Secure First-Time Setup Wizard
+ * Brentford Retro Apartments - Secure First-Time Setup Wizard
  * Creates database tables (if empty) and initializes exactly three administrator accounts.
  * Locks itself permanently once initial administrators exist.
  */
@@ -127,7 +127,7 @@ if ($dbReady) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Initial Setup — Brentford Retro Apartments</title>
+<title>Initial Setup - Brentford Retro Apartments</title>
 <style>
   :root{--burg:#8A151B;--gold:#C9A227;--cream:#FBF7EE;--ink:#2B2320;--line:#E5DCC8;}
   *{box-sizing:border-box;}
@@ -150,7 +150,7 @@ if ($dbReady) {
 </head>
 <body>
 <div class="container">
-  <h1>Brentford Retro Apartments — Platform Setup</h1>
+  <h1>Brentford Retro Apartments - Platform Setup</h1>
   <p class="sub">Securely initialize the MySQL database and create your three initial administrator accounts (passwords are hashed and never stored in source code).</p>
 
   <?php if ($dbError): ?>
@@ -181,9 +181,9 @@ if ($dbReady) {
 
       <?php
       $defs = [
-          [1, 'Administrator 1 — General Manager (Super Admin)', 'Full access to all modules, settings, users & backups'],
-          [2, 'Administrator 2 — Front Desk & Operations Manager', 'Front desk, reservations, housekeeping, maintenance, guests & WhatsApp'],
-          [3, 'Administrator 3 — Finance & Content Manager', 'Payments, invoices, reports, rates, media library, CMS & SEO'],
+          [1, 'Administrator 1 - General Manager (Super Admin)', 'Full access to all modules, settings, users & backups'],
+          [2, 'Administrator 2 - Front Desk & Operations Manager', 'Front desk, reservations, housekeeping, maintenance, guests & WhatsApp'],
+          [3, 'Administrator 3 - Finance & Content Manager', 'Payments, invoices, reports, rates, media library, CMS & SEO'],
       ];
       foreach ($defs as [$idx, $title, $desc]): ?>
       <div class="card">

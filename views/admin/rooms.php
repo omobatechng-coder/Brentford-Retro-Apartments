@@ -103,7 +103,7 @@
             <input type="hidden" name="category_id" value="<?= (int)$cat['id'] ?>">
             <div><label style="font-size:.72rem;display:block;color:var(--muted);">Or Pick from Media Library</label>
               <select name="media_id" style="padding:.35rem .5rem;border:1px solid var(--line);border-radius:5px;">
-                <?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>">#<?= (int)$m['id'] ?> — <?= e($m['title']) ?></option><?php endforeach; ?>
+                <?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>">#<?= (int)$m['id'] ?> - <?= e($m['title']) ?></option><?php endforeach; ?>
               </select>
             </div>
             <button class="btn btn-sm btn-outline" type="submit">Attach</button>
@@ -124,7 +124,7 @@
                   <td><?= e($u['floor_label']) ?></td>
                   <td><span class="badge <?= status_badge_class($u['status']) ?>"><?= e(human_status($u['status'])) ?></span></td>
                   <td><?= (int)$u['is_bookable'] ? 'Yes' : 'Closed' ?></td>
-                  <td><?= e($u['notes'] ?: '—') ?></td>
+                  <td><?= e($u['notes'] ?: '-') ?></td>
                   <td>
                     <form method="post" action="/admin?module=rooms" onsubmit="return confirm('Remove physical room <?= e($u['room_number']) ?>?');">
                       <?= csrf_field() ?><input type="hidden" name="action" value="delete_unit"><input type="hidden" name="unit_id" value="<?= (int)$u['id'] ?>">
@@ -169,7 +169,7 @@
       <div class="field"><label>Bathroom</label><input type="text" name="bathroom_facilities" value="En-suite bathroom"></div>
       <div class="field"><label>Primary Photo</label>
         <select name="primary_media_id">
-          <?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>">#<?= (int)$m['id'] ?> — <?= e($m['title']) ?></option><?php endforeach; ?>
+          <?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>">#<?= (int)$m['id'] ?> - <?= e($m['title']) ?></option><?php endforeach; ?>
         </select>
       </div>
     </div>

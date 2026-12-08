@@ -12,7 +12,7 @@
             <td><strong><?= e($lg['admin_name'] ?: 'System / Public') ?></strong></td>
             <td><span class="badge badge-info"><?= e($lg['action']) ?></span></td>
             <td><?= e(($lg['entity_type'] ?: '') . ($lg['entity_id'] ? ' #' . $lg['entity_id'] : '')) ?></td>
-            <td><?= e($lg['details'] ?: '—') ?></td>
+            <td><?= e($lg['details'] ?: '-') ?></td>
             <td><code><?= e($lg['ip_address'] ?: '') ?></code></td>
           </tr>
         <?php endforeach; endif; ?>

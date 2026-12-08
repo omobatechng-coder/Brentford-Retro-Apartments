@@ -157,7 +157,7 @@ if ($method === 'POST') {
             if (!empty($created['reservation']['guest_email']) && Settings::get('smtp_enabled', '0') === '1') {
                 Mailer::send(
                     $created['reservation']['guest_email'],
-                    'Reservation Received — ' . $ref . ' | ' . Settings::get('hotel_name', 'Brentford Retro Apartments'),
+                    'Reservation Received - ' . $ref . ' | ' . Settings::get('hotel_name', 'Brentford Retro Apartments'),
                     WhatsAppService::renderTemplate('new_reservation', $created['reservation']),
                     (int)$created['reservation']['id'],
                     (int)$created['reservation']['guest_id']
@@ -333,10 +333,10 @@ if (preg_match('#^rooms/([a-z0-9-]+)$#i', $route, $m)) {
         0
     );
     $seo = [
-        'meta_title'       => $room['name'] . ' — ' . money($room['base_rate']) . '/night | ' . Settings::get('hotel_name', 'Brentford Retro Apartments'),
+        'meta_title'       => $room['name'] . ' - ' . money($room['base_rate']) . '/night | ' . Settings::get('hotel_name', 'Brentford Retro Apartments'),
         'meta_description' => $room['short_description'],
         'canonical_path'   => '/rooms/' . $room['slug'],
-        'og_title'         => $room['name'] . ' — ' . Settings::get('hotel_name'),
+        'og_title'         => $room['name'] . ' - ' . Settings::get('hotel_name'),
         'og_description'   => $room['short_description'],
         'og_media_id'      => $room['primary_media_id'],
         'robots_directive' => 'index, follow',

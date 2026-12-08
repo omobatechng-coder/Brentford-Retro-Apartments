@@ -5,22 +5,22 @@ $primaryAlt = $photos[0]['alt_text'] ?? $room['name'];
 $defIn  = date('Y-m-d', strtotime('+1 day'));
 $defOut = date('Y-m-d', strtotime('+2 days'));
 ?>
-<section class="page-hero">
-  <div class="page-hero-bg"><?= MediaManager::pictureTag((int)$room['primary_media_id'], $room['name'], '', false) ?></div>
-  <div class="page-hero-scrim"></div>
-  <div class="page-hero-inner">
-    <ul class="breadcrumb">
+<section class="breadcrumb-section">
+  <div class="breadcrumb-bg"><?= MediaManager::pictureTag((int)$room['primary_media_id'], $room['name'], '', false) ?></div>
+  <div class="breadcrumb-scrim"></div>
+  <div class="container breadcrumb-inner">
+    <h1><?= e($room['name']) ?></h1>
+    <ul class="breadcrumb-trail">
       <li><a href="/">Home</a></li><li>/</li>
       <li><a href="/rooms">Suites</a></li><li>/</li>
       <li><?= e($room['name']) ?></li>
     </ul>
-    <h1><?= e($room['name']) ?></h1>
-    <p class="lead"><?= e($room['short_description']) ?></p>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap detail-layout">
+<section class="spad">
+  <div class="container detail-layout">
+    <!-- Left Column (Sona Room Details Layout) -->
     <div>
       <div class="detail-main-img" id="detailMainWrap" data-lightbox-src="<?= e($primaryUrl) ?>" data-lightbox-caption="<?= e($primaryAlt) ?>">
         <img id="detailMainImg" src="<?= e($primaryUrl) ?>" alt="<?= e($primaryAlt) ?>">
@@ -35,50 +35,43 @@ $defOut = date('Y-m-d', strtotime('+2 days'));
         </div>
       <?php endif; ?>
 
-      <div style="margin-top:2.2rem;">
-        <span class="eyebrow eyebrow-dark">Suite Overview</span>
-        <h2 style="font-size:1.8rem;margin-bottom:.85rem;">About the <?= e($room['name']) ?></h2>
-        <p style="color:#4A4038;margin-bottom:1.5rem;"><?= nl2br(e($room['full_description'])) ?></p>
-
-        <div class="panel" style="padding:1.5rem;margin-bottom:1.8rem;">
-          <h3 style="font-size:1.15rem;margin-bottom:1rem;">Specifications &amp; Facilities</h3>
-          <div class="form-grid" style="font-size:.92rem;">
-            <div><strong>Bed Configuration:</strong> <?= e($room['bed_configuration']) ?></div>
-            <div><strong>Room Size:</strong> <?= (int)$room['room_size_sqm'] ?> m&sup2;</div>
-            <div><strong>Maximum Occupancy:</strong> <?= (int)$room['max_occupancy'] ?> Guest(s)</div>
-            <div><strong>Bathroom:</strong> <?= e($room['bathroom_facilities']) ?></div>
-            <div><strong>Standard Nightly Rate:</strong> <?= e(money($room['base_rate'])) ?> / night</div>
-            <?php if ($room['weekend_rate'] !== null && (float)$room['weekend_rate'] > 0): ?>
-              <div><strong>Weekend Rate (Fri–Sat):</strong> <?= e(money($room['weekend_rate'])) ?> / night</div>
-            <?php endif; ?>
-            <div><strong>Active Units:</strong> <?= $unitCount ?> physical suite(s)</div>
-            <div><strong>Check-in / Out:</strong> <?= e(Settings::get('checkin_time', '1:00 PM')) ?> / <?= e(Settings::get('checkout_time', '12:00 PM')) ?></div>
-          </div>
+      <div style="margin-top:32px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:14px;margin-bottom:14px;">
+          <h2 style="font-size:32px;"><?= e($room['name']) ?></h2>
+          <div class="room-boxed-price" style="margin:0;"><?= e(money($room['base_rate'])) ?> <span>/ per night</span></div>
         </div>
 
-        <?php if ($feats): ?>
-          <h3 style="font-size:1.25rem;margin-bottom:1rem;">Suite Inclusions &amp; Features</h3>
-          <ul class="feature-list" style="margin-bottom:2rem;">
-            <?php foreach ($feats as $ft): ?><li><?= e($ft) ?></li><?php endforeach; ?>
-          </ul>
-        <?php endif; ?>
+        <table class="sona-spec-table" style="max-width:560px;margin-bottom:24px;">
+          <tbody>
+            <tr><td class="r-o">Size:</td><td><?= (int)$room['room_size_sqm'] ?> sqm</td></tr>
+            <tr><td class="r-o">Capacity:</td><td>Max <?= (int)$room['max_occupancy'] ?> guests</td></tr>
+            <tr><td class="r-o">Bed:</td><td><?= e($room['bed_configuration']) ?></td></tr>
+            <tr><td class="r-o">Bathroom:</td><td><?= e($room['bathroom_facilities']) ?></td></tr>
+            <tr><td class="r-o">Inclusions:</td><td><?= e(implode(', ', $feats)) ?></td></tr>
+            <?php if ($room['weekend_rate'] !== null && (float)$room['weekend_rate'] > 0): ?>
+              <tr><td class="r-o">Weekend Rate:</td><td><?= e(money($room['weekend_rate'])) ?> / night</td></tr>
+            <?php endif; ?>
+            <tr><td class="r-o">Units Active:</td><td><?= $unitCount ?> physical suite(s)</td></tr>
+            <tr><td class="r-o">Check-in / Out:</td><td><?= e(Settings::get('checkin_time', '1:00 PM')) ?> / <?= e(Settings::get('checkout_time', '12:00 PM')) ?></td></tr>
+          </tbody>
+        </table>
+
+        <p style="font-size:16px;line-height:1.78;color:var(--body);"><?= nl2br(e($room['full_description'])) ?></p>
       </div>
     </div>
 
+    <!-- Right Column (Sona Sticky Frosted Glass Booking Form) -->
     <aside class="sticky-book-card">
-      <form class="panel" method="post" action="/reservations" data-live-quote>
+      <form class="glass-booking-card" method="post" action="/reservations" data-live-quote>
         <?= csrf_field() ?>
         <input type="hidden" name="room_category_id" value="<?= (int)$room['id'] ?>">
         <input type="text" name="website_hp" style="display:none" tabindex="-1" autocomplete="off">
 
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.2rem;border-bottom:1px solid var(--line);padding-bottom:.9rem;">
-          <h3 style="font-size:1.3rem;">Reserve This Suite</h3>
-          <span style="font-family:var(--font-serif);font-size:1.35rem;color:var(--burgundy);"><?= e(money($room['base_rate'])) ?> <small style="font-family:var(--font-sans);font-size:.75rem;color:var(--muted);">/ night</small></span>
-        </div>
+        <h2 style="font-size:26px;margin-bottom:20px;">Your Reservation</h2>
 
         <div class="form-grid">
-          <div class="field"><label for="rdIn">Check-in</label><input id="rdIn" name="check_in_date" type="date" data-role="checkin" min="<?= date('Y-m-d') ?>" value="<?= e($defIn) ?>" required></div>
-          <div class="field"><label for="rdOut">Check-out</label><input id="rdOut" name="check_out_date" type="date" data-role="checkout" min="<?= e($defIn) ?>" value="<?= e($defOut) ?>" required></div>
+          <div class="field"><label for="rdIn">Check In</label><input id="rdIn" name="check_in_date" type="date" data-role="checkin" min="<?= date('Y-m-d') ?>" value="<?= e($defIn) ?>" required></div>
+          <div class="field"><label for="rdOut">Check Out</label><input id="rdOut" name="check_out_date" type="date" data-role="checkout" min="<?= e($defIn) ?>" value="<?= e($defOut) ?>" required></div>
         </div>
         <div class="form-grid">
           <div class="field"><label for="rdAdults">Adults</label>
@@ -104,32 +97,32 @@ $defOut = date('Y-m-d', strtotime('+2 days'));
           <div class="field"><label for="rdPhone">Phone / WhatsApp</label><input id="rdPhone" name="phone" type="tel" placeholder="0812 000 0000" required></div>
           <div class="field"><label for="rdEmail">Email (Optional)</label><input id="rdEmail" name="email" type="email" placeholder="you@example.com"></div>
         </div>
-        <div class="field"><label for="rdPromo">Promo / Corporate Code (Optional)</label><input id="rdPromo" name="promo_code" type="text" placeholder="Enter code if applicable"></div>
-        <div class="field"><label for="rdReq">Special Requests</label><textarea id="rdReq" name="special_requests" rows="2" placeholder="Late arrival, preferences..."></textarea></div>
+        <div class="field"><label for="rdPromo">Promo Code (Optional)</label><input id="rdPromo" name="promo_code" type="text" placeholder="Optional"></div>
+        <div class="field"><label for="rdReq">Special Requests</label><textarea id="rdReq" name="special_requests" rows="2" placeholder="Late arrival or preferences"></textarea></div>
 
-        <button class="btn btn-primary" type="submit" style="width:100%;">Submit Reservation &amp; Open WhatsApp</button>
-        <p style="font-size:.78rem;color:var(--muted);margin-top:.75rem;text-align:center;">Creates your official Booking Reference immediately and prepares your WhatsApp confirmation message.</p>
+        <button class="gb-submit" type="submit">Submit Reservation</button>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center;">Creates your Booking Reference and opens your pre-filled WhatsApp confirmation.</p>
       </form>
     </aside>
   </div>
 
   <?php if (!empty($otherRooms)): ?>
-    <div class="wrap" style="margin-top:4.5rem;">
-      <div class="section-head" style="margin-bottom:2rem;">
-        <span class="eyebrow eyebrow-dark">Compare Suites</span>
-        <h2 style="font-size:1.9rem;">Other Signature Suites</h2>
+    <div class="container" style="margin-top:72px;">
+      <div class="section-title" style="margin-bottom:32px;">
+        <span>Compare Accommodation</span>
+        <h2>Other Signature Suites</h2>
       </div>
       <div class="gallery-grid">
         <?php foreach ($otherRooms as $or): ?>
-          <article class="room-card">
-            <a href="/rooms/<?= e($or['slug']) ?>" class="room-photo">
+          <article class="room-boxed-card">
+            <a href="/rooms/<?= e($or['slug']) ?>" class="room-boxed-photo">
               <?= MediaManager::pictureTag((int)$or['primary_media_id'], $or['name']) ?>
-              <span class="room-price-tag"><?= e(money($or['base_rate'])) ?> <small>/ night</small></span>
             </a>
-            <div class="room-body">
-              <h3 style="font-size:1.15rem;"><a href="/rooms/<?= e($or['slug']) ?>" style="text-decoration:none;"><?= e($or['name']) ?></a></h3>
-              <p class="desc" style="margin-bottom:1rem;"><?= e($or['short_description']) ?></p>
-              <a class="btn btn-outline btn-sm" href="/rooms/<?= e($or['slug']) ?>">Explore Suite</a>
+            <div class="room-boxed-body" style="padding:20px 22px;">
+              <h3 style="font-size:21px;"><a href="/rooms/<?= e($or['slug']) ?>" style="text-decoration:none;"><?= e($or['name']) ?></a></h3>
+              <div class="room-boxed-price" style="font-size:22px;margin-bottom:10px;"><?= e(money($or['base_rate'])) ?> <span>/ night</span></div>
+              <p style="font-size:14.5px;margin-bottom:16px;"><?= e($or['short_description']) ?></p>
+              <a class="primary-btn" href="/rooms/<?= e($or['slug']) ?>" style="margin-top:auto;">More Details</a>
             </div>
           </article>
         <?php endforeach; ?>

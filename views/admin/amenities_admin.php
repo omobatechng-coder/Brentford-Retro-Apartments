@@ -18,7 +18,7 @@
           </select>
         </div>
         <div class="field"><label>Photo</label>
-          <select name="media_id"><option value="">None</option><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>" <?= (int)$a['media_id'] === (int)$m['id'] ? 'selected' : '' ?>>#<?= (int)$m['id'] ?> — <?= e($m['title']) ?></option><?php endforeach; ?></select>
+          <select name="media_id"><option value="">None</option><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>" <?= (int)$a['media_id'] === (int)$m['id'] ? 'selected' : '' ?>>#<?= (int)$m['id'] ?> - <?= e($m['title']) ?></option><?php endforeach; ?></select>
         </div>
         <div class="field"><label>Order / Status / Verified</label>
           <div style="display:flex;gap:.35rem;align-items:center;">
@@ -48,7 +48,7 @@
         <select name="icon_key"><option value="star">Star</option><option value="concierge">Concierge</option><option value="wifi">Wi-Fi</option><option value="cafe">Café</option><option value="climate">Climate</option><option value="parking">Parking</option><option value="housekeeping">Housekeeping</option><option value="power">Power</option></select>
       </div>
       <div class="field"><label>Photo (Optional)</label>
-        <select name="media_id"><option value="">None</option><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>">#<?= (int)$m['id'] ?> — <?= e($m['title']) ?></option><?php endforeach; ?></select>
+        <select name="media_id"><option value="">None</option><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>">#<?= (int)$m['id'] ?> - <?= e($m['title']) ?></option><?php endforeach; ?></select>
       </div>
     </div>
     <div class="field"><label>Description</label><input type="text" name="short_description" required></div>

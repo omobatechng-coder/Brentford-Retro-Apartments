@@ -1,6 +1,6 @@
 <div class="grid-3" style="margin-bottom:1.2rem;">
   <div class="kpi-card"><div class="kpi-label">Total Feedback Received</div><div class="kpi-value"><?= count($items) ?></div></div>
-  <div class="kpi-card"><div class="kpi-label">Average Rating</div><div class="kpi-value"><?= $avgRating > 0 ? number_format($avgRating, 1) . ' / 5' : '—' ?></div></div>
+  <div class="kpi-card"><div class="kpi-label">Average Rating</div><div class="kpi-value"><?= $avgRating > 0 ? number_format($avgRating, 1) . ' / 5' : '-' ?></div></div>
   <div class="kpi-card"><div class="kpi-label">Published Verified Testimonials</div><div class="kpi-value" style="color:var(--success);"><?= (int)$publishedTestimonials ?></div></div>
 </div>
 

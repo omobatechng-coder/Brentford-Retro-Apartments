@@ -52,7 +52,7 @@ if ($module === 'login') {
             if ($token) {
                 $resetUrl = app_url('admin?module=login&step=reset&token=' . rawurlencode($token));
                 if (Settings::get('smtp_enabled', '0') === '1') {
-                    Mailer::send($email, 'Password Reset — ' . Settings::get('hotel_name'), "Reset your administrator password here (valid 1 hour):\n{$resetUrl}");
+                    Mailer::send($email, 'Password Reset - ' . Settings::get('hotel_name'), "Reset your administrator password here (valid 1 hour):\n{$resetUrl}");
                     flash('success', 'If the account exists, a password reset link has been sent via SMTP email.');
                 } else {
                     // Honest notice when SMTP is not yet configured
@@ -413,7 +413,7 @@ if ($method === 'POST') {
             $blocks = !empty($_POST['blocks_booking']) ? 1 : 0;
             $photoId = null;
             if (!empty($_FILES['fault_photo']['tmp_name'])) {
-                $up = MediaManager::upload($_FILES['fault_photo'], 'general', 'Maintenance Fault — ' . $_POST['title']);
+                $up = MediaManager::upload($_FILES['fault_photo'], 'general', 'Maintenance Fault - ' . $_POST['title']);
                 if ($up['ok']) $photoId = $up['id'];
             }
             $tid = Database::insert('maintenance_tickets', [
@@ -661,12 +661,13 @@ if ($method === 'POST') {
             flash('success', 'Homepage section updated.');
         } elseif ($action === 'save_homepage_copy') {
             Settings::setMany([
-                'homepage_story_heading' => trim((string)$_POST['homepage_story_heading']),
-                'homepage_story_body'    => trim((string)$_POST['homepage_story_body']),
-                'homepage_about_quote'   => trim((string)$_POST['homepage_about_quote']),
-                'homepage_quote'         => trim((string)$_POST['homepage_quote']),
-                'about_media_id'         => (string)(int)$_POST['about_media_id'],
-                'logo_media_id'          => (string)(int)$_POST['logo_media_id'],
+                'homepage_story_heading'   => trim((string)$_POST['homepage_story_heading']),
+                'homepage_story_body'      => trim((string)$_POST['homepage_story_body']),
+                'homepage_about_quote'     => trim((string)$_POST['homepage_about_quote']),
+                'homepage_quote'           => trim((string)$_POST['homepage_quote']),
+                'about_media_id'           => (string)(int)$_POST['about_media_id'],
+                'about_secondary_media_id' => (string)(int)($_POST['about_secondary_media_id'] ?? 2),
+                'logo_media_id'            => (string)(int)$_POST['logo_media_id'],
             ], 'cms');
             Logger::activity('homepage_copy_updated', 'cms', 'homepage', 'Updated homepage story and brand images');
             flash('success', 'Homepage story, quote, and images published.');

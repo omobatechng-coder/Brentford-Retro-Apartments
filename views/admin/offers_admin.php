@@ -44,7 +44,7 @@
         <div class="field"><label>Valid Until</label><input type="date" name="valid_until"></div>
       </div>
       <div class="field"><label>Banner Photo</label>
-        <select name="media_id"><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>">#<?= (int)$m['id'] ?> — <?= e($m['title']) ?></option><?php endforeach; ?></select>
+        <select name="media_id"><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>">#<?= (int)$m['id'] ?> - <?= e($m['title']) ?></option><?php endforeach; ?></select>
       </div>
       <div class="field"><label>Short Summary</label><input type="text" name="summary" required></div>
       <div class="field"><label>Full Details</label><textarea name="details" rows="3" required></textarea></div>

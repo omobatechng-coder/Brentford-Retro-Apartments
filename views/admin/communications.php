@@ -8,7 +8,7 @@
         <select name="channel"><option value="email">Email (SMTP)</option><option value="sms">SMS Gateway</option></select>
       </div>
       <div class="field"><label>Recipient (Email or Phone)</label><input type="text" name="recipient" required placeholder="guest@example.com or 0812..."></div>
-      <div class="field"><label>Subject (Email)</label><input type="text" name="subject" value="Brentford Retro Apartments — Stay Update"></div>
+      <div class="field"><label>Subject (Email)</label><input type="text" name="subject" value="Brentford Retro Apartments - Stay Update"></div>
     </div>
     <div class="field"><label>Message</label><textarea name="message_body" rows="3" required></textarea></div>
     <button class="btn btn-primary btn-sm" type="submit">Dispatch Notification</button>
@@ -28,7 +28,7 @@
             <td><?= e($c['created_at']) ?></td>
             <td><span class="badge badge-info"><?= e($c['channel']) ?></span></td>
             <td><?= e($c['recipient']) ?></td>
-            <td><?= e($c['subject'] ?: '—') ?></td>
+            <td><?= e($c['subject'] ?: '-') ?></td>
             <td><span class="badge <?= status_badge_class($c['status']) ?>"><?= e(human_status($c['status'])) ?></span></td>
             <td style="font-size:.78rem;color:var(--muted);"><?= e(mb_substr((string)($c['provider_response'] ?: $c['message_body']), 0, 120)) ?></td>
           </tr>

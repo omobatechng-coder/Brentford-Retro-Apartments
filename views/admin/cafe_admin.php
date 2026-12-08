@@ -9,7 +9,7 @@
     <div class="form-row">
       <div class="field"><label>Opening Hours</label><input type="text" name="cafe_hours" value="<?= e(Settings::get('cafe_hours')) ?>"></div>
       <div class="field"><label>Café Hero Photograph</label>
-        <select name="cafe_hero_media_id"><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>" <?= (int)Settings::get('cafe_hero_media_id') === (int)$m['id'] ? 'selected' : '' ?>>#<?= (int)$m['id'] ?> — <?= e($m['title']) ?></option><?php endforeach; ?></select>
+        <select name="cafe_hero_media_id"><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>" <?= (int)Settings::get('cafe_hero_media_id') === (int)$m['id'] ? 'selected' : '' ?>>#<?= (int)$m['id'] ?> - <?= e($m['title']) ?></option><?php endforeach; ?></select>
       </div>
     </div>
     <div class="field"><label>Café Description</label><textarea name="cafe_intro" rows="2"><?= e(Settings::get('cafe_intro')) ?></textarea></div>
@@ -54,7 +54,7 @@
       <div class="form-row">
         <div class="field"><label>Price (₦)</label><input type="number" step="0.01" name="price" required></div>
         <div class="field"><label>Photo (Optional)</label>
-          <select name="media_id"><option value="">None</option><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>">#<?= (int)$m['id'] ?> — <?= e($m['title']) ?></option><?php endforeach; ?></select>
+          <select name="media_id"><option value="">None</option><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>">#<?= (int)$m['id'] ?> - <?= e($m['title']) ?></option><?php endforeach; ?></select>
         </div>
       </div>
       <div class="field"><label>Description</label><input type="text" name="description"></div>
@@ -79,7 +79,7 @@
             <td><strong><?= e($it['name']) ?></strong><br><small style="color:var(--muted);"><?= e($it['description'] ?: '') ?></small></td>
             <td><?= e($it['category_name']) ?></td>
             <td><strong><?= e(money($it['price'])) ?></strong></td>
-            <td><?= (int)$it['is_daily_special'] ? '<span class="badge badge-warning">Daily Special</span>' : '—' ?></td>
+            <td><?= (int)$it['is_daily_special'] ? '<span class="badge badge-warning">Daily Special</span>' : '-' ?></td>
             <td><span class="badge <?= (int)$it['is_available'] ? 'badge-success' : 'badge-danger' ?>"><?= (int)$it['is_available'] ? 'Available' : 'Sold Out' ?></span></td>
             <td style="display:flex;gap:.35rem;">
               <form method="post" action="/admin?module=cafe">

@@ -82,7 +82,7 @@ class InvoiceService
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title><?= e($doc['invoice_number']) ?> — <?= e($hotelName) ?></title>
+<title><?= e($doc['invoice_number']) ?> - <?= e($hotelName) ?></title>
 <style>
   body{font-family:Georgia,'Times New Roman',serif;color:#2B2320;background:#FBF7EE;margin:0;padding:24px;}
   .sheet{max-width:820px;margin:0 auto;background:#fff;border:1px solid #E5DCC8;padding:42px 46px;box-shadow:0 12px 32px rgba(43,35,32,.08);}
@@ -171,16 +171,16 @@ class InvoiceService
       <?php if ((float)$doc['discounts'] > 0): ?>
       <tr>
         <td>Promotional / Stay Discount</td>
-        <td class="num">—</td>
-        <td class="num">—</td>
+        <td class="num">-</td>
+        <td class="num">-</td>
         <td class="num">-<?= e(money($doc['discounts'], true)) ?></td>
       </tr>
       <?php endif; ?>
       <?php if ((float)$doc['tax'] > 0): ?>
       <tr>
         <td>Applicable Taxes</td>
-        <td class="num">—</td>
-        <td class="num">—</td>
+        <td class="num">-</td>
+        <td class="num">-</td>
         <td class="num"><?= e(money($doc['tax'], true)) ?></td>
       </tr>
       <?php endif; ?>
@@ -208,7 +208,7 @@ class InvoiceService
   <?php endif; ?>
 
   <div class="foot">
-    <span>Thank you for choosing <?= e($hotelName) ?> — Vintage Elegance, Modern Comfort.</span>
+    <span>Thank you for choosing <?= e($hotelName) ?> - Vintage Elegance, Modern Comfort.</span>
     <span>Status: <strong><?= e(human_status((string)$doc['payment_status'])) ?></strong></span>
   </div>
 </div>

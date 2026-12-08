@@ -1,6 +1,6 @@
 <?php
 /**
- * Brentford Retro Luxury Suites — Configuration Template
+ * Brentford Retro Luxury Suites - Configuration Template
  *
  * cPanel Deployment Instructions:
  * 1. Copy this file to config/config.php (never commit config.php with real secrets to public Git).

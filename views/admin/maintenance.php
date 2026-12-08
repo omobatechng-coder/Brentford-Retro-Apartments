@@ -10,7 +10,7 @@
           <?php else: foreach ($tickets as $t): ?>
             <tr>
               <td>
-                <strong>Room <?= e($t['room_number']) ?> — <?= e($t['title']) ?></strong>
+                <strong>Room <?= e($t['room_number']) ?> - <?= e($t['title']) ?></strong>
                 <div style="font-size:.8rem;color:var(--muted);"><?= e($t['description']) ?></div>
                 <?php if (!empty($t['photo_media_id'])): ?>
                   <a href="<?= e(MediaManager::url((int)$t['photo_media_id'])) ?>" target="_blank" style="font-size:.76rem;">View Fault Photo &rarr;</a>

@@ -1,6 +1,6 @@
 <div class="card">
   <div class="card-head">
-    <h2>Homepage Hero Slides (100% Editable — Never Hardcoded)</h2>
+    <h2>Homepage Hero Slides (100% Editable - Never Hardcoded)</h2>
     <a class="btn btn-sm btn-outline" href="/" target="_blank">Preview Live Homepage &rarr;</a>
   </div>
 
@@ -29,7 +29,7 @@
           <div class="field"><label>Select Hero Image from Media Library</label>
             <select name="media_id">
               <?php foreach ($allMedia as $m): ?>
-                <option value="<?= (int)$m['id'] ?>" <?= (int)$hs['media_id'] === (int)$m['id'] ? 'selected' : '' ?>>#<?= (int)$m['id'] ?> — <?= e($m['title']) ?> (<?= e($m['section_tag']) ?>)</option>
+                <option value="<?= (int)$m['id'] ?>" <?= (int)$hs['media_id'] === (int)$m['id'] ? 'selected' : '' ?>>#<?= (int)$m['id'] ?> - <?= e($m['title']) ?> (<?= e($m['section_tag']) ?>)</option>
               <?php endforeach; ?>
             </select>
           </div>
@@ -63,7 +63,7 @@
       <div class="form-row">
         <div class="field"><label>Upload Hero Image</label><input type="file" name="new_hero_image" accept="image/*"></div>
         <div class="field"><label>Or Select from Media Library</label>
-          <select name="media_id"><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>">#<?= (int)$m['id'] ?> — <?= e($m['title']) ?></option><?php endforeach; ?></select>
+          <select name="media_id"><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>">#<?= (int)$m['id'] ?> - <?= e($m['title']) ?></option><?php endforeach; ?></select>
         </div>
         <div class="field"><label>Primary Button</label><input type="text" name="cta_primary_text" value="Reserve Your Stay"></div>
         <div class="field"><label>Primary URL</label><input type="text" name="cta_primary_url" value="/reservations"></div>
@@ -109,11 +109,14 @@
         <div class="field"><label>About Card Quote</label><input type="text" name="homepage_about_quote" value="<?= e(Settings::get('homepage_about_quote')) ?>"></div>
         <div class="field"><label>Full-Width Banner Quote</label><input type="text" name="homepage_quote" value="<?= e(Settings::get('homepage_quote')) ?>"></div>
         <div class="form-row">
-          <div class="field"><label>About Section Photo</label>
-            <select name="about_media_id"><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>" <?= (int)Settings::get('about_media_id') === (int)$m['id'] ? 'selected' : '' ?>>#<?= (int)$m['id'] ?> — <?= e($m['title']) ?></option><?php endforeach; ?></select>
+          <div class="field"><label>About Section Photo 1</label>
+            <select name="about_media_id"><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>" <?= (int)Settings::get('about_media_id') === (int)$m['id'] ? 'selected' : '' ?>>#<?= (int)$m['id'] ?>: <?= e($m['title']) ?></option><?php endforeach; ?></select>
+          </div>
+          <div class="field"><label>About Section Photo 2</label>
+            <select name="about_secondary_media_id"><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>" <?= (int)Settings::get('about_secondary_media_id', '2') === (int)$m['id'] ? 'selected' : '' ?>>#<?= (int)$m['id'] ?>: <?= e($m['title']) ?></option><?php endforeach; ?></select>
           </div>
           <div class="field"><label>Brand Logo Asset</label>
-            <select name="logo_media_id"><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>" <?= (int)Settings::get('logo_media_id') === (int)$m['id'] ? 'selected' : '' ?>>#<?= (int)$m['id'] ?> — <?= e($m['title']) ?></option><?php endforeach; ?></select>
+            <select name="logo_media_id"><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>" <?= (int)Settings::get('logo_media_id') === (int)$m['id'] ? 'selected' : '' ?>>#<?= (int)$m['id'] ?>: <?= e($m['title']) ?></option><?php endforeach; ?></select>
           </div>
         </div>
         <button class="btn btn-primary btn-sm" type="submit">Update Homepage Copy &amp; Visuals</button>
@@ -132,7 +135,7 @@
         <div class="field"><label>Content</label><textarea name="body_html" rows="3" required></textarea></div>
         <div class="form-row">
           <div class="field"><label>Optional Image</label>
-            <select name="media_id"><option value="">None</option><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>">#<?= (int)$m['id'] ?> — <?= e($m['title']) ?></option><?php endforeach; ?></select>
+            <select name="media_id"><option value="">None</option><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>">#<?= (int)$m['id'] ?> - <?= e($m['title']) ?></option><?php endforeach; ?></select>
           </div>
           <div class="field"><label>Button Text</label><input type="text" name="cta_text" placeholder="Optional"></div>
           <div class="field"><label>Button URL</label><input type="text" name="cta_url" placeholder="/contact"></div>

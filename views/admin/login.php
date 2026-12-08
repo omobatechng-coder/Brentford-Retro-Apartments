@@ -8,7 +8,7 @@ $step = $loginStep ?? 'credentials';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administration Sign In — <?= e($hotelName) ?></title>
+  <title>Administration Sign In - <?= e($hotelName) ?></title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="/assets/css/admin.css?v=202612">
   <style>

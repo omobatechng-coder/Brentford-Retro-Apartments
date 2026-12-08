@@ -45,7 +45,7 @@
       <div class="form-row">
         <div class="field"><label>Meta Title</label><input type="text" name="meta_title" value="<?= e($sp['meta_title']) ?>" required></div>
         <div class="field"><label>Open Graph Share Image</label>
-          <select name="og_media_id"><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>" <?= (int)$sp['og_media_id'] === (int)$m['id'] ? 'selected' : '' ?>>#<?= (int)$m['id'] ?> — <?= e($m['title']) ?></option><?php endforeach; ?></select>
+          <select name="og_media_id"><?php foreach ($allMedia as $m): ?><option value="<?= (int)$m['id'] ?>" <?= (int)$sp['og_media_id'] === (int)$m['id'] ? 'selected' : '' ?>>#<?= (int)$m['id'] ?> - <?= e($m['title']) ?></option><?php endforeach; ?></select>
         </div>
       </div>
       <div class="field" style="margin-bottom:0;"><label>Meta Description</label><textarea name="meta_description" rows="2" required><?= e($sp['meta_description']) ?></textarea></div>

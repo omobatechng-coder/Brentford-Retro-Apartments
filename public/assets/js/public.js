@@ -1,6 +1,6 @@
 /* ==========================================================================
-   BRENTFORD RETRO APARTMENTS — Public Interactive JavaScript
-   Hero Carousel, Live Availability & Rate Calculator, Lightbox, Cookie Consent
+   BRENTFORD RETRO APARTMENTS: Public Interactive Script
+   Hero Slider, Offcanvas Mobile Drawer, Live Quote API, Gallery & Lightbox
    ========================================================================== */
 (function () {
   'use strict';
@@ -9,36 +9,44 @@
   const header = document.querySelector('.site-header');
   if (header) {
     window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 24);
+      header.classList.toggle('scrolled', window.scrollY > 20);
     }, { passive: true });
   }
 
-  // Mobile Menu Toggle
-  const toggleBtn = document.getElementById('menuToggle');
-  const navLinks = document.getElementById('navLinks');
-  if (toggleBtn && navLinks) {
-    toggleBtn.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    navLinks.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        toggleBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
+  // Sona Mobile Slide-Out Offcanvas Drawer
+  const openBtn = document.getElementById('menuToggle');
+  const closeBtn = document.getElementById('offcanvasClose');
+  const drawer = document.getElementById('offcanvasDrawer');
+  const overlay = document.getElementById('offcanvasOverlay');
+
+  const setDrawer = (open) => {
+    if (!drawer || !overlay) return;
+    drawer.classList.toggle('open', open);
+    overlay.classList.toggle('open', open);
+    if (openBtn) openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+
+  if (openBtn) openBtn.addEventListener('click', () => setDrawer(true));
+  if (closeBtn) closeBtn.addEventListener('click', () => setDrawer(false));
+  if (overlay) overlay.addEventListener('click', () => setDrawer(false));
+  if (drawer) {
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
   }
 
-  // Hero Carousel
-  const slides = Array.from(document.querySelectorAll('.hero-slide'));
+  // Hero Image + Text Slider (Sona Pill/Dot Indicators)
+  const bgSlides = Array.from(document.querySelectorAll('.hero-slide'));
+  const textSlides = Array.from(document.querySelectorAll('.hero-text-slide'));
   const dots = Array.from(document.querySelectorAll('.hero-dot'));
-  if (slides.length > 1) {
+  if (bgSlides.length > 1) {
     let idx = 0;
     const activate = (next) => {
-      slides[idx].classList.remove('active');
+      bgSlides[idx].classList.remove('active');
+      if (textSlides[idx]) textSlides[idx].classList.remove('active');
       if (dots[idx]) dots[idx].classList.remove('active');
-      idx = (next + slides.length) % slides.length;
-      slides[idx].classList.add('active');
+      idx = (next + bgSlides.length) % bgSlides.length;
+      bgSlides[idx].classList.add('active');
+      if (textSlides[idx]) textSlides[idx].classList.add('active');
       if (dots[idx]) dots[idx].classList.add('active');
     };
     let timer = setInterval(() => activate(idx + 1), 6500);
@@ -51,7 +59,7 @@
     });
   }
 
-  // Date Input Auto-Constraints (prevent check-out <= check-in)
+  // Date Input Auto-Constraints
   document.querySelectorAll('input[data-role="checkin"]').forEach(inEl => {
     const form = inEl.closest('form');
     const outEl = form ? form.querySelector('input[data-role="checkout"]') : null;
@@ -69,7 +77,7 @@
     });
   });
 
-  // Live Rate & Availability Quote Preview on Room Detail & Reservations pages
+  // Live Rate & Availability Quote Preview
   const quoteForms = document.querySelectorAll('[data-live-quote]');
   quoteForms.forEach(form => {
     const outBox = form.querySelector('[data-quote-output]');
@@ -87,7 +95,7 @@
       const lateCo = form.querySelector('[name="late_checkout"]')?.checked ? '1' : '0';
 
       if (!catId || !checkIn || !checkOut) return;
-      outBox.innerHTML = '<div style="font-size:.86rem;color:#6C5F54;">Checking live room availability &amp; rate...</div>';
+      outBox.innerHTML = '<div style="font-size:.86rem;color:#786E65;">Checking live suite availability and rate...</div>';
 
       try {
         const params = new URLSearchParams({
@@ -102,14 +110,14 @@
           return;
         }
         const availBadge = data.available_count > 0
-          ? `<span style="color:#1E6B45;font-weight:600;">✓ ${data.available_count} suite(s) available for your dates</span>`
-          : `<span style="color:#9B1C22;font-weight:600;">✕ Fully booked for selected dates — try alternative dates</span>`;
+          ? `<span style="color:#1E6B45;font-weight:700;">Available: ${data.available_count} suite(s) open for your dates</span>`
+          : `<span style="color:#9B1C22;font-weight:700;">Unavailable: Fully booked for selected dates. Try alternative dates.</span>`;
         if (submitBtn) submitBtn.disabled = data.available_count <= 0;
 
         let rows = `<div style="margin-bottom:.65rem;font-size:.86rem;">${availBadge}</div>`;
-        rows += `<div class="rate-row"><span>${data.nights} night(s) × ${data.avg_nightly_formatted}</span><span>${data.subtotal_formatted}</span></div>`;
+        rows += `<div class="rate-row"><span>${data.nights} night(s) x ${data.avg_nightly_formatted}</span><span>${data.subtotal_formatted}</span></div>`;
         if (data.discount_amount > 0) {
-          rows += `<div class="rate-row" style="color:#1E6B45;"><span>Discount Applied</span><span>−${data.discount_formatted}</span></div>`;
+          rows += `<div class="rate-row" style="color:#1E6B45;"><span>Discount Applied</span><span>-${data.discount_formatted}</span></div>`;
         }
         if (data.extra_charges > 0) {
           rows += `<div class="rate-row"><span>Additional Services / Extra Guests</span><span>${data.extra_formatted}</span></div>`;
@@ -118,7 +126,7 @@
           rows += `<div class="rate-row"><span>Taxes</span><span>${data.tax_formatted}</span></div>`;
         }
         rows += `<div class="rate-row total"><span>Total Payable</span><span>${data.total_formatted}</span></div>`;
-        rows += `<div style="font-size:.8rem;color:#6C5F54;margin-top:.4rem;">Deposit to secure booking (${data.deposit_percent}%): <strong>${data.deposit_formatted}</strong></div>`;
+        rows += `<div style="font-size:.8rem;color:#786E65;margin-top:.4rem;">Deposit to secure booking (${data.deposit_percent}%): <strong>${data.deposit_formatted}</strong></div>`;
         if (data.promo_invalid) {
           rows += `<div style="font-size:.8rem;color:#9B1C22;margin-top:.35rem;">Promo code did not match an active offer.</div>`;
         }
@@ -148,7 +156,7 @@
     });
   });
 
-  // Lightbox Full-Screen Viewer with Zoom
+  // Full-Screen Lightbox with Zoom
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightboxImg');
   const lbCap = document.getElementById('lightboxCap');
@@ -173,7 +181,12 @@
     lbImg.addEventListener('click', () => lbImg.classList.toggle('zoomed'));
     if (lbClose) lbClose.addEventListener('click', closeLightbox);
     lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (lb.classList.contains('open')) closeLightbox();
+        setDrawer(false);
+      }
+    });
   }
 
   // Room Detail Thumbnail Switcher

@@ -91,7 +91,7 @@ class Settings
         foreach ($roomNotes as $r) {
             $alerts[] = [
                 'type' => 'room',
-                'label' => $r['name'] . ' — ' . $r['verification_notes'],
+                'label' => $r['name'] . ' - ' . $r['verification_notes'],
                 'url' => '/admin?module=rooms',
             ];
         }

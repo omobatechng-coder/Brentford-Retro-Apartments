@@ -115,7 +115,7 @@ $alerts = Settings::verificationAlerts();
         <ul style="list-style:none;font-size:.82rem;">
           <?php foreach ($recentLogs as $lg): ?>
             <li style="padding:.48rem 0;border-bottom:1px solid #EFE8DC;">
-              <strong><?= e($lg['admin_name'] ?: 'System') ?></strong> — <?= e($lg['details'] ?: $lg['action']) ?>
+              <strong><?= e($lg['admin_name'] ?: 'System') ?></strong> - <?= e($lg['details'] ?: $lg['action']) ?>
               <div style="color:var(--muted);font-size:.73rem;"><?= e($lg['created_at']) ?></div>
             </li>
           <?php endforeach; ?>

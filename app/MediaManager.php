@@ -111,7 +111,7 @@ class MediaManager
 
         $origName = basename((string)($file['name'] ?? 'upload.jpg'));
         $cleanTitle = trim($title) !== '' ? trim($title) : ucwords(str_replace(['-', '_'], ' ', pathinfo($origName, PATHINFO_FILENAME)));
-        $cleanAlt   = trim($altText) !== '' ? trim($altText) : $cleanTitle . ' — ' . Settings::get('hotel_name', 'Brentford Retro Apartments');
+        $cleanAlt   = trim($altText) !== '' ? trim($altText) : $cleanTitle . ' - ' . Settings::get('hotel_name', 'Brentford Retro Apartments');
 
         $maxSort = (int)Database::fetchColumn('SELECT COALESCE(MAX(sort_order), 0) FROM media_library', [], 0);
         $id = Database::insert('media_library', [
@@ -138,7 +138,7 @@ class MediaManager
     }
 
     /**
-     * Replace an existing media item's image file IN PLACE — preserves media_id so every
+     * Replace an existing media item's image file IN PLACE - preserves media_id so every
      * hero slide, room gallery, café item, or banner automatically shows the new photo!
      */
     public static function replace(int $mediaId, array $file): array

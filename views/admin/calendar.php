@@ -41,7 +41,7 @@
                 $cls = $cellRes['status'] === 'checked_in' ? 'cal-cell-in' : 'cal-cell-booked';
             ?>
                 <td class="<?= $cls ?>">
-                  <a href="/admin?module=reservations&view_id=<?= (int)$cellRes['id'] ?>" title="<?= e($cellRes['guest_name'] . ' — ' . $cellRes['booking_ref']) ?>" style="color:inherit;">
+                  <a href="/admin?module=reservations&view_id=<?= (int)$cellRes['id'] ?>" title="<?= e($cellRes['guest_name'] . ' - ' . $cellRes['booking_ref']) ?>" style="color:inherit;">
                     <?= e(substr($cellRes['guest_name'], 0, 8)) ?>
                   </a>
                 </td>

@@ -40,7 +40,7 @@
             <td><?= e(human_status($b['backup_type'])) ?></td>
             <td><?= number_format((int)$b['file_size'] / 1024, 1) ?> KB</td>
             <td><?= e($b['created_at']) ?></td>
-            <td><?= e($b['notes'] ?: '—') ?></td>
+            <td><?= e($b['notes'] ?: '-') ?></td>
             <td><span class="badge <?= status_badge_class($b['status']) ?>"><?= e(human_status($b['status'])) ?></span></td>
             <td style="display:flex;gap:.4rem;">
               <a class="btn btn-sm btn-outline" href="/admin?module=backups&download_id=<?= (int)$b['id'] ?>">Download SQL</a>

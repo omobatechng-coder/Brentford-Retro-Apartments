@@ -21,7 +21,7 @@
             <td><a href="/admin?module=reservations&view_id=<?= (int)$p['reservation_id'] ?>"><?= e($p['booking_ref']) ?></a><br><small><?= e($p['guest_name']) ?></small></td>
             <td><?= e(human_status($p['gateway'])) ?><br><small><?= e(human_status($p['payment_type'])) ?></small></td>
             <td><strong><?= e(money($p['amount'], true)) ?></strong></td>
-            <td><?= e($p['gateway_reference'] ?: '—') ?><br><small style="color:var(--muted);"><?= e($p['proof_note'] ?: '') ?></small></td>
+            <td><?= e($p['gateway_reference'] ?: '-') ?><br><small style="color:var(--muted);"><?= e($p['proof_note'] ?: '') ?></small></td>
             <td><span class="badge <?= status_badge_class($p['status']) ?>"><?= e(human_status($p['status'])) ?></span></td>
             <td>
               <?php if ($p['status'] === 'pending_verification'): ?>
@@ -52,7 +52,7 @@
         <select name="reservation_id" required>
           <option value="">Select booking...</option>
           <?php foreach ($openBookings as $ob): ?>
-            <option value="<?= (int)$ob['id'] ?>"><?= e($ob['booking_ref']) ?> — <?= e($ob['guest_name']) ?> (Bal: <?= e(money($ob['balance_due'])) ?>)</option>
+            <option value="<?= (int)$ob['id'] ?>"><?= e($ob['booking_ref']) ?> - <?= e($ob['guest_name']) ?> (Bal: <?= e(money($ob['balance_due'])) ?>)</option>
           <?php endforeach; ?>
         </select>
       </div>

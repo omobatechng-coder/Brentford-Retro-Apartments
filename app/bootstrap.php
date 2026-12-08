@@ -30,7 +30,7 @@ if (is_file($configPath)) {
     // Allow setup.php to run before config.php exists
     if (basename($_SERVER['SCRIPT_NAME'] ?? '') !== 'setup.php') {
         http_response_code(503);
-        echo '<h1>Brentford Retro Apartments — Setup Required</h1><p>Please copy <code>config/config.example.php</code> to <code>config/config.php</code> or open <a href="/setup.php">/setup.php</a>.</p>';
+        echo '<h1>Brentford Retro Apartments - Setup Required</h1><p>Please copy <code>config/config.example.php</code> to <code>config/config.php</code> or open <a href="/setup.php">/setup.php</a>.</p>';
         exit;
     }
     $APP_CONFIG = [];

@@ -41,7 +41,7 @@
             <?php foreach ($guestBookings as $gb): ?>
               <tr>
                 <td><a href="/admin?module=reservations&view_id=<?= (int)$gb['id'] ?>"><?= e($gb['booking_ref']) ?></a></td>
-                <td><?= e($gb['category_name']) ?> (<?= e($gb['room_number'] ?: '—') ?>)</td>
+                <td><?= e($gb['category_name']) ?> (<?= e($gb['room_number'] ?: '-') ?>)</td>
                 <td><?= e($gb['check_in_date']) ?> → <?= e($gb['check_out_date']) ?></td>
                 <td><?= e(money($gb['total_amount'])) ?></td>
                 <td><span class="badge <?= status_badge_class($gb['status']) ?>"><?= e(human_status($gb['status'])) ?></span></td>
@@ -73,7 +73,7 @@
         <?php else: foreach ($guests as $g): ?>
           <tr>
             <td><strong><?= e($g['full_name']) ?></strong> <?= (int)$g['vip_flag'] ? '<span class="badge badge-warning">VIP</span>' : '' ?></td>
-            <td><?= e($g['phone']) ?><br><small style="color:var(--muted);"><?= e($g['email'] ?: '—') ?></small></td>
+            <td><?= e($g['phone']) ?><br><small style="color:var(--muted);"><?= e($g['email'] ?: '-') ?></small></td>
             <td><?= (int)$g['stays_count'] ?></td>
             <td style="color:var(--success);"><?= e(money($g['total_spent'])) ?></td>
             <td style="color:<?= (float)$g['total_balance'] > 0 ? 'var(--danger)' : 'var(--muted)' ?>;"><?= e(money($g['total_balance'])) ?></td>

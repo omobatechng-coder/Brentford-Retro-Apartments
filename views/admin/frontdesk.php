@@ -142,7 +142,7 @@
       </div>
       <div class="form-row">
         <div class="field"><label>Adults</label><input type="number" name="adults" min="1" max="4" value="1"></div>
-        <div class="field"><label>Check-In Immediately?</label><select name="checkin_now"><option value="1">Yes — Check In Now</option><option value="0">Confirmed Only</option></select></div>
+        <div class="field"><label>Check-In Immediately?</label><select name="checkin_now"><option value="1">Yes - Check In Now</option><option value="0">Confirmed Only</option></select></div>
       </div>
       <div class="field"><label>Notes / Special Requests</label><input type="text" name="special_requests"></div>
       <button class="btn btn-primary" type="submit">Create Walk-In Reservation</button>

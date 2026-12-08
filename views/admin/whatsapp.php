@@ -17,7 +17,7 @@
         <select name="reservation_id" required>
           <option value="">Choose booking...</option>
           <?php foreach ($bookings as $b): ?>
-            <option value="<?= (int)$b['id'] ?>"><?= e($b['booking_ref']) ?> — <?= e($b['guest_name']) ?> (<?= e($b['guest_phone']) ?>)</option>
+            <option value="<?= (int)$b['id'] ?>"><?= e($b['booking_ref']) ?> - <?= e($b['guest_name']) ?> (<?= e($b['guest_phone']) ?>)</option>
           <?php endforeach; ?>
         </select>
       </div>

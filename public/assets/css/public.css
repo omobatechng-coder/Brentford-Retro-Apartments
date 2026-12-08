@@ -1,55 +1,63 @@
 /* ==========================================================================
-   BRENTFORD RETRO APARTMENTS — Editorial Retro-Luxury Boutique Hotel CSS
-   Palette: Deep Walnut Wood, Burgundy Wine, Champagne Gold, Warm Cream Ivory
-   Zero external CSS framework dependencies · Core Web Vitals Optimized
+   BRENTFORD RETRO APARTMENTS: Sona-Inspired Editorial Layout
+   with Apple-Inspired Glassmorphism and Brentford Heritage Palette
+   Palette: Burgundy, Champagne Gold, Warm Cream, Charcoal & Walnut
+   Zero Em Dashes | Minimal Monochrome Line Icons | Core Web Vitals Ready
    ========================================================================== */
 
 :root {
   --burgundy: #8E1B22;
-  --burgundy-deep: #681117;
-  --burgundy-soft: rgba(142, 27, 34, 0.08);
-  --walnut: #231A16;
-  --walnut-mid: #342720;
-  --walnut-light: #4A3930;
-  --gold: #C29B38;
-  --gold-light: #DFC06C;
-  --gold-hairline: rgba(194, 155, 56, 0.28);
-  --cream: #F6EFE2;
-  --ivory: #FBF8F1;
+  --burgundy-deep: #6C1319;
+  --gold: #C59B38;
+  --gold-light: #DFBE6F;
+  --cream: #F6F0E6;
+  --ivory: #FCF9F4;
+  --charcoal: #1E1815;
+  --walnut: #2A211C;
+  --ink: #1C1816;
+  --body: #5E5650;
+  --muted: #786E65;
+  --line: rgba(30, 24, 21, 0.10);
   --white: #FFFFFF;
-  --ink: #241C18;
-  --muted: #6C5F54;
-  --line: #E6DDD0;
+
+  /* Apple-Inspired Glassmorphism Tokens */
+  --glass-nav: rgba(252, 249, 244, 0.80);
+  --glass-card: rgba(255, 253, 249, 0.72);
+  --glass-card-strong: rgba(252, 249, 244, 0.84);
+  --glass-dark: rgba(24, 19, 16, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-border-subtle: rgba(30, 24, 21, 0.08);
+  --glass-border-dark: rgba(255, 255, 255, 0.16);
+  --glass-shadow: 0 18px 48px rgba(24, 18, 15, 0.09);
+  --glass-shadow-lg: 0 28px 68px rgba(18, 13, 10, 0.24);
+
   --success: #1E6B45;
   --warning: #9C6A12;
   --danger: #9B1C22;
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --shadow-sm: 0 4px 16px rgba(35, 26, 22, 0.06);
-  --shadow-md: 0 14px 36px rgba(35, 26, 22, 0.10);
-  --shadow-lg: 0 24px 60px rgba(35, 26, 22, 0.16);
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-editorial: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Jost', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Cabin', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --container: 1170px;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 16px; }
 body {
   font-family: var(--font-sans);
-  color: var(--ink);
-  background: var(--ivory);
-  line-height: 1.72;
+  color: var(--body);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(197, 155, 56, 0.07) 0%, transparent 42%),
+    radial-gradient(circle at 88% 45%, rgba(142, 27, 34, 0.05) 0%, transparent 45%),
+    var(--ivory);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-h1, h2, h3, h4, .serif {
+h1, h2, h3, h4, h5, h6, .serif {
   font-family: var(--font-serif);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.24;
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
@@ -57,112 +65,240 @@ a { color: inherit; }
 /* Accessibility */
 .skip-link {
   position: absolute; left: -9999px; top: 0;
-  background: var(--walnut); color: var(--cream);
-  padding: 0.8rem 1.4rem; z-index: 9999; text-decoration: none;
+  background: var(--charcoal); color: var(--ivory);
+  padding: 0.75rem 1.25rem; z-index: 9999; text-decoration: none;
 }
-.skip-link:focus { left: 1rem; top: 1rem; border-radius: var(--radius-sm); }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.skip-link:focus { left: 1rem; top: 1rem; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
-.wrap-narrow { max-width: 880px; margin: 0 auto; padding: 0 1.5rem; }
+.container { max-width: var(--container); margin: 0 auto; padding: 0 20px; width: 100%; }
+.container-narrow { max-width: 860px; margin: 0 auto; padding: 0 20px; width: 100%; }
 
-/* ---------- Top Utility Bar ---------- */
-.topbar {
-  background: var(--walnut);
-  color: rgba(246, 239, 226, 0.88);
-  font-size: 0.8rem;
-  letter-spacing: 0.03em;
-  border-bottom: 1px solid rgba(194, 155, 56, 0.2);
-}
-.topbar-inner {
-  max-width: 1200px; margin: 0 auto; padding: 0.5rem 1.5rem;
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
-}
-.topbar-links { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
-.topbar a { color: var(--gold-light); text-decoration: none; transition: opacity .2s; }
-.topbar a:hover { opacity: 0.85; text-decoration: underline; }
+/* Inline minimal SVG icon sizing */
+.ic { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ic svg { width: 16px; height: 16px; }
+.ic-md svg { width: 22px; height: 22px; }
+.ic-lg svg { width: 34px; height: 34px; }
 
-/* ---------- Main Navigation ---------- */
-.site-header {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(251, 248, 241, 0.94);
+/* ---------- Sona Editorial Underlined Link (.primary-btn) ---------- */
+.primary-btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  position: relative;
+  padding-bottom: 6px;
+  transition: color 0.25s var(--ease);
+}
+.primary-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gold);
+  transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.primary-btn:hover { color: var(--burgundy); }
+.primary-btn:hover::after { background: var(--burgundy); }
+.primary-btn-light { color: var(--white); }
+.primary-btn-light:hover { color: var(--gold-light); }
+
+/* ---------- Refined Glass & Solid Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.8rem 1.75rem; border-radius: 8px; border: 1px solid transparent;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 700;
+  letter-spacing: 1.6px; text-transform: uppercase; text-decoration: none;
+  cursor: pointer; transition: all 0.26s var(--ease); white-space: nowrap;
+}
+.btn-primary { background: var(--burgundy); color: var(--white); border-color: var(--burgundy); }
+.btn-primary:hover { background: var(--burgundy-deep); border-color: var(--burgundy-deep); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(142, 27, 34, 0.25); }
+.btn-gold-outline { background: transparent; color: var(--burgundy); border: 1.5px solid var(--gold); }
+.btn-gold-outline:hover { background: var(--burgundy); color: var(--white); border-color: var(--burgundy); }
+.btn-dark { background: var(--charcoal); color: var(--ivory); }
+.btn-dark:hover { background: var(--walnut); transform: translateY(-1px); }
+.btn-glass {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.42);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+}
+.btn-glass:hover { background: rgba(255, 255, 255, 0.92); color: var(--charcoal); }
+.btn-whatsapp { background: #1B7E43; color: var(--white); border-color: #1B7E43; }
+.btn-whatsapp:hover { background: #156635; transform: translateY(-1px); }
+.btn-sm { padding: 0.58rem 1.2rem; font-size: 12px; letter-spacing: 1.3px; }
+
+/* ---------- Two-Tier Frosted Glass Header (Sona Structure) ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 120;
+  background: var(--glass-nav);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border-bottom: 1px solid var(--glass-border-subtle);
   transition: box-shadow 0.3s var(--ease);
 }
-.site-header.scrolled { box-shadow: var(--shadow-sm); }
-.navbar {
-  max-width: 1200px; margin: 0 auto; padding: 0.85rem 1.5rem;
+.site-header.scrolled { box-shadow: 0 12px 32px rgba(24, 18, 15, 0.08); }
+
+.top-nav {
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink);
+}
+.top-nav-inner {
+  display: flex; align-items: stretch; justify-content: space-between; gap: 1rem;
+}
+.tn-left {
+  display: flex; align-items: center; list-style: none;
+}
+.tn-left li {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 26px 13px 0;
+  margin-right: 26px;
+  border-right: 1px solid var(--line);
+  font-weight: 500;
+}
+.tn-left li:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+.tn-left li .ic { color: var(--gold); }
+.tn-left a { text-decoration: none; transition: color 0.2s; }
+.tn-left a:hover { color: var(--burgundy); }
+
+.tn-right {
+  display: flex; align-items: center; gap: 22px;
+}
+.tn-hours { font-size: 13px; color: var(--muted); }
+.bk-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--burgundy); color: var(--white);
+  font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  text-decoration: none; padding: 15px 28px; height: 100%;
+  transition: background 0.25s var(--ease);
+}
+.bk-btn:hover { background: var(--burgundy-deep); }
+
+/* Main Navigation Tier */
+.menu-item { min-height: 76px; display: flex; align-items: center; }
+.menu-inner {
   display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
 }
 .brand {
-  display: flex; align-items: center; gap: 0.8rem; text-decoration: none; flex-shrink: 0;
+  display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0;
 }
 .brand-mark {
-  width: 46px; height: 46px; border-radius: 10px; overflow: hidden;
-  border: 1px solid var(--gold-hairline); background: var(--walnut); flex-shrink: 0;
+  width: 44px; height: 44px; border-radius: 10px; overflow: hidden;
+  border: 1px solid rgba(197, 155, 56, 0.45); background: var(--charcoal);
+  box-shadow: 0 4px 12px rgba(30, 24, 21, 0.12);
 }
 .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
-.brand-text strong {
-  display: block; font-family: var(--font-serif); font-size: 1.12rem;
-  font-weight: 700; color: var(--walnut); line-height: 1.15;
+.brand-wordmark {
+  font-family: var(--font-serif); font-size: 23px; font-weight: 600;
+  color: var(--ink); line-height: 1.1; letter-spacing: -0.01em;
 }
-.brand-text span {
-  display: block; font-size: 0.67rem; letter-spacing: 0.24em;
-  text-transform: uppercase; color: var(--muted); margin-top: 2px;
+.brand-wordmark .dot { color: var(--gold); }
+.brand-sub {
+  display: block; font-family: var(--font-sans); font-size: 10.5px;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 2px;
 }
+
+.mainmenu { display: flex; align-items: center; }
 .nav-links {
-  display: flex; align-items: center; gap: 1.5rem; list-style: none;
+  display: flex; align-items: center; gap: 32px; list-style: none;
 }
-.nav-links a {
-  text-decoration: none; font-size: 0.83rem; font-weight: 500;
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--walnut);
-  padding: 0.3rem 0; position: relative; transition: color .2s;
+.nav-links > li { position: relative; }
+.nav-links > li > a {
+  display: inline-flex; align-items: center; gap: 5px;
+  text-decoration: none; font-size: 15px; font-weight: 500; color: var(--ink);
+  padding: 26px 0; position: relative; transition: color 0.2s;
 }
-.nav-links a::after {
-  content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 1.5px;
-  background: var(--gold); transition: width 0.28s var(--ease);
+.nav-links > li > a::after {
+  content: ""; position: absolute; left: 0; bottom: 18px; width: 100%; height: 2px;
+  background: var(--gold); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.28s var(--ease);
 }
-.nav-links a:hover, .nav-links a.active { color: var(--burgundy); }
-.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links > li > a:hover, .nav-links > li > a.active { color: var(--burgundy); }
+.nav-links > li > a:hover::after, .nav-links > li > a.active::after { transform: scaleX(1); }
 
-.nav-actions { display: flex; align-items: center; gap: 0.75rem; }
-.menu-toggle {
-  display: none; background: transparent; border: 1px solid var(--line);
-  border-radius: var(--radius-sm); width: 42px; height: 42px;
-  align-items: center; justify-content: center; cursor: pointer; color: var(--walnut);
+/* Frosted Glass Dropdown */
+.nav-dropdown {
+  position: absolute; left: 0; top: 100%; min-width: 210px; list-style: none;
+  background: rgba(252, 249, 244, 0.94);
+  backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: 10px; padding: 10px 0;
+  box-shadow: var(--glass-shadow);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: all 0.24s var(--ease);
+}
+.has-dropdown:hover .nav-dropdown, .has-dropdown:focus-within .nav-dropdown {
+  opacity: 1; visibility: visible; transform: translateY(0);
+}
+.nav-dropdown a {
+  display: block; padding: 9px 20px; font-size: 14px; font-weight: 500;
+  color: var(--ink); text-decoration: none; transition: color 0.2s, background 0.2s;
+}
+.nav-dropdown a:hover { color: var(--burgundy); background: rgba(197, 155, 56, 0.10); }
+
+.canvas-open {
+  display: none; width: 40px; height: 40px; border-radius: 8px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.65);
+  color: var(--ink); align-items: center; justify-content: center; cursor: pointer;
 }
 
-/* ---------- Buttons ---------- */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  padding: 0.78rem 1.75rem; border-radius: 999px; border: 1.5px solid transparent;
-  font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500;
-  letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
-  cursor: pointer; transition: all 0.26s var(--ease); white-space: nowrap;
+/* Mobile Slide-Out Offcanvas Drawer (Sona Pattern + Apple Glass) */
+.offcanvas-overlay {
+  position: fixed; inset: 0; z-index: 240;
+  background: rgba(20, 15, 12, 0.45); backdrop-filter: blur(4px);
+  opacity: 0; visibility: hidden; transition: all 0.28s var(--ease);
 }
-.btn-primary { background: var(--burgundy); color: var(--white); }
-.btn-primary:hover { background: var(--burgundy-deep); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(142, 27, 34, 0.28); }
-.btn-gold { background: var(--gold); color: var(--walnut); }
-.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
-.btn-dark { background: var(--walnut); color: var(--cream); }
-.btn-dark:hover { background: var(--walnut-mid); transform: translateY(-2px); }
-.btn-outline { background: transparent; border-color: var(--gold); color: var(--walnut); }
-.btn-outline:hover { background: var(--gold); color: var(--walnut); }
-.btn-outline-light { background: rgba(35, 26, 22, 0.28); border-color: rgba(246, 239, 226, 0.7); color: var(--cream); backdrop-filter: blur(4px); }
-.btn-outline-light:hover { background: var(--cream); color: var(--walnut); border-color: var(--cream); }
-.btn-whatsapp { background: #1B7E43; color: #fff; }
-.btn-whatsapp:hover { background: #156635; transform: translateY(-2px); }
-.btn-sm { padding: 0.55rem 1.2rem; font-size: 0.74rem; }
+.offcanvas-overlay.open { opacity: 1; visibility: visible; }
+.offcanvas-drawer {
+  position: fixed; top: 0; left: -320px; bottom: 0; width: 300px; max-width: 86vw; z-index: 250;
+  background: rgba(252, 249, 244, 0.94);
+  backdrop-filter: blur(26px) saturate(170%);
+  border-right: 1px solid var(--glass-border);
+  padding: 28px 24px; overflow-y: auto;
+  transition: left 0.32s var(--ease);
+  box-shadow: var(--glass-shadow-lg);
+}
+.offcanvas-drawer.open { left: 0; }
+.offcanvas-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.offcanvas-close {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
+  background: rgba(255,255,255,0.7); color: var(--ink); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.offcanvas-nav { list-style: none; margin-bottom: 24px; }
+.offcanvas-nav li { border-bottom: 1px solid rgba(30, 24, 21, 0.07); }
+.offcanvas-nav a {
+  display: block; padding: 11px 0; font-size: 15px; font-weight: 500;
+  color: var(--ink); text-decoration: none;
+}
+.offcanvas-nav a:hover { color: var(--burgundy); }
+.offcanvas-contact { font-size: 13.5px; color: var(--muted); display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.offcanvas-contact a { color: var(--ink); text-decoration: none; font-weight: 500; }
 
-/* ---------- Full-Bleed Photographic Hero Carousel ---------- */
-.hero-wrap { position: relative; min-height: 86vh; display: flex; flex-direction: column; justify-content: flex-end; background: var(--walnut); overflow: hidden; }
-.hero-slides { position: absolute; inset: 0; }
+/* ---------- Sona Hero Section + Floating Apple Glass Booking Card ---------- */
+.hero-section {
+  position: relative;
+  min-height: 700px;
+  padding: 64px 0 88px;
+  display: flex;
+  align-items: center;
+  background: var(--charcoal);
+  overflow: hidden;
+}
+.hero-slides { position: absolute; inset: 0; z-index: 1; }
 .hero-slide {
-  position: absolute; inset: 0; opacity: 0; transition: opacity 1s var(--ease);
+  position: absolute; inset: 0; opacity: 0;
+  transition: opacity 0.9s var(--ease);
   pointer-events: none;
 }
 .hero-slide.active { opacity: 1; pointer-events: auto; }
@@ -172,355 +308,515 @@ a { color: inherit; }
 }
 .hero-slide.active img { transform: scale(1); }
 .hero-scrim {
-  position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(25, 18, 14, 0.42) 0%, rgba(25, 18, 14, 0.55) 55%, rgba(25, 18, 14, 0.85) 100%);
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(95deg, rgba(22, 16, 13, 0.78) 0%, rgba(22, 16, 13, 0.50) 55%, rgba(22, 16, 13, 0.42) 100%);
 }
-.hero-content {
-  position: relative; z-index: 3; max-width: 1200px; width: 100%;
-  margin: 0 auto; padding: 7rem 1.5rem 2.8rem; color: var(--cream);
+.hero-grid {
+  position: relative; z-index: 4;
+  display: grid; grid-template-columns: 1.15fr 380px; gap: 56px; align-items: center;
 }
-.hero-copy { max-width: 720px; }
-.eyebrow {
-  display: inline-block; font-size: 0.75rem; font-weight: 500;
-  letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light);
-  margin-bottom: 0.9rem;
-}
-.eyebrow-dark { color: var(--burgundy); }
-.hero-copy h1 {
-  font-size: clamp(2.35rem, 5.2vw, 4.1rem);
-  font-weight: 600; color: var(--white); margin-bottom: 1.15rem;
-  line-height: 1.1;
-}
-.hero-copy p {
-  font-family: var(--font-editorial); font-size: clamp(1.15rem, 2vw, 1.42rem);
-  color: rgba(246, 239, 226, 0.92); max-width: 610px; margin-bottom: 1.9rem; line-height: 1.55;
-}
-.hero-cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
+.hero-text-slide { display: none; }
+.hero-text-slide.active { display: block; animation: fadeUp 0.6s var(--ease); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-.hero-controls {
-  position: absolute; right: 2rem; top: 50%; transform: translateY(-50%);
-  z-index: 4; display: flex; flex-direction: column; gap: 0.55rem;
+.hero-eyebrow {
+  display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 2.4px;
+  text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px;
+}
+.hero-text h1, .hero-text .hero-h1 {
+  font-family: var(--font-serif); font-size: clamp(2.45rem, 4.9vw, 4.55rem);
+  font-weight: 400; color: var(--white); line-height: 1.12; margin-bottom: 22px;
+}
+.hero-text p {
+  font-size: 17.5px; color: rgba(252, 249, 244, 0.92); line-height: 1.68;
+  max-width: 540px; margin-bottom: 32px;
+}
+.hero-links { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+
+/* Apple Frosted-Glass Booking Card (Sona Right Hero Position) */
+.glass-booking-card {
+  background: var(--glass-card-strong);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 36px 32px 38px;
+  box-shadow: var(--glass-shadow-lg);
+}
+.glass-booking-card h2 {
+  font-size: 28px; color: var(--ink); margin-bottom: 24px;
+}
+.gb-field { margin-bottom: 16px; }
+.gb-field label {
+  display: block; font-size: 13px; font-weight: 600; color: var(--body); margin-bottom: 6px;
+}
+.gb-field input, .gb-field select {
+  width: 100%; height: 48px; padding: 0 14px;
+  border: 1px solid rgba(30, 24, 21, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-sans); font-size: 15px; color: var(--ink);
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.gb-field input:focus, .gb-field select:focus {
+  border-color: var(--gold); background: var(--white);
+  box-shadow: 0 0 0 3px rgba(197, 155, 56, 0.16); outline: none;
+}
+.gb-submit {
+  width: 100%; height: 48px; margin-top: 8px;
+  background: var(--burgundy); color: var(--white);
+  border: 1px solid var(--burgundy); border-radius: 8px;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+  transition: all 0.25s var(--ease);
+}
+.gb-submit:hover { background: var(--burgundy-deep); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(142, 27, 34, 0.28); }
+
+/* Sona Hero Bottom Pill/Dot Controls */
+.hero-dots {
+  position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
+  z-index: 5; display: flex; align-items: center; gap: 10px;
 }
 .hero-dot {
-  width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.7);
-  background: transparent; cursor: pointer; padding: 0; transition: all 0.25s;
+  width: 8px; height: 6px; border-radius: 999px; border: none; padding: 0;
+  background: rgba(255, 255, 255, 0.48); cursor: pointer; transition: all 0.3s var(--ease);
 }
-.hero-dot.active { background: var(--gold-light); border-color: var(--gold-light); transform: scale(1.25); }
+.hero-dot.active { width: 32px; background: var(--gold-light); }
 
-/* ---------- Integrated Booking Search Bar ---------- */
-.booking-bar-outer {
-  position: relative; z-index: 10; margin-top: -2.2rem; padding: 0 1.5rem;
+/* ---------- Standard Sona Section Rhythm (.spad) ---------- */
+.spad { padding: 92px 0; }
+.spad-cream { background: var(--cream); }
+.section-title { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+.section-title span {
+  display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 2.2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
 }
-.booking-bar {
-  max-width: 1120px; margin: 0 auto;
-  background: var(--white); border: 1px solid var(--line);
-  border-radius: var(--radius-md); padding: 1.35rem 1.5rem;
-  box-shadow: var(--shadow-lg);
-  display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 1rem; align-items: end;
-}
-.bb-field label {
-  display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem;
-}
-.bb-field input, .bb-field select {
-  width: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--line);
-  border-radius: var(--radius-sm); font-family: var(--font-sans);
-  font-size: 0.92rem; color: var(--ink); background: var(--ivory);
-}
-.bb-field input:focus, .bb-field select:focus { border-color: var(--gold); background: var(--white); outline: none; }
+.section-title h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); color: var(--ink); line-height: 1.25; }
+.section-title p { color: var(--muted); font-size: 16px; margin-top: 12px; }
 
-/* ---------- Sections & Editorial Typography ---------- */
-.section { padding: 5.5rem 0; }
-.section-cream { background: var(--cream); }
-.section-dark { background: var(--walnut); color: var(--cream); }
-.section-head { text-align: center; max-width: 680px; margin: 0 auto 3.4rem; }
-.section-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-bottom: 0.75rem; }
-.section-head p { color: var(--muted); font-size: 1rem; }
-.section-dark .section-head h2 { color: var(--white); }
-.section-dark .section-head p { color: rgba(246, 239, 226, 0.76); }
-.hairline {
-  width: 68px; height: 2px; background: var(--gold); margin: 1.15rem auto 0;
+/* ---------- Sona About Us 2-Column Split with Dual Portrait Photos ---------- */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: center;
 }
+.about-text { text-align: center; padding: 0 18px; }
+.about-text .section-title { margin-bottom: 24px; }
+.about-text p { color: var(--body); font-size: 16px; margin-bottom: 18px; line-height: 1.75; }
+.about-quote-glass {
+  background: var(--glass-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border-subtle);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin: 22px 0 26px;
+  font-family: var(--font-serif); font-style: italic; font-size: 17px; color: var(--ink);
+  box-shadow: var(--glass-shadow);
+}
+.about-dual-pics {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+}
+.about-pic-frame {
+  border-radius: 12px; overflow: hidden; aspect-ratio: 3 / 4;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  background: var(--charcoal);
+}
+.about-pic-frame picture, .about-pic-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.about-pic-frame:hover img { transform: scale(1.04); }
 
-/* ---------- Page Banner (Inner Pages) ---------- */
-.page-hero {
-  position: relative; padding: 5.5rem 0 4rem; background: var(--walnut);
-  color: var(--cream); overflow: hidden;
+/* ---------- Sona 3-Column Services / Amenities Grid (Glass Cards) ---------- */
+.services-section { border-top: 1px solid var(--line); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
 }
-.page-hero-bg { position: absolute; inset: 0; opacity: 0.38; }
-.page-hero-bg picture, .page-hero-bg img { width: 100%; height: 100%; object-fit: cover; }
-.page-hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(35,26,22,0.55), rgba(35,26,22,0.88)); }
-.page-hero-inner { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
-.breadcrumb {
-  display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem;
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light);
-  margin-bottom: 0.9rem; list-style: none;
+.service-item {
+  background: var(--glass-card);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: 14px;
+  padding: 34px 28px 30px;
+  text-align: center;
+  box-shadow: var(--glass-shadow);
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
-.breadcrumb a { color: rgba(246, 239, 226, 0.75); text-decoration: none; }
-.breadcrumb a:hover { color: var(--gold-light); }
-.page-hero h1 { font-size: clamp(2rem, 4.2vw, 3.3rem); color: var(--white); margin-bottom: 0.7rem; }
-.page-hero p.lead { font-family: var(--font-editorial); font-size: 1.28rem; color: rgba(246, 239, 226, 0.88); max-width: 660px; }
+.service-item .service-icon {
+  width: 58px; height: 58px; margin: 0 auto 20px; border-radius: 14px;
+  background: rgba(197, 155, 56, 0.12);
+  border: 1px solid rgba(197, 155, 56, 0.28);
+  color: var(--burgundy);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s var(--ease);
+}
+.service-item .service-icon svg { width: 28px; height: 28px; }
+.service-item h3 { font-size: 21px; margin-bottom: 12px; color: var(--ink); transition: color 0.3s; }
+.service-item p { font-size: 15px; color: var(--muted); line-height: 1.62; transition: color 0.3s; }
 
-/* ---------- Editorial Split (About / Café) ---------- */
-.split-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 4rem; align-items: center; }
-.split-grid.reverse .split-media { order: -1; }
-.split-media { position: relative; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4 / 3; }
-.split-media picture, .split-media img { width: 100%; height: 100%; object-fit: cover; }
-.story-text h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin-bottom: 1.15rem; }
-.story-text p { color: #4A4038; margin-bottom: 1rem; font-size: 1rem; }
-.story-quote {
-  margin: 1.6rem 0; padding: 1.25rem 1.5rem; border-left: 3px solid var(--gold);
-  background: var(--cream); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-family: var(--font-editorial); font-style: italic; font-size: 1.24rem; color: var(--walnut);
+.service-item:hover {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(142, 27, 34, 0.22);
 }
-.signature { font-family: var(--font-editorial); font-style: italic; font-size: 1.22rem; color: var(--burgundy); margin-bottom: 1.5rem; }
+.service-item:hover .service-icon {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--gold-light);
+}
+.service-item:hover h3 { color: var(--white); }
+.service-item:hover p { color: rgba(252, 249, 244, 0.88); }
 
-/* ---------- Room Cards ---------- */
-.room-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.2rem; }
-.room-card {
-  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md);
-  overflow: hidden; display: flex; flex-direction: column;
-  transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease);
+/* ---------- Sona Full-Width 4-Column Edge-to-Edge Room Showcase ---------- */
+.hp-room-section { padding: 0 16px; }
+.hp-room-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
 }
-.section-dark .room-card { background: var(--walnut-mid); border-color: rgba(194, 155, 56, 0.22); }
-.room-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-.room-photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--walnut); }
-.room-photo picture, .room-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
-.room-card:hover .room-photo img { transform: scale(1.05); }
-.room-price-tag {
-  position: absolute; bottom: 1rem; left: 1rem;
-  background: rgba(35, 26, 22, 0.88); backdrop-filter: blur(6px);
-  color: var(--cream); padding: 0.45rem 0.95rem; border-radius: 999px;
-  font-family: var(--font-serif); font-size: 1.05rem; border: 1px solid var(--gold-hairline);
+.hp-room-item {
+  position: relative; height: 560px; border-radius: 14px; overflow: hidden;
+  background: var(--charcoal);
 }
-.room-price-tag small { font-family: var(--font-sans); font-size: 0.72rem; color: var(--gold-light); }
-.room-avail-pill {
-  position: absolute; top: 1rem; right: 1rem;
-  background: rgba(251, 248, 241, 0.94); color: var(--walnut);
-  padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+.hp-room-bg { position: absolute; inset: 0; }
+.hp-room-bg picture, .hp-room-bg img {
+  width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease);
 }
-.room-body { padding: 1.75rem; display: flex; flex-direction: column; flex: 1; }
-.room-body h3 { font-size: 1.4rem; margin-bottom: 0.55rem; }
-.section-dark .room-body h3 { color: var(--gold-light); }
-.room-body p.desc { font-size: 0.94rem; color: var(--muted); margin-bottom: 1.15rem; }
-.section-dark .room-body p.desc { color: rgba(246, 239, 226, 0.78); }
-.room-specs {
-  display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; font-size: 0.82rem;
-  color: var(--muted); padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line);
+.hp-room-item:hover .hp-room-bg img { transform: scale(1.06); }
+.hp-room-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(18, 13, 10, 0.08) 25%, rgba(18, 13, 10, 0.84) 100%);
 }
-.section-dark .room-specs { color: rgba(246, 239, 226, 0.7); border-color: rgba(194, 155, 56, 0.18); }
-.feature-list {
-  list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 0.9rem;
-  margin-bottom: 1.5rem;
+.hr-glass-panel {
+  position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 3;
+  background: var(--glass-dark);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 12px;
+  padding: 22px 22px 20px;
+  color: var(--white);
+  transition: transform 0.42s var(--ease), background 0.3s var(--ease);
 }
-.feature-list li { font-size: 0.84rem; padding-left: 1.05rem; position: relative; color: var(--ink); }
-.section-dark .feature-list li { color: rgba(246, 239, 226, 0.86); }
-.feature-list li::before { content: "•"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
-.room-actions { margin-top: auto; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+.hr-glass-panel h3 { font-size: 25px; color: var(--white); margin-bottom: 6px; }
+.hr-price { font-family: var(--font-serif); font-size: 26px; color: var(--gold-light); font-weight: 600; margin-bottom: 4px; }
+.hr-price span { font-family: var(--font-sans); font-size: 13px; color: rgba(255,255,255,0.82); font-weight: 400; }
 
-/* ---------- Amenities Grid ---------- */
-.amen-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
-.amen-card {
-  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md);
-  padding: 1.8rem 1.4rem; transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+.hr-details-reveal {
+  max-height: 0; overflow: hidden; opacity: 0;
+  transition: max-height 0.45s var(--ease), opacity 0.35s var(--ease), margin-top 0.35s var(--ease);
 }
-.amen-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-.amen-icon {
-  width: 48px; height: 48px; border-radius: 12px; background: var(--burgundy-soft);
-  color: var(--burgundy); display: flex; align-items: center; justify-content: center;
-  margin-bottom: 1rem;
+.hp-room-item:hover .hr-details-reveal, .hp-room-item:focus-within .hr-details-reveal {
+  max-height: 290px; opacity: 1; margin-top: 14px;
 }
-.amen-icon svg { width: 24px; height: 24px; }
-.amen-card h3 { font-size: 1.08rem; margin-bottom: 0.45rem; color: var(--walnut); }
-.amen-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
+.hr-spec-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13.5px; }
+.hr-spec-table td { padding: 4px 0; vertical-align: top; color: rgba(252, 249, 244, 0.90); }
+.hr-spec-table td.r-o { width: 88px; color: var(--gold-light); font-weight: 600; }
+.hr-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
-/* ---------- Gallery Grid & Lightbox ---------- */
-.filter-tabs { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2.2rem; }
-.filter-tab {
-  background: var(--white); border: 1px solid var(--line); color: var(--walnut);
-  padding: 0.5rem 1.15rem; border-radius: 999px; font-size: 0.8rem;
-  letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+/* ---------- Sona Testimonials Editorial Band ---------- */
+.testimonial-section { background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.testimonial-glass {
+  max-width: 780px; margin: 0 auto; text-align: center;
+  background: var(--glass-card-strong);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 44px 40px;
+  box-shadow: var(--glass-shadow);
 }
-.filter-tab.active, .filter-tab:hover { background: var(--walnut); color: var(--cream); border-color: var(--walnut); }
+.testimonial-glass p.quote {
+  font-family: var(--font-serif); font-size: 20px; line-height: 1.65;
+  color: var(--ink); margin-bottom: 22px;
+}
+.testimonial-author { font-size: 15px; font-weight: 700; color: var(--burgundy); letter-spacing: 0.04em; }
 
-.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-.gallery-item {
-  position: relative; border-radius: var(--radius-md); overflow: hidden;
-  aspect-ratio: 4 / 3; cursor: pointer; background: var(--walnut);
+/* ---------- Sona Asymmetric 2-Row Editorial Photo Grid (Gallery & Cafe) ---------- */
+.editorial-grid {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px;
 }
-.gallery-item picture, .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
-.gallery-item:hover img { transform: scale(1.06); }
-.gallery-caption {
-  position: absolute; inset: auto 0 0 0; padding: 1.2rem 1rem 0.9rem;
-  background: linear-gradient(transparent, rgba(25, 18, 14, 0.85));
-  color: var(--cream); font-size: 0.84rem; opacity: 0.92;
+.ed-card {
+  grid-column: span 4;
+  position: relative; height: 400px; border-radius: 14px; overflow: hidden;
+  background: var(--charcoal); cursor: pointer;
 }
+.ed-card.wide { grid-column: span 8; }
+.ed-card picture, .ed-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.65s var(--ease); }
+.ed-card:hover img { transform: scale(1.05); }
+.ed-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 42%, rgba(20, 15, 12, 0.82) 100%);
+}
+.ed-caption {
+  position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 2;
+  background: rgba(24, 19, 16, 0.56);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.ed-tag {
+  display: inline-block; background: var(--gold); color: var(--charcoal);
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 4px; margin-bottom: 8px;
+}
+.ed-caption h3 { font-size: 20px; color: var(--white); line-height: 1.3; }
 
-.lightbox {
-  position: fixed; inset: 0; z-index: 999; background: rgba(18, 13, 10, 0.94);
-  display: none; align-items: center; justify-content: center; flex-direction: column;
-  padding: 2rem; backdrop-filter: blur(8px);
+/* ---------- Inner Page Sona Breadcrumb Header ---------- */
+.breadcrumb-section {
+  position: relative; padding: 72px 0 68px; text-align: center;
+  background: var(--charcoal); color: var(--white); overflow: hidden;
 }
-.lightbox.open { display: flex; }
-.lightbox img { max-width: 92vw; max-height: 78vh; border-radius: var(--radius-sm); object-fit: contain; transition: transform 0.3s; cursor: zoom-in; }
-.lightbox img.zoomed { transform: scale(1.45); cursor: zoom-out; }
-.lightbox-cap { color: var(--cream); margin-top: 1rem; font-size: 0.95rem; text-align: center; }
-.lightbox-close {
-  position: absolute; top: 1.25rem; right: 1.5rem; background: rgba(255,255,255,0.12);
-  color: #fff; border: none; width: 44px; height: 44px; border-radius: 50%;
-  font-size: 1.5rem; cursor: pointer;
+.breadcrumb-bg { position: absolute; inset: 0; opacity: 0.34; }
+.breadcrumb-bg picture, .breadcrumb-bg img { width: 100%; height: 100%; object-fit: cover; }
+.breadcrumb-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,16,13,0.58), rgba(22,16,13,0.82)); }
+.breadcrumb-inner { position: relative; z-index: 2; }
+.breadcrumb-inner h1 { font-size: clamp(2.1rem, 4vw, 3rem); color: var(--white); margin-bottom: 12px; }
+.breadcrumb-trail {
+  display: inline-flex; align-items: center; gap: 10px; list-style: none;
+  font-size: 14px; color: rgba(252, 249, 244, 0.78);
 }
+.breadcrumb-trail a { color: var(--gold-light); text-decoration: none; }
+.breadcrumb-trail a:hover { text-decoration: underline; }
+.breadcrumb-lead { max-width: 660px; margin: 14px auto 0; color: rgba(252, 249, 244, 0.88); font-size: 16.5px; }
 
-/* ---------- Quote Banner ---------- */
-.quote-banner {
-  background: linear-gradient(135deg, var(--walnut) 0%, #3E181A 60%, var(--walnut) 100%);
-  color: var(--cream); text-align: center; padding: 5.5rem 1.5rem;
+/* ---------- Boxed Sona Rooms Listing & Glass Panels ---------- */
+.rooms-boxed-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px;
 }
-.quote-banner blockquote {
-  font-family: var(--font-editorial); font-style: italic;
-  font-size: clamp(1.5rem, 3.2vw, 2.3rem); max-width: 820px;
-  margin: 0 auto 1.3rem; line-height: 1.35; color: var(--white);
+.room-boxed-card {
+  background: var(--glass-card-strong);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: 14px; overflow: hidden;
+  display: flex; flex-direction: column;
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
-.quote-banner .attr { font-size: 0.78rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.8rem; }
+.room-boxed-card:hover { transform: translateY(-5px); box-shadow: 0 22px 50px rgba(24, 18, 15, 0.12); }
+.room-boxed-photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--charcoal); }
+.room-boxed-photo picture, .room-boxed-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.room-boxed-card:hover .room-boxed-photo img { transform: scale(1.05); }
+.room-avail-badge {
+  position: absolute; top: 14px; right: 14px;
+  background: rgba(252, 249, 244, 0.88); backdrop-filter: blur(10px);
+  padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.7);
+}
+.room-boxed-body { padding: 26px 28px 30px; display: flex; flex-direction: column; flex: 1; }
+.room-boxed-body h3 { font-size: 25px; margin-bottom: 8px; }
+.room-boxed-price { font-family: var(--font-serif); font-size: 28px; color: var(--burgundy); font-weight: 600; margin-bottom: 14px; }
+.room-boxed-price span { font-family: var(--font-sans); font-size: 14px; color: var(--muted); font-weight: 400; }
 
-/* ---------- Forms, Cards & Alerts ---------- */
+.sona-spec-table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 14.5px; }
+.sona-spec-table td { padding: 6px 0; border-bottom: 1px solid rgba(30, 24, 21, 0.06); color: var(--ink); }
+.sona-spec-table td.r-o { width: 118px; color: var(--muted); font-weight: 500; }
+
+/* ---------- Glass Panels, Forms, Room Detail Layout, Gallery & FAQs ---------- */
 .panel {
-  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md);
-  padding: 2.2rem; box-shadow: var(--shadow-sm);
+  background: var(--glass-card-strong);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: var(--glass-shadow);
 }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
-.field { margin-bottom: 1.1rem; }
+.detail-layout { display: grid; grid-template-columns: 1.55fr 0.95fr; gap: 38px; align-items: start; }
+.detail-main-img { border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--charcoal); cursor: pointer; box-shadow: var(--glass-shadow); }
+.detail-main-img img { width: 100%; height: 100%; object-fit: cover; }
+.detail-thumbs { display: flex; gap: 12px; margin-top: 14px; overflow-x: auto; }
+.detail-thumb {
+  width: 112px; height: 74px; border-radius: 8px; overflow: hidden;
+  border: 2px solid transparent; cursor: pointer; flex-shrink: 0; opacity: 0.72;
+  transition: all 0.2s; padding: 0; background: var(--charcoal);
+}
+.detail-thumb.active, .detail-thumb:hover { border-color: var(--gold); opacity: 1; }
+.detail-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.sticky-book-card { position: sticky; top: 148px; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { margin-bottom: 16px; }
 .field label {
-  display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem;
+  display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
 }
 .field input, .field select, .field textarea {
-  width: 100%; padding: 0.78rem 0.95rem; border: 1px solid var(--line);
-  border-radius: var(--radius-sm); font-family: var(--font-sans); font-size: 0.95rem;
-  color: var(--ink); background: var(--ivory); transition: border-color .2s, background .2s;
+  width: 100%; padding: 11px 14px; border: 1px solid rgba(30, 24, 21, 0.14);
+  border-radius: 8px; font-family: var(--font-sans); font-size: 15px;
+  color: var(--ink); background: rgba(255, 255, 255, 0.82);
+  transition: border-color 0.2s, background 0.2s;
 }
 .field input:focus, .field select:focus, .field textarea:focus {
   border-color: var(--gold); background: var(--white); outline: none;
+  box-shadow: 0 0 0 3px rgba(197, 155, 56, 0.14);
 }
 
-.alert {
-  padding: 1rem 1.25rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem;
-  font-size: 0.92rem; border: 1px solid transparent;
+.rate-summary {
+  background: rgba(246, 240, 230, 0.75); border: 1px solid var(--line);
+  border-radius: 10px; padding: 16px; margin: 16px 0; font-size: 14.5px;
 }
+.rate-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.rate-row.total { border-bottom: none; padding-top: 10px; font-weight: 700; font-size: 17px; color: var(--burgundy); }
+
+.alert { padding: 14px 18px; border-radius: 10px; margin-bottom: 18px; font-size: 14.5px; border: 1px solid transparent; }
 .alert-success { background: #E9F6EF; color: var(--success); border-color: #B7E2CA; }
 .alert-error { background: #FCEBEC; color: var(--danger); border-color: #F2BEC1; }
 .alert-warning { background: #FEF6E6; color: var(--warning); border-color: #F1D8A5; }
 .alert-info { background: #EDF3FA; color: #1E4E79; border-color: #C3D9F0; }
 
-/* ---------- FAQ Accordion ---------- */
-.faq-list { display: flex; flex-direction: column; gap: 0.9rem; }
-.faq-item { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
-.faq-item summary {
-  padding: 1.25rem 1.5rem; font-family: var(--font-serif); font-size: 1.1rem;
-  cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-}
-.faq-item summary::after { content: "+"; font-family: var(--font-sans); font-size: 1.35rem; color: var(--gold); }
-.faq-item[open] summary::after { content: "−"; }
-.faq-answer { padding: 0 1.5rem 1.35rem; color: var(--muted); font-size: 0.95rem; }
-
-/* ---------- Map & Contact ---------- */
-.contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 3rem; align-items: start; }
-.info-row { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.4rem; }
+/* Contact & Map */
+.contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 44px; align-items: start; }
+.info-row { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
 .info-badge {
-  width: 44px; height: 44px; border-radius: 50%; background: var(--cream);
-  border: 1px solid var(--gold-hairline); color: var(--burgundy);
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.05rem;
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--glass-card-strong); border: 1px solid rgba(197, 155, 56, 0.35);
+  color: var(--burgundy); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.info-row strong { display: block; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
-.info-row a { color: var(--burgundy); text-decoration: none; border-bottom: 1px solid var(--gold-hairline); }
-.map-frame { width: 100%; height: 380px; border: 0; border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
+.info-badge svg { width: 20px; height: 20px; }
+.info-row strong { display: block; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+.info-row a { color: var(--burgundy); text-decoration: none; font-weight: 500; }
+.info-row a:hover { text-decoration: underline; }
+.map-frame { width: 100%; height: 390px; border: 0; border-radius: 14px; box-shadow: var(--glass-shadow); }
 
-/* ---------- Room Detail Gallery ---------- */
-.detail-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.8rem; align-items: start; }
-.detail-main-img { border-radius: var(--radius-md); overflow: hidden; aspect-ratio: 16 / 10; background: var(--walnut); cursor: pointer; }
-.detail-main-img picture, .detail-main-img img { width: 100%; height: 100%; object-fit: cover; }
-.detail-thumbs { display: flex; gap: 0.75rem; margin-top: 0.9rem; overflow-x: auto; }
-.detail-thumb {
-  width: 110px; height: 74px; border-radius: var(--radius-sm); overflow: hidden;
-  border: 2px solid transparent; cursor: pointer; flex-shrink: 0; opacity: 0.72; transition: all 0.2s;
+/* Gallery Filter & Lightbox */
+.filter-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+.filter-tab {
+  background: var(--glass-card); backdrop-filter: blur(12px);
+  border: 1px solid var(--line); color: var(--ink);
+  padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
 }
-.detail-thumb.active, .detail-thumb:hover { border-color: var(--gold); opacity: 1; }
-.detail-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.sticky-book-card { position: sticky; top: 6.2rem; }
-
-/* ---------- Summary Box & Confirmation ---------- */
-.rate-summary { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 1.2rem; margin: 1.1rem 0; font-size: 0.9rem; }
-.rate-row { display: flex; justify-content: space-between; padding: 0.35rem 0; border-bottom: 1px dashed var(--line); }
-.rate-row.total { border-bottom: none; padding-top: 0.65rem; font-weight: 700; font-size: 1.1rem; color: var(--burgundy); }
-
-/* ---------- Footer ---------- */
-.site-footer { background: var(--walnut); color: rgba(246, 239, 226, 0.78); padding: 4.5rem 0 2rem; border-top: 2px solid var(--gold-hairline); }
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.1fr; gap: 2.5rem; margin-bottom: 3rem; }
-.footer-brand img { width: 64px; height: 64px; border-radius: 10px; border: 1px solid var(--gold-hairline); margin-bottom: 1rem; object-fit: cover; }
-.site-footer h4 { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1rem; }
-.site-footer ul { list-style: none; }
-.site-footer li { margin-bottom: 0.55rem; font-size: 0.9rem; }
-.site-footer a { color: rgba(246, 239, 226, 0.8); text-decoration: none; transition: color .2s; }
-.site-footer a:hover { color: var(--gold-light); }
-.footer-bottom {
-  border-top: 1px solid rgba(194, 155, 56, 0.18); padding-top: 1.5rem;
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; font-size: 0.82rem;
+.filter-tab.active, .filter-tab:hover { background: var(--burgundy); color: var(--white); border-color: var(--burgundy); }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.gallery-item {
+  position: relative; border-radius: 12px; overflow: hidden;
+  aspect-ratio: 4 / 3; cursor: pointer; background: var(--charcoal);
+}
+.gallery-item picture, .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s var(--ease); }
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-caption {
+  position: absolute; inset: auto 12px 12px 12px; padding: 10px 14px; border-radius: 8px;
+  background: rgba(24, 19, 16, 0.62); backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14); color: var(--white); font-size: 13.5px;
 }
 
-/* ---------- Floating WhatsApp & Mobile Sticky CTA ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 999; background: rgba(18, 13, 10, 0.92);
+  display: none; align-items: center; justify-content: center; flex-direction: column;
+  padding: 2rem; backdrop-filter: blur(14px);
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 92vw; max-height: 78vh; border-radius: 8px; object-fit: contain; transition: transform 0.3s; cursor: zoom-in; }
+.lightbox img.zoomed { transform: scale(1.45); cursor: zoom-out; }
+.lightbox-cap { color: var(--ivory); margin-top: 14px; font-size: 15px; text-align: center; }
+.lightbox-close {
+  position: absolute; top: 20px; right: 24px; background: rgba(255,255,255,0.14);
+  color: var(--white); border: 1px solid rgba(255,255,255,0.22);
+  width: 44px; height: 44px; border-radius: 50%; font-size: 22px; cursor: pointer;
+}
+
+/* FAQ Accordion */
+.faq-list { display: flex; flex-direction: column; gap: 14px; }
+.faq-item {
+  background: var(--glass-card-strong); backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border-subtle); border-radius: 12px; overflow: hidden;
+  box-shadow: var(--glass-shadow);
+}
+.faq-item summary {
+  padding: 18px 22px; font-family: var(--font-serif); font-size: 18px; color: var(--ink);
+  cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px;
+}
+.faq-item summary::after { content: "+"; font-family: var(--font-sans); font-size: 22px; color: var(--gold); }
+.faq-item[open] summary::after { content: "-"; }
+.faq-answer { padding: 0 22px 18px; color: var(--body); font-size: 15px; }
+
+/* ---------- Sona Dark Charcoal-Walnut Footer ---------- */
+.footer-section {
+  background: var(--charcoal);
+  color: rgba(246, 240, 230, 0.78);
+  border-top: 1px solid rgba(197, 155, 56, 0.24);
+}
+.footer-main { padding: 76px 0 44px; }
+.footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 48px; }
+.footer-brand img { width: 54px; height: 54px; border-radius: 10px; border: 1px solid rgba(197, 155, 56, 0.4); margin-bottom: 16px; object-fit: cover; }
+.footer-brand h3 { font-size: 22px; color: var(--white); margin-bottom: 12px; }
+.footer-section h4 {
+  font-family: var(--font-sans); font-size: 13px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 18px;
+}
+.footer-section ul { list-style: none; }
+.footer-section li { margin-bottom: 10px; font-size: 14.5px; }
+.footer-section a { color: rgba(246, 240, 230, 0.80); text-decoration: none; transition: color 0.2s; }
+.footer-section a:hover { color: var(--gold-light); }
+
+.copyright-option {
+  background: rgba(12, 9, 7, 0.35);
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13.5px;
+}
+.copyright-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.copyright-links { display: flex; gap: 22px; flex-wrap: wrap; list-style: none; }
+
+/* ---------- Floating WhatsApp, Mobile Sticky Bar & NDPA Cookie Consent ---------- */
 .wa-fab {
-  position: fixed; right: 1.35rem; bottom: 1.35rem; z-index: 90;
-  width: 56px; height: 56px; border-radius: 50%; background: #1B7E43; color: #fff;
+  position: fixed; right: 20px; bottom: 20px; z-index: 100;
+  width: 54px; height: 54px; border-radius: 50%; background: #1B7E43; color: var(--white);
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 10px 26px rgba(27, 126, 67, 0.36); text-decoration: none;
+  box-shadow: 0 12px 28px rgba(27, 126, 67, 0.34); text-decoration: none;
   transition: transform 0.22s var(--ease);
 }
-.wa-fab:hover { transform: scale(1.08); }
-.wa-fab svg { width: 27px; height: 27px; fill: currentColor; }
+.wa-fab:hover { transform: scale(1.07); }
+.wa-fab svg { width: 25px; height: 25px; }
 
 .mobile-book-bar {
-  display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
-  background: var(--walnut); padding: 0.7rem 1rem; border-top: 1px solid var(--gold-hairline);
-  justify-content: space-between; align-items: center; gap: 0.75rem;
+  display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 105;
+  background: rgba(30, 24, 21, 0.90);
+  backdrop-filter: blur(18px);
+  padding: 10px 14px; border-top: 1px solid rgba(197, 155, 56, 0.28);
+  justify-content: space-between; align-items: center; gap: 10px;
 }
 
-/* ---------- Cookie Consent Banner (NDPA 2023) ---------- */
 .cookie-bar {
-  position: fixed; right: 1.35rem; bottom: 5.4rem; z-index: 120; max-width: 390px;
-  background: var(--walnut); color: var(--cream); border: 1px solid var(--gold-hairline);
-  border-radius: var(--radius-md); padding: 1.05rem 1.2rem; box-shadow: var(--shadow-lg);
-  font-size: 0.82rem; display: none;
+  position: fixed; right: 20px; bottom: 86px; z-index: 130; max-width: 380px;
+  background: rgba(30, 24, 21, 0.90);
+  backdrop-filter: blur(22px) saturate(160%);
+  color: var(--ivory); border: 1px solid rgba(197, 155, 56, 0.35);
+  border-radius: 14px; padding: 18px 20px; box-shadow: var(--glass-shadow-lg);
+  font-size: 13.5px; display: none;
 }
 .cookie-bar.show { display: block; }
-.cookie-actions { display: flex; gap: 0.6rem; margin-top: 0.75rem; }
+.cookie-actions { display: flex; gap: 10px; margin-top: 12px; }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 1024px) {
-  .booking-bar { grid-template-columns: repeat(2, 1fr); }
-  .booking-bar .btn { grid-column: 1 / -1; }
-  .amen-grid { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  .detail-layout, .split-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+/* ---------- Multi-Device Responsive Breakpoints (1920 -> 360px) ---------- */
+@media (max-width: 1180px) {
+  .hp-room-grid { grid-template-columns: repeat(2, 1fr); }
+  .hp-room-item { height: 480px; }
 }
-@media (max-width: 820px) {
-  .nav-links {
-    display: none; position: absolute; top: 100%; left: 0; right: 0;
-    background: var(--ivory); flex-direction: column; align-items: flex-start;
-    padding: 1.2rem 1.5rem 1.6rem; gap: 0.85rem; border-bottom: 1px solid var(--line);
-    box-shadow: var(--shadow-md);
-  }
-  .nav-links.open { display: flex; }
-  .menu-toggle { display: inline-flex; }
-  .nav-actions .btn { display: none; }
-  .room-grid, .gallery-grid, .form-grid { grid-template-columns: 1fr; }
-  .hero-controls { display: none; }
+@media (max-width: 991px) {
+  .top-nav, .mainmenu { display: none; }
+  .canvas-open { display: inline-flex; }
+  .hero-section { padding: 48px 0 68px; min-height: auto; }
+  .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+  .about-grid, .contact-grid, .detail-layout { grid-template-columns: 1fr; gap: 32px; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .ed-card, .ed-card.wide { grid-column: span 6; height: 340px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .sticky-book-card { position: static; }
   .mobile-book-bar { display: flex; }
-  .wa-fab { bottom: 4.8rem; }
-  body { padding-bottom: 64px; }
+  .wa-fab { bottom: 76px; }
+  .cookie-bar { right: 14px; left: 14px; bottom: 138px; max-width: none; }
+  body { padding-bottom: 66px; }
 }
-@media (max-width: 560px) {
-  .booking-bar { grid-template-columns: 1fr; }
-  .amen-grid, .footer-grid { grid-template-columns: 1fr; }
-  .feature-list { grid-template-columns: 1fr; }
-  .topbar-inner { justify-content: center; text-align: center; }
+@media (max-width: 767px) {
+  .spad { padding: 64px 0; }
+  .about-dual-pics { grid-template-columns: 1fr; }
+  .about-pic-frame { aspect-ratio: 4 / 3; }
+  .services-grid, .hp-room-grid, .rooms-boxed-grid, .gallery-grid, .form-grid, .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .hp-room-item { height: 460px; }
+  /* Show room details cleanly on touch screens without requiring hover */
+  .hr-details-reveal { max-height: 280px; opacity: 1; margin-top: 12px; }
+  .ed-card, .ed-card.wide { grid-column: span 12; height: 300px; }
+  .glass-booking-card, .panel { padding: 24px 20px; }
+  .testimonial-glass { padding: 30px 22px; }
 }

@@ -7,7 +7,7 @@
     <?= csrf_field() ?>
     <input type="hidden" name="action" value="upload_media">
     <div class="form-row">
-      <div class="field"><label>Select Image File(s) — Multiple Supported</label><input id="multiMediaInput" type="file" name="files[]" accept="image/jpeg,image/png,image/webp,image/gif" multiple required></div>
+      <div class="field"><label>Select Image File(s) - Multiple Supported</label><input id="multiMediaInput" type="file" name="files[]" accept="image/jpeg,image/png,image/webp,image/gif" multiple required></div>
       <div class="field"><label>Assign Section Tag</label>
         <select name="section_tag">
           <option value="hero">Homepage Hero</option>
