@@ -10,7 +10,7 @@ $step = $loginStep ?? 'credentials';
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Administration Sign In - <?= e($hotelName) ?></title>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="/assets/css/admin.css?v=202612">
+  <link rel="stylesheet" href="<?= e(asset_url('/assets/css/admin.css')) ?>">
   <style>
     body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1.5rem;background:linear-gradient(135deg,#1F1713 0%,#3B1B1D 100%);}
     .login-card{background:#fff;border:1px solid #E6DDD0;border-radius:14px;padding:2.3rem;width:100%;max-width:430px;box-shadow:0 24px 60px rgba(0,0,0,.35);}
@@ -21,7 +21,7 @@ $step = $loginStep ?? 'credentials';
 <body>
 <div class="login-card">
   <div class="login-head">
-    <img src="<?= e(MediaManager::url($logoId, true)) ?>" alt="<?= e($hotelName) ?>">
+    <img src="<?= e(MediaManager::url($logoId, false)) ?>" alt="<?= e($hotelName) ?>" width="112" height="84">
     <h1 style="font-size:1.5rem;margin-bottom:.25rem;"><?= e($hotelName) ?></h1>
     <p style="font-size:.84rem;color:#6C5F54;">Hotel Management &amp; Administration Portal</p>
   </div>

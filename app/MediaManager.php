@@ -51,11 +51,14 @@ class MediaManager
     {
         $m = self::getById($mediaId) ?? self::fallback();
         $file = $thumb && !empty($m['thumb_filename']) ? $m['thumb_filename'] : $m['filename'];
-        if (!is_file(self::uploadDir() . '/' . $file)) {
+        $fullPath = self::uploadDir() . '/' . $file;
+        if (!is_file($fullPath)) {
             $fb = self::fallback();
             $file = $fb['filename'];
+            $fullPath = self::uploadDir() . '/' . $file;
         }
-        return '/uploads/media/' . rawurlencode($file);
+        $ver = is_file($fullPath) ? ('?v=' . filemtime($fullPath)) : '';
+        return '/uploads/media/' . rawurlencode($file) . $ver;
     }
 
     public static function pictureTag(
@@ -67,14 +70,17 @@ class MediaManager
     ): string {
         $m = self::getById($mediaId) ?? self::fallback();
         $file = $thumb && !empty($m['thumb_filename']) ? $m['thumb_filename'] : $m['filename'];
-        if (!is_file(self::uploadDir() . '/' . $file)) {
+        $fullPath = self::uploadDir() . '/' . $file;
+        if (!is_file($fullPath)) {
             $m = self::fallback();
             $file = $m['filename'];
+            $fullPath = self::uploadDir() . '/' . $file;
         }
-        $webp = (!$thumb && !empty($m['webp_filename']) && is_file(self::uploadDir() . '/' . $m['webp_filename']))
-            ? '/uploads/media/' . rawurlencode($m['webp_filename'])
+        $webpPath = (!$thumb && !empty($m['webp_filename'])) ? (self::uploadDir() . '/' . $m['webp_filename']) : '';
+        $webp = ($webpPath !== '' && is_file($webpPath))
+            ? '/uploads/media/' . rawurlencode($m['webp_filename']) . '?v=' . filemtime($webpPath)
             : null;
-        $src   = '/uploads/media/' . rawurlencode($file);
+        $src   = '/uploads/media/' . rawurlencode($file) . (is_file($fullPath) ? ('?v=' . filemtime($fullPath)) : '');
         $alt   = $altOverride !== '' ? $altOverride : ($m['alt_text'] ?: ($m['title'] ?: Settings::get('hotel_name', 'Brentford Retro Apartments')));
         $fx    = (int)($m['focal_x'] ?? 50);
         $fy    = (int)($m['focal_y'] ?? 50);

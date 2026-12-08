@@ -67,7 +67,7 @@ $expKeys = ['amenities', 'cafe', 'gallery', 'offers', 'location', 'faqs'];
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/public.css?v=202612b">
+  <link rel="stylesheet" href="<?= e(asset_url('/assets/css/public.css')) ?>">
 
   <script type="application/ld+json"><?= json_encode($schemaJson, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
   <?php if ($gaId !== '' && !is_staging()): ?>
@@ -89,7 +89,7 @@ $expKeys = ['amenities', 'cafe', 'gallery', 'offers', 'location', 'faqs'];
 <aside class="offcanvas-drawer" id="offcanvasDrawer" aria-label="Mobile navigation">
   <div class="offcanvas-head">
     <a class="brand" href="/">
-      <span class="brand-mark"><img src="<?= e(MediaManager::url($logoMediaId, true)) ?>" alt="<?= e($hotelName) ?>" width="40" height="40"></span>
+      <span class="brand-mark"><img src="<?= e(MediaManager::url($logoMediaId, false)) ?>" alt="<?= e($hotelName) ?>" width="60" height="45"></span>
       <span class="brand-wordmark" style="font-size:19px;"><?= e($shortName) ?><span class="dot">.</span></span>
     </a>
     <button class="offcanvas-close" id="offcanvasClose" type="button" aria-label="Close navigation menu">
@@ -148,7 +148,7 @@ $expKeys = ['amenities', 'cafe', 'gallery', 'offers', 'location', 'faqs'];
   <div class="menu-item">
     <div class="container menu-inner">
       <a class="brand" href="/">
-        <span class="brand-mark"><img src="<?= e(MediaManager::url($logoMediaId, true)) ?>" alt="<?= e($hotelName) ?> logo" width="44" height="44"></span>
+        <span class="brand-mark"><img src="<?= e(MediaManager::url($logoMediaId, false)) ?>" alt="<?= e($hotelName) ?> logo" width="60" height="45"></span>
         <span>
           <span class="brand-wordmark"><?= e($shortName) ?><span class="dot">.</span></span>
           <span class="brand-sub"><?= e($subline) ?></span>
@@ -203,7 +203,7 @@ $expKeys = ['amenities', 'cafe', 'gallery', 'offers', 'location', 'faqs'];
   <div class="container footer-main">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="<?= e(MediaManager::url($logoMediaId, true)) ?>" alt="<?= e($hotelName) ?>" width="54" height="54" loading="lazy">
+        <img src="<?= e(MediaManager::url($logoMediaId, false)) ?>" alt="<?= e($hotelName) ?>" width="96" height="72" loading="lazy">
         <h3><?= e($hotelName) ?></h3>
         <p style="font-size:14.5px;max-width:340px;line-height:1.7;margin-bottom:18px;"><?= e(Settings::get('footer_about')) ?></p>
         <div style="display:flex;gap:14px;font-size:13.5px;">
@@ -282,6 +282,6 @@ $expKeys = ['amenities', 'cafe', 'gallery', 'offers', 'location', 'faqs'];
   </div>
 </div>
 
-<script src="/assets/js/public.js?v=202612b" defer></script>
+<script src="<?= e(asset_url('/assets/js/public.js')) ?>" defer></script>
 </body>
 </html>

@@ -58,6 +58,14 @@ function app_url(string $path = ''): string
     return rtrim($base, '/') . '/' . ltrim($path, '/');
 }
 
+function asset_url(string $path): string
+{
+    $clean = '/' . ltrim($path, '/');
+    $fsPath = PUBLIC_PATH . $clean;
+    $ver = is_file($fsPath) ? (string)filemtime($fsPath) : '1';
+    return $clean . '?v=' . $ver;
+}
+
 function csrf_token(): string
 {
     if (empty($_SESSION['_csrf_token'])) {

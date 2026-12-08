@@ -57,13 +57,13 @@ $navGroups = [
   <link rel="icon" href="<?= e(MediaManager::url($logoId, true)) ?>" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/admin.css?v=202612">
+  <link rel="stylesheet" href="<?= e(asset_url('/assets/css/admin.css')) ?>">
 </head>
 <body>
 <div class="admin-shell">
   <aside class="sidebar" id="adminSidebar">
     <div class="sidebar-brand">
-      <img src="<?= e(MediaManager::url($logoId, true)) ?>" alt="Logo">
+      <img src="<?= e(MediaManager::url($logoId, false)) ?>" alt="<?= e($hotelName) ?> logo" width="54" height="40">
       <div>
         <strong>Brentford PMS</strong>
         <small>Hotel Operations</small>
@@ -119,6 +119,6 @@ $navGroups = [
     </div>
   </div>
 </div>
-<script src="/assets/js/admin.js?v=202612" defer></script>
+<script src="<?= e(asset_url('/assets/js/admin.js')) ?>" defer></script>
 </body>
 </html>
