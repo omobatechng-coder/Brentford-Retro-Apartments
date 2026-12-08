@@ -64,9 +64,9 @@
         <article class="room-boxed-card">
           <a href="/rooms/<?= e($r['slug']) ?>" class="room-boxed-photo">
             <?= MediaManager::pictureTag((int)$r['primary_media_id'], $r['name']) ?>
-            <span class="room-avail-badge" style="color:<?= $avail > 0 ? 'var(--success)' : 'var(--danger)' ?>;">
-              <?= $avail > 0 ? "{$avail} Available" : 'Unavailable for Dates' ?>
-            </span>
+            <?php if ($searchResult && $searchResult['ok'] && $avail <= 0): ?>
+              <span class="room-avail-badge" style="color:var(--danger);">Unavailable for Dates</span>
+            <?php endif; ?>
           </a>
           <div class="room-boxed-body">
             <h3><a href="/rooms/<?= e($r['slug']) ?>" style="text-decoration:none;"><?= e($r['name']) ?></a></h3>
@@ -84,8 +84,7 @@
 
             <?php if ($pricing && $pricing['ok']): ?>
               <div class="rate-summary" style="margin:0 0 18px;">
-                <div class="rate-row"><span><?= (int)$pricing['nights'] ?> night(s) stay total</span><strong><?= e(money($pricing['total_amount'])) ?></strong></div>
-                <div class="rate-row" style="border:none;font-size:13px;color:var(--muted);"><span>Deposit required (<?= (float)$pricing['deposit_percent'] ?>%)</span><span><?= e(money($pricing['deposit_required'])) ?></span></div>
+                <div class="rate-row" style="border:none;"><span><?= (int)$pricing['nights'] ?> night(s) stay total</span><strong><?= e(money($pricing['total_amount'])) ?></strong></div>
               </div>
             <?php endif; ?>
 

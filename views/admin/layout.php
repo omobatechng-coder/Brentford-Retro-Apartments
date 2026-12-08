@@ -31,11 +31,9 @@ $navGroups = [
     'Website & Content' => [
         ['media', 'Media Library', 'media.manage', 0],
         ['homepage', 'Homepage & Hero', 'homepage.manage', 0],
-        ['cms', 'Pages, Gallery & FAQs', 'cms.manage', 0],
+        ['cms', 'Pages & Gallery', 'cms.manage', 0],
         ['cafe', 'Café & Lounge', 'cafe.manage', 0],
         ['amenities', 'Amenities', 'amenities.manage', 0],
-        ['offers', 'Special Offers', 'offers.manage', 0],
-        ['feedback', 'Feedback & Reviews', 'feedback.manage', $newFb],
         ['enquiries', 'Website Enquiries', 'enquiries.manage', $newEnq],
         ['seo', 'SEO & Location', 'seo.manage', 0],
     ],

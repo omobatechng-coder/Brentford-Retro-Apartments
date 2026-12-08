@@ -19,7 +19,7 @@ ON DUPLICATE KEY UPDATE name = VALUES(name), permissions_json = VALUES(permissio
 INSERT INTO media_library (id, filename, webp_filename, thumb_filename, original_name, mime_type, file_size, width, height, title, alt_text, section_tag, focal_x, focal_y, is_visible, sort_order) VALUES
 (1, 'hero-lobby.jpg', 'hero-lobby.webp', 'thumb_hero-lobby.jpg', 'hero-lobby.jpg', 'image/jpeg', 194500, 1600, 900, 'Brentford Grand Lobby', 'Warm walnut wood and burgundy velvet reception lobby at Brentford Retro Apartments, Kaduna', 'hero', 50, 50, 1, 1),
 (2, 'hero-suite.jpg', 'hero-suite.webp', 'thumb_hero-suite.jpg', 'hero-suite.jpg', 'image/jpeg', 185000, 1600, 900, 'Vintage Elegance Signature Suite', 'Sunlit classic suite interior at Brentford Retro Apartments, Ungwan Rimi, Kaduna', 'hero', 50, 50, 1, 2),
-(3, 'room-studio.jpg', 'room-studio.webp', 'thumb_room-studio.jpg', 'room-studio.jpg', 'image/jpeg', 169000, 1400, 1050, 'Studio Room', 'Studio Room at Brentford Retro Apartments with queen bed, vintage decor and soft ambient lighting', 'rooms', 50, 50, 1, 3),
+(3, 'room-studio.jpg', 'room-studio.webp', 'thumb_room-studio.jpg', 'room-studio.jpg', 'image/jpeg', 69530, 1024, 571, 'Studio Room Bedroom', 'Studio Room at Brentford Retro Apartments featuring queen bed, warm wood headboard, bedside reading lamps and en-suite bathroom', 'rooms', 50, 50, 1, 3),
 (4, 'room-executive.jpg', 'room-executive.webp', 'thumb_room-executive.jpg', 'room-executive.jpg', 'image/jpeg', 164000, 1400, 1050, 'Executive Suite', 'Executive Suite at Brentford Retro Apartments featuring king bed, sitting area and executive work desk', 'rooms', 50, 50, 1, 4),
 (5, 'room-vip.jpg', 'room-vip.webp', 'thumb_room-vip.jpg', 'room-vip.jpg', 'image/jpeg', 200000, 1400, 1050, 'VIP Suite', 'VIP Suite at Brentford Retro Apartments with private lounge and luxury bath access', 'rooms', 50, 50, 1, 5),
 (6, 'room-presidential.jpg', 'room-presidential.webp', 'thumb_room-presidential.jpg', 'room-presidential.jpg', 'image/jpeg', 245000, 1400, 1050, 'Presidential Suite', 'Presidential Suite at Brentford Retro Apartments with sprawling lounge and classic elegance', 'rooms', 50, 50, 1, 6),
@@ -28,7 +28,10 @@ INSERT INTO media_library (id, filename, webp_filename, thumb_filename, original
 (9, 'luxury-bath.jpg', 'luxury-bath.webp', 'thumb_luxury-bath.jpg', 'luxury-bath.jpg', 'image/jpeg', 171000, 1400, 1050, 'En-Suite Luxury Bathroom', 'En-suite marble bathroom with rain shower and soaking bath at Brentford Retro Apartments', 'bathrooms', 50, 50, 1, 9),
 (10, 'brentford-crest.jpg', 'brentford-crest.webp', 'thumb_brentford-crest.jpg', 'brentford-official-logo.jpg', 'image/jpeg', 13015, 442, 331, 'Brentford Official Logo', 'Brentford Retro Apartments official gold brand logo', 'brand', 50, 50, 1, 10),
 (11, 'cafe-seating.jpg', 'cafe-seating.webp', 'thumb_cafe-seating.jpg', 'cafe-seating.jpg', 'image/jpeg', 93776, 1024, 571, 'Brentford Cafe Dining Tables', 'Warm leather armchairs and brass-base dining tables inside Brentford Cafe, Ungwan Rimi, Kaduna', 'cafe', 50, 50, 1, 11),
-(12, 'cafe-banquette.jpg', 'cafe-banquette.webp', 'thumb_cafe-banquette.jpg', 'cafe-banquette.jpg', 'image/jpeg', 84528, 1024, 571, 'Brentford Cafe Lounge Booths', 'Comfortable leather banquette seating inside Brentford Retro Apartments Cafe and Lounge', 'cafe', 50, 50, 1, 12)
+(12, 'cafe-banquette.jpg', 'cafe-banquette.webp', 'thumb_cafe-banquette.jpg', 'cafe-banquette.jpg', 'image/jpeg', 84528, 1024, 571, 'Brentford Cafe Lounge Booths', 'Comfortable leather banquette seating inside Brentford Retro Apartments Cafe and Lounge', 'cafe', 50, 50, 1, 12),
+(13, 'room-studio-lounge.jpg', 'room-studio-lounge.webp', 'thumb_room-studio-lounge.jpg', 'room-studio-lounge.jpg', 'image/jpeg', 61552, 1024, 571, 'Studio Room Sitting Area & Smart TV', 'Studio Room lounge corner with plush beige armchairs, nested wooden tables and wall-mounted Smart TV at Brentford Retro Apartments', 'rooms', 50, 50, 1, 13),
+(14, 'room-studio-seating.jpg', 'room-studio-seating.webp', 'thumb_room-studio-seating.jpg', 'room-studio-seating.jpg', 'image/jpeg', 63011, 1024, 571, 'Studio Room Lounge & Sofa Seating', 'Studio Room spacious seating area with twin velvet armchairs, sofa and Smart TV at Brentford Retro Apartments', 'rooms', 50, 50, 1, 14),
+(15, 'room-studio-kitchenette.jpg', 'room-studio-kitchenette.webp', 'thumb_room-studio-kitchenette.jpg', 'room-studio-kitchenette.jpg', 'image/jpeg', 46083, 1024, 571, 'Studio Room Private Kitchenette', 'Studio Room private kitchenette with marble countertop, sink, microwave and electric kettle at Brentford Retro Apartments', 'rooms', 50, 50, 1, 15)
 ON DUPLICATE KEY UPDATE title = VALUES(title), alt_text = VALUES(alt_text), width = VALUES(width), height = VALUES(height), file_size = VALUES(file_size);
 
 -- 3. SITE SETTINGS (Migrated directly from preview NEW.html; 100% Admin Editable)
@@ -118,9 +121,9 @@ INSERT IGNORE INTO homepage_sections (id, section_key, section_type, eyebrow, he
 (1, 'about', 'builtin', 'Our Story', 'A Retro Soul, A Modern Heart', 'Old-world warmth, new-world comfort. Brentford is not just a place to stay. It is a place to remember.', 'Read Our Story', '/about', 1, 1),
 (2, 'amenities', 'builtin', 'Executive Modern Amenities', 'Everything You Need, Done Beautifully', 'Carefully maintained facilities designed for comfort, convenience, and peace of mind throughout your stay.', 'Explore Amenities', '/amenities', 1, 2),
 (3, 'rooms', 'builtin', 'Accommodation', 'Our Signature Suites', 'Four thoughtfully curated accommodation categories blending vintage elegance with executive modern comfort.', 'View All Suites', '/rooms', 1, 3),
-(4, 'testimonials', 'builtin', 'Verified Guest Voices', 'What Our Guests Say', 'Genuine reflections published exclusively from verified Brentford Retro Apartments stays.', 'Share Your Feedback', '/contact#feedback', 1, 4),
+(4, 'testimonials', 'builtin', 'Guest Voices', 'What Our Guests Say', '', '', '', 0, 4),
 (5, 'gallery', 'builtin', 'The Brentford Experience', 'Spaces, Cafe & Interiors', 'Explore our reception, in-house cafe, suites, and classic architectural details.', 'View Full Gallery', '/gallery', 1, 5),
-(6, 'offers', 'builtin', 'Packages & Privileges', 'Special Offers', 'Exclusive direct booking packages and seasonal privileges published by management.', 'View Offers', '/offers', 1, 6),
+(6, 'offers', 'builtin', 'Packages', 'Packages', '', '', '', 0, 6),
 (7, 'location', 'builtin', 'Ungwan Rimi, Kaduna', 'Find Us in Kaduna', 'House 1, Queen Amina Road, Ungwan Rimi, Kaduna State, Nigeria.', 'Directions & Map', '/location', 1, 7),
 (8, 'contact_cta', 'builtin', 'Reservations', 'Book Your Stay', 'Reach out to reserve your suite or plan an event. Our team responds promptly day or night.', 'Reserve Online Now', '/reservations', 1, 8);
 
@@ -128,36 +131,36 @@ INSERT IGNORE INTO homepage_sections (id, section_key, section_type, eyebrow, he
 INSERT INTO room_categories (id, code, slug, name, short_description, full_description, base_rate, weekend_rate, max_occupancy, base_occupancy, extra_guest_fee, breakfast_rate, breakfast_included, deposit_percent, min_stay, max_stay, late_checkout_fee, bed_configuration, room_size_sqm, bathroom_facilities, amenities_json, primary_media_id, verification_notes, is_featured, is_published, sort_order) VALUES
 (1, 'STD', 'studio-room', 'Studio Room',
  'Warm vintage decor with a queen bed, curated retro furnishings and soft ambient lighting.',
- 'Warm vintage decor with a queen bed, curated retro furnishings and soft ambient lighting. Designed for guests who appreciate classic charm alongside executive modern conveniences including Smart TV, high-speed Wi-Fi, an en-suite bathroom, and breakfast included.',
- 70000.00, NULL, 2, 2, 0.00, 0.00, 1, 50.00, 1, 30, 0.00, 'Queen bed', 30, 'En-suite bathroom',
+ 'Warm vintage decor with a queen bed, curated retro furnishings and soft ambient lighting. Designed for guests who appreciate classic charm alongside executive modern conveniences including Smart TV, high-speed Wi-Fi, an en-suite bathroom, private lounge seating, kitchenette, and breakfast included.',
+ 70000.00, NULL, 2, 2, 0.00, 0.00, 1, 0.00, 1, 30, 0.00, 'Queen bed', 30, 'En-suite bathroom',
  '["Queen bed & vintage decor","Smart TV & Wi-Fi","En-suite bathroom","Breakfast included"]',
  3, 'Verify before launch: Breakfast included policy.', 1, 1, 1),
 
 (2, 'EXC', 'executive-suite', 'Executive Suite',
  'Spacious executive suite marrying mid-century elegance with a work lounge and rain shower.',
  'Spacious executive suite marrying mid-century elegance with a work lounge and rain shower. Thoughtfully outfitted with a plush king bed, comfortable sitting area, executive work desk, mini bar and coffee set, and full air conditioning.',
- 100000.00, NULL, 2, 2, 0.00, 0.00, 0, 50.00, 1, 30, 0.00, 'King bed & sitting area', 44, 'En-suite rain shower',
+ 100000.00, NULL, 2, 2, 0.00, 0.00, 0, 0.00, 1, 30, 0.00, 'King bed & sitting area', 44, 'En-suite rain shower',
  '["King bed & sitting area","Executive work desk","Mini bar & coffee set","Air conditioning"]',
  4, 'Verify before launch: Mini bar & coffee set inclusions.', 1, 1, 2),
 
 (3, 'VIP', 'vip-suite', 'VIP Suite',
  'Our grand VIP suite featuring a private lounge, jacuzzi bath and premium service for distinguished guests.',
  'Our grand VIP suite featuring a private lounge, jacuzzi bath and premium service for distinguished guests. Enjoy an expansive king bedroom, dedicated private lounge, jacuzzi bathtub, complimentary dinner, and attentive butler-style service.',
- 150000.00, NULL, 3, 2, 0.00, 0.00, 0, 50.00, 1, 30, 0.00, 'King bed & private lounge', 62, 'Jacuzzi bathtub & en-suite bathroom',
+ 150000.00, NULL, 3, 2, 0.00, 0.00, 0, 0.00, 1, 30, 0.00, 'King bed & private lounge', 62, 'Jacuzzi bathtub & en-suite bathroom',
  '["King bed & private lounge","Jacuzzi bathtub","Complimentary dinner","Butler-style service"]',
  5, 'Verify before launch: Jacuzzi bathtub, complimentary dinner & butler-style service.', 1, 1, 3),
 
 (4, 'PRS', 'presidential-suite', 'Presidential Suite',
  'The finest address at Brentford, with a sprawling lounge, luxury bath and butler-style service for distinguished guests.',
  'The finest address at Brentford, with a sprawling lounge, luxury bath and butler-style service for true royalty. Featuring a king bed and grand private lounge, luxury jacuzzi bath, complimentary dinner, and dedicated butler-style hospitality.',
- 200000.00, NULL, 4, 2, 0.00, 0.00, 0, 50.00, 1, 30, 0.00, 'King bed & grand lounge', 90, 'Luxury jacuzzi bath & en-suite bathroom',
+ 200000.00, NULL, 4, 2, 0.00, 0.00, 0, 0.00, 1, 30, 0.00, 'King bed & grand lounge', 90, 'Luxury jacuzzi bath & en-suite bathroom',
  '["King bed & grand lounge","Luxury jacuzzi bath","Complimentary dinner","Butler-style service"]',
  6, 'Verify before launch: Luxury jacuzzi bath, complimentary dinner & butler-style service.', 1, 1, 4)
 ON DUPLICATE KEY UPDATE name = VALUES(name), base_rate = VALUES(base_rate), short_description = VALUES(short_description), full_description = VALUES(full_description);
 
 -- Room Photos
 INSERT IGNORE INTO room_photos (category_id, media_id, is_primary, sort_order) VALUES
-(1, 3, 1, 1), (1, 9, 0, 2), (1, 2, 0, 3),
+(1, 3, 1, 1), (1, 13, 0, 2), (1, 14, 0, 3), (1, 15, 0, 4),
 (2, 4, 1, 1), (2, 9, 0, 2), (2, 2, 0, 3),
 (3, 5, 1, 1), (3, 9, 0, 2), (3, 1, 0, 3),
 (4, 6, 1, 1), (4, 9, 0, 2), (4, 5, 0, 3);
@@ -191,25 +194,18 @@ INSERT IGNORE INTO cafe_categories (id, name, description, sort_order, is_active
 
 -- 9. GALLERY ITEMS (Managed through Media Library)
 INSERT IGNORE INTO gallery_items (id, media_id, category, caption, is_featured, is_visible, sort_order) VALUES
-(1, 1, 'lobby_reception', 'Grand Lobby at Brentford Retro Apartments, Kaduna', 1, 1, 1),
-(2, 8, 'lobby_reception', 'Reception and Front Desk at House 1, Queen Amina Road', 1, 1, 2),
+(1, 3, 'suites', 'Studio Room: Queen Bed, Wood Headboard and En-Suite Bath', 1, 1, 1),
+(2, 13, 'suites', 'Studio Room: Plush Armchairs and Smart TV Lounge', 1, 1, 2),
 (3, 7, 'cafe_lounge', 'In-House Cafe Interior: Warm Wood Paneling and Dining Lounge', 1, 1, 3),
 (4, 11, 'cafe_lounge', 'Brentford Cafe: Brass Pedestal Tables and Leather Armchairs', 1, 1, 4),
 (5, 12, 'cafe_lounge', 'Brentford Cafe: Cozy Leather Banquette Seating', 1, 1, 5),
-(6, 5, 'suites', 'VIP Suite: Private Lounge and Distinguished Comfort', 0, 1, 6),
-(7, 6, 'suites', 'Presidential Suite: Grand Lounge and Executive Luxury', 0, 1, 7),
-(8, 3, 'suites', 'Studio Room: Warm Vintage Decor and Queen Bed', 0, 1, 8),
-(9, 4, 'suites', 'Executive Suite: Mid-Century Elegance and Work Lounge', 0, 1, 9),
-(10, 9, 'bathrooms', 'En-Suite Bathroom: Classic Marble and Rain Shower', 0, 1, 10),
-(11, 2, 'experience', 'Vintage Elegance, Modern Comfort in Ungwan Rimi', 0, 1, 11);
-
--- 10. FAQS (Factual only)
-INSERT IGNORE INTO faqs (id, question, answer, category, is_published, sort_order) VALUES
-(1, 'Where is Brentford Retro Apartments located?', 'Brentford Retro Apartments is located at House 1, Queen Amina Road, Ungwan Rimi, Kaduna State, Nigeria.', 'Location', 1, 1),
-(2, 'What are your check-in and check-out times?', 'Check-in is from 1:00 PM and check-out is by 12:00 PM. Please contact our reception team on 0905 555 0267 or WhatsApp 0812 101 6655 if you require special arrival arrangements.', 'Reservations', 1, 2),
-(3, 'How do I book a suite at Brentford Retro Apartments?', 'Select your check-in and check-out dates and preferred suite on our Reservations page. Your booking is saved immediately with a unique reference number and opens a pre-filled WhatsApp message to 0812 101 6655 so our team can confirm availability and share payment instructions.', 'Reservations', 1, 3),
-(4, 'Which room categories are available?', 'We offer four suite categories: Studio Room, Executive Suite, VIP Suite, and Presidential Suite. Current nightly rates and live availability are displayed on our Suites and Reservations pages.', 'Accommodation', 1, 4),
-(5, 'Is parking and 24-hour power available?', 'Yes. We provide fenced, guarded on-site parking and uninterrupted power backup day and night, alongside high-speed Wi-Fi and full air conditioning.', 'Amenities', 1, 5);
+(6, 14, 'suites', 'Studio Room: Spacious Twin-Armchair and Sofa Seating', 0, 1, 6),
+(7, 15, 'suites', 'Studio Room: Private Kitchenette with Microwave and Kettle', 0, 1, 7),
+(8, 4, 'suites', 'Executive Suite: Mid-Century Elegance and Work Lounge', 0, 1, 8),
+(9, 5, 'suites', 'VIP Suite: Private Lounge and Distinguished Comfort', 0, 1, 9),
+(10, 6, 'suites', 'Presidential Suite: Grand Lounge and Executive Luxury', 0, 1, 10),
+(11, 8, 'lobby_reception', 'Reception and Front Desk at House 1, Queen Amina Road', 0, 1, 11),
+(12, 9, 'bathrooms', 'En-Suite Bathroom: Classic Marble and Rain Shower', 0, 1, 12);
 
 -- 11. WEBSITE CMS PAGES
 INSERT IGNORE INTO website_pages (slug, title, subtitle, hero_media_id, body_html, is_published) VALUES
@@ -251,7 +247,7 @@ INSERT IGNORE INTO whatsapp_templates (template_key, title, meta_template_name, 
 'New Hotel Reservation\nHello {{hotel_name}}.\nI would like to make a reservation.\n\nBooking Reference: {{booking_ref}}\nGuest Name: {{guest_name}}\nGuest Phone: {{guest_phone}}\nRoom: {{room_category}}\nAllocated Unit: {{room_number}}\nCheck-in: {{check_in}} ({{checkin_time}})\nCheck-out: {{check_out}} ({{checkout_time}})\nNumber of Guests: {{guests}}\nNumber of Nights: {{nights}}\nRoom Rate: {{nightly_rate}}\nTotal: {{total_amount}}\nSpecial Requests: {{special_requests}}\n\nPlease confirm availability and provide payment instructions.', 1, 1),
 
 ('payment_instructions', 'Payment Instructions to Guest', 'brentford_payment_instructions', 'en',
-'Hello {{guest_name}}, thank you for choosing {{hotel_name}}.\n\nYour reservation *{{booking_ref}}* for *{{room_category}}* ({{check_in}} to {{check_out}}, {{nights}} night(s)) has been received.\n\nTotal Amount: {{total_amount}}\nDeposit Required: {{deposit_required}}\nOutstanding Balance: {{balance_due}}\n\nPayment Details:\nBank: {{bank_name}}\nAccount Name: {{bank_account_name}}\nAccount Number: {{bank_account_number}}\n\nPlease reply with your payment reference quoting {{booking_ref}} for verification.', 0, 1),
+'Hello {{guest_name}}, thank you for choosing {{hotel_name}}.\n\nYour reservation *{{booking_ref}}* for *{{room_category}}* ({{check_in}} to {{check_out}}, {{nights}} night(s)) has been received.\n\nTotal Amount: {{total_amount}}\nOutstanding Balance: {{balance_due}}\n\nPayment Details:\nBank: {{bank_name}}\nAccount Name: {{bank_account_name}}\nAccount Number: {{bank_account_number}}\n\nPlease reply with your payment reference quoting {{booking_ref}} for verification.', 0, 1),
 
 ('booking_confirmed', 'Reservation Confirmed', 'brentford_booking_confirmed', 'en',
 'Dear {{guest_name}}, your reservation at {{hotel_name}} is officially *CONFIRMED*.\n\nBooking Reference: {{booking_ref}}\nSuite: {{room_category}} ({{room_number}})\nCheck-in: {{check_in}} from {{checkin_time}}\nCheck-out: {{check_out}} by {{checkout_time}}\nAmount Paid: {{amount_paid}}\nBalance Due: {{balance_due}}\nAddress: {{hotel_address}}\n\nWe look forward to welcoming you.', 0, 1),

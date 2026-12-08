@@ -10,7 +10,7 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 // --- Technical SEO: Dynamic XML Sitemap ---
 if ($route === 'sitemap.xml') {
     header('Content-Type: application/xml; charset=utf-8');
-    $staticPaths = ['', 'about', 'rooms', 'reservations', 'amenities', 'cafe', 'gallery', 'offers', 'location', 'contact', 'faqs', 'privacy-policy', 'terms'];
+    $staticPaths = ['', 'about', 'rooms', 'reservations', 'amenities', 'cafe', 'gallery', 'location', 'contact', 'privacy-policy', 'terms'];
     $rooms = Database::fetchAll('SELECT slug, updated_at FROM room_categories WHERE is_published = 1 ORDER BY sort_order ASC');
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
@@ -68,7 +68,6 @@ if ($route === 'api/quote') {
     $checkOut = (string)($_GET['check_out'] ?? '');
     $adults = max(1, (int)($_GET['adults'] ?? 1));
     $children = max(0, (int)($_GET['children'] ?? 0));
-    $promo = (string)($_GET['promo_code'] ?? '');
     $breakfast = ($_GET['include_breakfast'] ?? '0') === '1';
     $lateCo = ($_GET['late_checkout'] ?? '0') === '1';
 
@@ -82,28 +81,23 @@ if ($route === 'api/quote') {
     if ($checkIn < date('Y-m-d')) {
         json_response(['ok' => false, 'error' => 'Check-in date cannot be in the past.']);
     }
-    $pricing = PricingEngine::calculate($cat, $checkIn, $checkOut, $adults, $children, $breakfast, $lateCo, $promo);
+    $pricing = PricingEngine::calculate($cat, $checkIn, $checkOut, $adults, $children, $breakfast, $lateCo, '');
     if (!$pricing['ok']) {
         json_response($pricing);
     }
     $units = ReservationEngine::findAvailablePhysicalRooms($catId, $checkIn, $checkOut);
     json_response([
         'ok'                    => true,
-        'available_count'       => count($units),
+        'available'             => count($units) > 0,
         'nights'                => $pricing['nights'],
         'avg_nightly_formatted' => money($pricing['avg_nightly_rate']),
         'subtotal_formatted'    => money($pricing['subtotal']),
-        'discount_amount'       => $pricing['discount_amount'],
-        'discount_formatted'    => money($pricing['discount_amount']),
         'extra_charges'         => $pricing['extra_charges'],
         'extra_formatted'       => money($pricing['extra_charges']),
         'tax_amount'            => $pricing['tax_amount'],
         'tax_formatted'         => money($pricing['tax_amount']),
         'total_amount'          => $pricing['total_amount'],
         'total_formatted'       => money($pricing['total_amount']),
-        'deposit_percent'       => $pricing['deposit_percent'],
-        'deposit_formatted'     => money($pricing['deposit_required']),
-        'promo_invalid'         => $pricing['promo_invalid'],
     ]);
 }
 
@@ -139,7 +133,7 @@ if ($route === 'api/webhook/flutterwave' && $method === 'POST') {
     json_response($res, $res['status'] ?? 200);
 }
 
-// --- POST Handlers (Booking, Enquiries, Guest Feedback) ---
+// --- POST Handlers (Booking & Enquiries) ---
 if ($method === 'POST') {
     verify_csrf();
 
@@ -149,6 +143,7 @@ if ($method === 'POST') {
             flash('error', 'Submission blocked.');
             redirect('/reservations');
         }
+        $_POST['promo_code'] = '';
         $created = ReservationEngine::createReservation($_POST, null);
         if ($created['ok']) {
             $ref = $created['reservation']['booking_ref'];
@@ -174,54 +169,26 @@ if ($method === 'POST') {
         if (!empty($_POST['website_hp'])) {
             redirect('/contact');
         }
-        $formType = (string)($_POST['form_type'] ?? 'enquiry');
-        if ($formType === 'feedback') {
-            $name = trim((string)($_POST['guest_name'] ?? ''));
-            $msg  = trim((string)($_POST['message'] ?? ''));
-            $ref  = trim((string)($_POST['booking_ref'] ?? ''));
-            if ($name === '' || $msg === '') {
-                flash('error', 'Please enter your name and feedback message.');
-                redirect('/contact#feedback');
-            }
-            $matchedRes = $ref !== '' ? ReservationEngine::getByRef($ref) : null;
-            Database::insert('guest_feedback', [
-                'reservation_id'  => $matchedRes ? (int)$matchedRes['id'] : null,
-                'guest_id'        => $matchedRes ? (int)$matchedRes['guest_id'] : null,
-                'guest_name'      => $name,
-                'guest_email'     => trim((string)($_POST['guest_email'] ?? '')) ?: null,
-                'guest_phone'     => sanitize_phone((string)($_POST['guest_phone'] ?? '')) ?: null,
-                'feedback_type'   => in_array($_POST['feedback_type'] ?? '', ['review', 'testimonial', 'complaint', 'suggestion'], true) ? $_POST['feedback_type'] : 'review',
-                'rating'          => max(1, min(5, (int)($_POST['rating'] ?? 5))),
-                'subject'         => trim((string)($_POST['subject'] ?? '')) ?: 'Guest Feedback',
-                'message'         => $msg,
-                'status'          => 'new',
-                'is_verified_stay'=> $matchedRes ? 1 : 0,
-                'show_as_testimonial' => 0,
-            ]);
-            flash('success', 'Thank you for your feedback. Management reviews every submission personally.');
-            redirect('/contact#feedback');
-        } else {
-            $name = trim((string)($_POST['full_name'] ?? ''));
-            $phone = sanitize_phone((string)($_POST['phone'] ?? ''));
-            $email = trim((string)($_POST['email'] ?? ''));
-            $subject = trim((string)($_POST['subject'] ?? 'General Enquiry'));
-            $message = trim((string)($_POST['message'] ?? ''));
-            if ($name === '' || $phone === '' || $message === '') {
-                flash('error', 'Please provide your name, phone number, and message.');
-                redirect('/contact');
-            }
-            Database::insert('enquiries', [
-                'full_name'   => $name,
-                'email'       => $email !== '' ? $email : null,
-                'phone'       => $phone,
-                'subject'     => $subject,
-                'message'     => $message,
-                'source_page' => '/contact',
-                'status'      => 'new',
-            ]);
-            flash('success', 'Thank you! Your enquiry has been received by our front desk team. We will respond promptly.');
+        $name = trim((string)($_POST['full_name'] ?? ''));
+        $phone = sanitize_phone((string)($_POST['phone'] ?? ''));
+        $email = trim((string)($_POST['email'] ?? ''));
+        $subject = trim((string)($_POST['subject'] ?? 'General Enquiry'));
+        $message = trim((string)($_POST['message'] ?? ''));
+        if ($name === '' || $phone === '' || $message === '') {
+            flash('error', 'Please provide your name, phone number, and message.');
             redirect('/contact');
         }
+        Database::insert('enquiries', [
+            'full_name'   => $name,
+            'email'       => $email !== '' ? $email : null,
+            'phone'       => $phone,
+            'subject'     => $subject,
+            'message'     => $message,
+            'source_page' => '/contact',
+            'status'      => 'new',
+        ]);
+        flash('success', 'Thank you! Your enquiry has been received by our front desk team. We will respond promptly.');
+        redirect('/contact');
     }
 }
 
@@ -252,25 +219,15 @@ if ($route === '' || $route === 'home') {
          WHERE g.is_visible = 1 AND m.is_visible = 1
          ORDER BY g.is_featured DESC, g.sort_order ASC LIMIT 6'
     );
-    $offers     = Database::fetchAll(
-        'SELECT * FROM special_offers WHERE is_active = 1 AND (valid_until IS NULL OR valid_until >= CURDATE()) ORDER BY sort_order ASC LIMIT 3'
-    );
-    $testimonials = Database::fetchAll(
-        "SELECT * FROM guest_feedback WHERE show_as_testimonial = 1 AND is_verified_stay = 1 AND status = 'published' ORDER BY created_at DESC LIMIT 4"
-    );
-    $faqs = Database::fetchAll('SELECT * FROM faqs WHERE is_published = 1 ORDER BY sort_order ASC LIMIT 4');
 
     render_public('home.php', [
-        'pageKey'      => 'home',
-        'seo'          => Settings::seo('home'),
-        'heroSlides'   => $heroSlides,
-        'sections'     => $sections,
-        'rooms'        => $rooms,
-        'amenities'    => $amenities,
-        'gallery'      => $gallery,
-        'offers'       => $offers,
-        'testimonials' => $testimonials,
-        'faqs'         => $faqs,
+        'pageKey'    => 'home',
+        'seo'        => Settings::seo('home'),
+        'heroSlides' => $heroSlides,
+        'sections'   => $sections,
+        'rooms'      => $rooms,
+        'amenities'  => $amenities,
+        'gallery'    => $gallery,
     ]);
 }
 
@@ -327,11 +284,6 @@ if (preg_match('#^rooms/([a-z0-9-]+)$#i', $route, $m)) {
         [$room['id']]
     );
     $otherRooms = Database::fetchAll('SELECT * FROM room_categories WHERE is_published = 1 AND id != ? ORDER BY sort_order ASC', [$room['id']]);
-    $unitCount = (int)Database::fetchColumn(
-        "SELECT COUNT(*) FROM physical_rooms WHERE category_id = ? AND is_bookable = 1 AND status NOT IN ('maintenance','out_of_service')",
-        [$room['id']],
-        0
-    );
     $seo = [
         'meta_title'       => $room['name'] . ' - ' . money($room['base_rate']) . '/night | ' . Settings::get('hotel_name', 'Brentford Retro Apartments'),
         'meta_description' => $room['short_description'],
@@ -348,7 +300,6 @@ if (preg_match('#^rooms/([a-z0-9-]+)$#i', $route, $m)) {
         'room'       => $room,
         'photos'     => $photos,
         'otherRooms' => $otherRooms,
-        'unitCount'  => $unitCount,
     ]);
 }
 
@@ -358,9 +309,8 @@ if ($route === 'reservations') {
     $adults   = max(1, (int)($_GET['adults'] ?? 1));
     $children = max(0, (int)($_GET['children'] ?? 0));
     $selectedCatId = (int)($_GET['suite'] ?? 0);
-    $promo = trim((string)($_GET['promo'] ?? ''));
 
-    $search = ReservationEngine::searchAvailability($checkIn, $checkOut, $adults, $children, false, false, $promo);
+    $search = ReservationEngine::searchAvailability($checkIn, $checkOut, $adults, $children, false, false, '');
     render_public('reservations.php', [
         'pageKey'       => 'reservations',
         'seo'           => Settings::seo('reservations'),
@@ -369,7 +319,6 @@ if ($route === 'reservations') {
         'adults'        => $adults,
         'children'      => $children,
         'selectedCatId' => $selectedCatId,
-        'promo'         => $promo,
         'search'        => $search,
     ]);
 }
@@ -429,24 +378,12 @@ if ($route === 'gallery') {
     render_public('gallery.php', ['pageKey' => 'gallery', 'seo' => Settings::seo('gallery'), 'items' => $items]);
 }
 
-if ($route === 'offers') {
-    $offers = Database::fetchAll(
-        'SELECT * FROM special_offers WHERE is_active = 1 AND (valid_until IS NULL OR valid_until >= CURDATE()) ORDER BY sort_order ASC'
-    );
-    render_public('offers.php', ['pageKey' => 'offers', 'seo' => Settings::seo('offers'), 'offers' => $offers]);
-}
-
 if ($route === 'location') {
     render_public('location.php', ['pageKey' => 'location', 'seo' => Settings::seo('location')]);
 }
 
 if ($route === 'contact') {
     render_public('contact.php', ['pageKey' => 'contact', 'seo' => Settings::seo('contact')]);
-}
-
-if ($route === 'faqs') {
-    $faqs = Database::fetchAll('SELECT * FROM faqs WHERE is_published = 1 ORDER BY category ASC, sort_order ASC');
-    render_public('faqs.php', ['pageKey' => 'faqs', 'seo' => Settings::seo('faqs'), 'faqs' => $faqs]);
 }
 
 if ($route === 'privacy-policy' || $route === 'terms') {

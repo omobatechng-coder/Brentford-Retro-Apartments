@@ -90,17 +90,16 @@
       const checkOut = form.querySelector('[name="check_out_date"]')?.value || '';
       const adults = form.querySelector('[name="adults"]')?.value || '1';
       const children = form.querySelector('[name="children"]')?.value || '0';
-      const promo = form.querySelector('[name="promo_code"]')?.value || '';
       const breakfast = form.querySelector('[name="include_breakfast"]')?.checked ? '1' : '0';
       const lateCo = form.querySelector('[name="late_checkout"]')?.checked ? '1' : '0';
 
       if (!catId || !checkIn || !checkOut) return;
-      outBox.innerHTML = '<div style="font-size:.86rem;color:#786E65;">Checking live suite availability and rate...</div>';
+      outBox.innerHTML = '<div style="font-size:.86rem;color:#786E65;">Checking suite availability and rate...</div>';
 
       try {
         const params = new URLSearchParams({
           category_id: catId, check_in: checkIn, check_out: checkOut,
-          adults, children, promo_code: promo, include_breakfast: breakfast, late_checkout: lateCo
+          adults, children, include_breakfast: breakfast, late_checkout: lateCo
         });
         const res = await fetch('/api/quote?' + params.toString(), { headers: { 'Accept': 'application/json' } });
         const data = await res.json();
@@ -109,16 +108,14 @@
           if (submitBtn) submitBtn.disabled = true;
           return;
         }
-        const availBadge = data.available_count > 0
-          ? `<span style="color:#1E6B45;font-weight:700;">Available: ${data.available_count} suite(s) open for your dates</span>`
-          : `<span style="color:#9B1C22;font-weight:700;">Unavailable: Fully booked for selected dates. Try alternative dates.</span>`;
-        if (submitBtn) submitBtn.disabled = data.available_count <= 0;
+        const isAvailable = !!data.available;
+        const availBadge = isAvailable
+          ? `<span style="color:#1E6B45;font-weight:700;">Available for your selected dates</span>`
+          : `<span style="color:#9B1C22;font-weight:700;">Unavailable for selected dates. Please try alternative dates.</span>`;
+        if (submitBtn) submitBtn.disabled = !isAvailable;
 
         let rows = `<div style="margin-bottom:.65rem;font-size:.86rem;">${availBadge}</div>`;
         rows += `<div class="rate-row"><span>${data.nights} night(s) x ${data.avg_nightly_formatted}</span><span>${data.subtotal_formatted}</span></div>`;
-        if (data.discount_amount > 0) {
-          rows += `<div class="rate-row" style="color:#1E6B45;"><span>Discount Applied</span><span>-${data.discount_formatted}</span></div>`;
-        }
         if (data.extra_charges > 0) {
           rows += `<div class="rate-row"><span>Additional Services / Extra Guests</span><span>${data.extra_formatted}</span></div>`;
         }
@@ -126,10 +123,6 @@
           rows += `<div class="rate-row"><span>Taxes</span><span>${data.tax_formatted}</span></div>`;
         }
         rows += `<div class="rate-row total"><span>Total Payable</span><span>${data.total_formatted}</span></div>`;
-        rows += `<div style="font-size:.8rem;color:#786E65;margin-top:.4rem;">Deposit to secure booking (${data.deposit_percent}%): <strong>${data.deposit_formatted}</strong></div>`;
-        if (data.promo_invalid) {
-          rows += `<div style="font-size:.8rem;color:#9B1C22;margin-top:.35rem;">Promo code did not match an active offer.</div>`;
-        }
         outBox.innerHTML = rows;
       } catch (err) {
         outBox.innerHTML = '<div style="font-size:.84rem;color:#9B1C22;">Unable to fetch live quote. Please submit or refresh.</div>';

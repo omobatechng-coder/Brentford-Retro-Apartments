@@ -53,7 +53,6 @@ if (!$firstValidId) {
             <?php for ($i = 0; $i <= 3; $i++): ?><option value="<?= $i ?>" <?= $children === $i ? 'selected' : '' ?>><?= $i ?></option><?php endfor; ?>
           </select>
         </div>
-        <div class="field" style="margin:0;"><label for="sPromo">Promo Code</label><input id="sPromo" name="promo" type="text" value="<?= e($promo) ?>" placeholder="Optional"></div>
         <button class="btn btn-dark" type="submit">Update Search</button>
       </div>
     </form>
@@ -62,7 +61,7 @@ if (!$firstValidId) {
     <div class="detail-layout">
       <div>
         <span style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:4px;">Step 2</span>
-        <h2 style="font-size:26px;margin-bottom:20px;">Available Suites for Your Dates</h2>
+        <h2 style="font-size:26px;margin-bottom:20px;">Select Your Preferred Suite</h2>
         <div style="display:flex;flex-direction:column;gap:18px;">
           <?php foreach ($availRooms as $item):
             $cat = $item['category'];
@@ -81,7 +80,7 @@ if (!$firstValidId) {
                 <p style="font-size:14.5px;color:var(--muted);margin:6px 0 12px;"><?= e($cat['short_description']) ?></p>
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
                   <span style="font-size:13.5px;font-weight:600;color:<?= $avail > 0 ? 'var(--success)' : 'var(--danger)' ?>;">
-                    <?= $avail > 0 ? "{$avail} physical unit(s) available" : 'Sold out for these dates' ?>
+                    <?= $avail > 0 ? 'Available for your dates' : 'Unavailable for these dates' ?>
                     <?php if (!$item['fits_guests']): ?> | Max <?= (int)$cat['max_occupancy'] ?> guests<?php endif; ?>
                   </span>
                   <?php if ($avail > 0 && $item['fits_guests']): ?>
@@ -110,7 +109,7 @@ if (!$firstValidId) {
               onchange="const cid=this.value; document.querySelectorAll('[data-suite-card]').forEach(c=>c.style.borderColor=c.dataset.suiteCard===cid?'var(--gold)':'var(--glass-border)'); document.querySelectorAll('[data-select-suite]').forEach(b=>{const on=b.dataset.selectSuite===cid; b.classList.toggle('btn-primary',on); b.classList.toggle('btn-gold-outline',!on); b.textContent=on?'Selected':'Select Suite';});">
               <?php foreach ($availRooms as $item): $cat = $item['category']; ?>
                 <option value="<?= (int)$cat['id'] ?>" <?= (int)$cat['id'] === $firstValidId ? 'selected' : '' ?>>
-                  <?= e($cat['name']) ?>: <?= e(money($cat['base_rate'])) ?>/night (<?= (int)$item['available_count'] ?> avail)
+                  <?= e($cat['name']) ?>: <?= e(money($cat['base_rate'])) ?>/night
                 </option>
               <?php endforeach; ?>
             </select>
@@ -141,7 +140,6 @@ if (!$firstValidId) {
             <div class="field"><label for="bkPhone">Telephone / WhatsApp</label><input id="bkPhone" name="phone" type="tel" placeholder="0812 000 0000" required></div>
             <div class="field"><label for="bkEmail">Email Address</label><input id="bkEmail" name="email" type="email" placeholder="Optional"></div>
           </div>
-          <div class="field"><label for="bkPromo">Promo / Corporate Code</label><input id="bkPromo" name="promo_code" type="text" value="<?= e($promo) ?>" placeholder="Optional"></div>
           <div class="field"><label for="bkReq">Special Requests</label><textarea id="bkReq" name="special_requests" rows="3" placeholder="Anniversary setup, late check-in..."></textarea></div>
 
           <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">

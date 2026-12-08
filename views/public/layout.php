@@ -38,7 +38,7 @@ $schemaJson = [
         'longitude' => (float)Settings::get('map_lng', '7.4560'),
     ],
 ];
-$expKeys = ['amenities', 'cafe', 'gallery', 'offers', 'location', 'faqs'];
+$suitesKeys = ['rooms', 'room-detail', 'cafe', 'gallery'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -84,39 +84,36 @@ $expKeys = ['amenities', 'cafe', 'gallery', 'offers', 'location', 'faqs'];
 </div>
 <?php endif; ?>
 
-<!-- Mobile Offcanvas Navigation Drawer (Sona Pattern + Apple Glass) -->
+<!-- Mobile Slide-Out Navigation Drawer (Numbered 01-05 Brentford Editorial Menu) -->
 <div class="offcanvas-overlay" id="offcanvasOverlay"></div>
 <aside class="offcanvas-drawer" id="offcanvasDrawer" aria-label="Mobile navigation">
   <div class="offcanvas-head">
-    <a class="brand" href="/">
-      <span class="brand-mark"><img src="<?= e(MediaManager::url($logoMediaId, false)) ?>" alt="<?= e($hotelName) ?>" width="60" height="45"></span>
-      <span class="brand-wordmark" style="font-size:19px;"><?= e($shortName) ?><span class="dot">.</span></span>
-    </a>
+    <a class="offcanvas-title" href="/"><?= e(strtoupper($shortName)) ?></a>
     <button class="offcanvas-close" id="offcanvasClose" type="button" aria-label="Close navigation menu">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
   </div>
 
-  <a class="btn btn-primary" href="/reservations" style="width:100%;margin-bottom:20px;">Booking Now</a>
-
   <ul class="offcanvas-nav">
-    <li><a href="/">Home</a></li>
-    <li><a href="/rooms">Our Suites</a></li>
-    <li><a href="/about">About Us</a></li>
-    <li><a href="/amenities">Amenities</a></li>
-    <li><a href="/cafe">Cafe &amp; Lounge</a></li>
-    <li><a href="/gallery">Photo Gallery</a></li>
-    <li><a href="/offers">Special Offers</a></li>
-    <li><a href="/location">Location &amp; Map</a></li>
-    <li><a href="/faqs">FAQs</a></li>
-    <li><a href="/contact">Contact</a></li>
+    <li><a href="/" class="<?= ($pageKey ?? '') === 'home' ? 'active' : '' ?>"><span>Home</span><span class="offcanvas-num">01</span></a></li>
+    <li><a href="/rooms" class="<?= in_array($pageKey ?? '', $suitesKeys, true) ? 'active' : '' ?>"><span>Suites &amp; Café</span><span class="offcanvas-num">02</span></a></li>
+    <li><a href="/about" class="<?= ($pageKey ?? '') === 'about' ? 'active' : '' ?>"><span>Our Story</span><span class="offcanvas-num">03</span></a></li>
+    <li><a href="/amenities" class="<?= ($pageKey ?? '') === 'amenities' ? 'active' : '' ?>"><span>Amenities</span><span class="offcanvas-num">04</span></a></li>
+    <li><a href="/reservations" class="<?= ($pageKey ?? '') === 'reservations' ? 'active' : '' ?>"><span>Reservations</span><span class="offcanvas-num">05</span></a></li>
   </ul>
 
+  <div class="offcanvas-sublinks">
+    <a href="/cafe">In-House Café</a>
+    <span>&middot;</span>
+    <a href="/gallery">Gallery</a>
+    <span>&middot;</span>
+    <a href="/contact">Contact</a>
+  </div>
+
   <div class="offcanvas-contact">
-    <div><span class="ic" style="color:var(--gold);margin-right:6px;"><?= app_icon('phone') ?></span><a href="tel:<?= e($phoneNumber) ?>"><?= e($phoneDisplay) ?></a></div>
-    <div><span class="ic" style="color:var(--gold);margin-right:6px;"><?= app_icon('whatsapp') ?></span><a href="https://wa.me/<?= e(wa_digits($waNumber)) ?>" target="_blank" rel="noopener">WhatsApp <?= e($waDisplay) ?></a></div>
-    <div><span class="ic" style="color:var(--gold);margin-right:6px;"><?= app_icon('map') ?></span><?= e($address) ?></div>
-    <div><span class="ic" style="color:var(--gold);margin-right:6px;"><?= app_icon('clock') ?></span>Check-in <?= e(Settings::get('checkin_time', '1:00 PM')) ?> | Check-out <?= e(Settings::get('checkout_time', '12:00 PM')) ?></div>
+    <div>House 1, Queen Amina Road, Ungwan Rimi, Kaduna State</div>
+    <div>WhatsApp: <a href="https://wa.me/<?= e(wa_digits($waNumber)) ?>" target="_blank" rel="noopener"><?= e($waDisplay) ?></a></div>
+    <div>Call: <a href="tel:<?= e($phoneNumber) ?>"><?= e($phoneDisplay) ?></a></div>
   </div>
 </aside>
 
@@ -158,24 +155,20 @@ $expKeys = ['amenities', 'cafe', 'gallery', 'offers', 'location', 'faqs'];
       <nav class="mainmenu" aria-label="Main navigation">
         <ul class="nav-links" id="navLinks">
           <li><a href="/" class="<?= ($pageKey ?? '') === 'home' ? 'active' : '' ?>">Home</a></li>
-          <li><a href="/rooms" class="<?= in_array($pageKey ?? '', ['rooms', 'room-detail'], true) ? 'active' : '' ?>">Suites</a></li>
-          <li><a href="/about" class="<?= ($pageKey ?? '') === 'about' ? 'active' : '' ?>">About Us</a></li>
           <li class="has-dropdown">
-            <a href="/amenities" class="<?= in_array($pageKey ?? '', $expKeys, true) ? 'active' : '' ?>">
-              Experience
+            <a href="/rooms" class="<?= in_array($pageKey ?? '', $suitesKeys, true) ? 'active' : '' ?>">
+              Suites &amp; Café
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </a>
             <ul class="nav-dropdown">
-              <li><a href="/amenities">Executive Amenities</a></li>
-              <li><a href="/cafe">Cafe &amp; Lounge</a></li>
+              <li><a href="/rooms">Our Signature Suites</a></li>
+              <li><a href="/cafe">In-House Café &amp; Lounge</a></li>
               <li><a href="/gallery">Photo Gallery</a></li>
-              <li><a href="/offers">Special Offers</a></li>
-              <li><a href="/location">Location &amp; Map</a></li>
-              <li><a href="/faqs">FAQs</a></li>
             </ul>
           </li>
+          <li><a href="/about" class="<?= ($pageKey ?? '') === 'about' ? 'active' : '' ?>">Our Story</a></li>
+          <li><a href="/amenities" class="<?= ($pageKey ?? '') === 'amenities' ? 'active' : '' ?>">Amenities</a></li>
           <li><a href="/reservations" class="<?= ($pageKey ?? '') === 'reservations' ? 'active' : '' ?>">Reservations</a></li>
-          <li><a href="/contact" class="<?= ($pageKey ?? '') === 'contact' ? 'active' : '' ?>">Contact</a></li>
         </ul>
       </nav>
 
@@ -230,11 +223,11 @@ $expKeys = ['amenities', 'cafe', 'gallery', 'offers', 'location', 'faqs'];
         <h4>Explore &amp; Reserve</h4>
         <ul>
           <li><a href="/rooms">Our Signature Suites</a></li>
-          <li><a href="/reservations">Online Reservations</a></li>
+          <li><a href="/cafe">In-House Café &amp; Lounge</a></li>
+          <li><a href="/about">Our Story</a></li>
           <li><a href="/amenities">Executive Amenities</a></li>
-          <li><a href="/cafe">In-House Cafe &amp; Lounge</a></li>
           <li><a href="/gallery">Photo Gallery</a></li>
-          <li><a href="/location">Location &amp; Directions</a></li>
+          <li><a href="/reservations">Online Reservations</a></li>
         </ul>
       </div>
     </div>
@@ -244,7 +237,7 @@ $expKeys = ['amenities', 'cafe', 'gallery', 'offers', 'location', 'faqs'];
     <div class="container copyright-inner">
       <ul class="copyright-links">
         <li><a href="/contact">Contact</a></li>
-        <li><a href="/faqs">FAQs</a></li>
+        <li><a href="/location">Location</a></li>
         <li><a href="/terms">Booking Terms</a></li>
         <li><a href="/privacy-policy">Privacy Policy (NDPA)</a></li>
         <li><a href="/admin">Staff Portal</a></li>

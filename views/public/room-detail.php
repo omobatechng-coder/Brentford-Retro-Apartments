@@ -51,7 +51,6 @@ $defOut = date('Y-m-d', strtotime('+2 days'));
             <?php if ($room['weekend_rate'] !== null && (float)$room['weekend_rate'] > 0): ?>
               <tr><td class="r-o">Weekend Rate:</td><td><?= e(money($room['weekend_rate'])) ?> / night</td></tr>
             <?php endif; ?>
-            <tr><td class="r-o">Units Active:</td><td><?= $unitCount ?> physical suite(s)</td></tr>
             <tr><td class="r-o">Check-in / Out:</td><td><?= e(Settings::get('checkin_time', '1:00 PM')) ?> / <?= e(Settings::get('checkout_time', '12:00 PM')) ?></td></tr>
           </tbody>
         </table>
@@ -97,7 +96,6 @@ $defOut = date('Y-m-d', strtotime('+2 days'));
           <div class="field"><label for="rdPhone">Phone / WhatsApp</label><input id="rdPhone" name="phone" type="tel" placeholder="0812 000 0000" required></div>
           <div class="field"><label for="rdEmail">Email (Optional)</label><input id="rdEmail" name="email" type="email" placeholder="you@example.com"></div>
         </div>
-        <div class="field"><label for="rdPromo">Promo Code (Optional)</label><input id="rdPromo" name="promo_code" type="text" placeholder="Optional"></div>
         <div class="field"><label for="rdReq">Special Requests</label><textarea id="rdReq" name="special_requests" rows="2" placeholder="Late arrival or preferences"></textarea></div>
 
         <button class="gb-submit" type="submit">Submit Reservation</button>

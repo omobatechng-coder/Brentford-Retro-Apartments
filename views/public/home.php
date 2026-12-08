@@ -213,33 +213,6 @@ $phoneDisplay   = Settings::get('phone_display', '0905 555 0267');
       </div>
     </section>
 
-  <?php elseif ($key === 'testimonials'): ?>
-    <!-- Sona Centered Testimonials Band -->
-    <section class="spad testimonial-section" id="testimonials">
-      <div class="container">
-        <div class="section-title">
-          <span><?= e($sec['eyebrow'] ?: 'Verified Guest Voices') ?></span>
-          <h2><?= e($sec['heading'] ?: 'What Our Guests Say') ?></h2>
-        </div>
-        <?php if (!empty($testimonials)): ?>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;">
-            <?php foreach ($testimonials as $t): ?>
-              <div class="testimonial-glass" style="padding:32px 28px;">
-                <p class="quote">"<?= e($t['message']) ?>"</p>
-                <div class="testimonial-author"><?= e($t['guest_name']) ?> (<?= (int)$t['rating'] ?>/5 Verified Stay)</div>
-              </div>
-            <?php endforeach; ?>
-          </div>
-        <?php else: ?>
-          <div class="testimonial-glass">
-            <p class="quote">"<?= e(Settings::get('homepage_quote', 'Step into a world where every detail whispers elegance and every comfort answers modern life.')) ?>"</p>
-            <p style="font-size:15px;color:var(--muted);margin-bottom:22px;">We publish only genuine testimonials from verified <?= e($hotelName) ?> stays. Stayed with us recently in Ungwan Rimi, Kaduna? Share your verified review using your booking reference.</p>
-            <a class="primary-btn" href="/contact#feedback">Share Verified Feedback</a>
-          </div>
-        <?php endif; ?>
-      </div>
-    </section>
-
   <?php elseif ($key === 'gallery' && !empty($gallery)): ?>
     <!-- Sona Asymmetric 2-Row Editorial Photo Grid (Row 1: 3 Cards; Row 2: Wide 2/3 + 1/3 Card) -->
     <section class="spad" id="gallery">
@@ -276,34 +249,6 @@ $phoneDisplay   = Settings::get('phone_display', '0905 555 0267');
         <div style="text-align:center;margin-top:36px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap;">
           <a class="primary-btn" href="/gallery">View Full Gallery</a>
           <a class="primary-btn" href="/cafe">Explore Cafe &amp; Lounge</a>
-        </div>
-      </div>
-    </section>
-
-  <?php elseif ($key === 'offers' && !empty($offers)): ?>
-    <section class="spad spad-cream" id="offers">
-      <div class="container">
-        <div class="section-title">
-          <span><?= e($sec['eyebrow'] ?: 'Packages & Privileges') ?></span>
-          <h2><?= e($sec['heading'] ?: 'Special Offers') ?></h2>
-        </div>
-        <div class="rooms-boxed-grid">
-          <?php foreach ($offers as $of): ?>
-            <article class="room-boxed-card">
-              <div class="room-boxed-photo">
-                <?= MediaManager::pictureTag((int)$of['media_id'], $of['title']) ?>
-                <?php if (!empty($of['badge'])): ?><span class="room-avail-badge"><?= e($of['badge']) ?></span><?php endif; ?>
-              </div>
-              <div class="room-boxed-body">
-                <h3><?= e($of['title']) ?></h3>
-                <p style="margin-bottom:20px;"><?= e($of['summary']) ?></p>
-                <div style="margin-top:auto;display:flex;gap:14px;align-items:center;">
-                  <a class="btn btn-primary btn-sm" href="/reservations<?= !empty($of['promo_code']) ? '?promo=' . rawurlencode($of['promo_code']) : '' ?>">Book With Offer</a>
-                  <a class="primary-btn" href="/offers">Details</a>
-                </div>
-              </div>
-            </article>
-          <?php endforeach; ?>
         </div>
       </div>
     </section>
@@ -349,23 +294,16 @@ $phoneDisplay   = Settings::get('phone_display', '0905 555 0267');
             <h2 style="font-size:clamp(1.8rem,3vw,2.35rem);margin-bottom:12px;"><?= e($sec['heading'] ?: 'Book Your Stay') ?></h2>
             <p style="margin-bottom:22px;"><?= e($sec['subheading'] ?: 'Reach out to reserve your suite or plan an event. Our team responds promptly day or night.') ?></p>
             <div style="display:flex;gap:12px;flex-wrap:wrap;">
-              <a class="btn btn-primary" href="/reservations">Check Live Availability</a>
+              <a class="btn btn-primary" href="/reservations">Reserve Online Now</a>
               <a class="btn btn-whatsapp" href="https://wa.me/<?= e(wa_digits($waNumber)) ?>" target="_blank" rel="noopener">WhatsApp <?= e($waDisplay) ?></a>
             </div>
           </div>
-          <div>
-            <?php if (!empty($faqs)): ?>
-              <h3 style="font-size:20px;margin-bottom:14px;">Quick Guest Questions</h3>
-              <div class="faq-list">
-                <?php foreach (array_slice($faqs, 0, 3) as $fq): ?>
-                  <details class="faq-item">
-                    <summary style="padding:14px 18px;font-size:16px;"><?= e($fq['question']) ?></summary>
-                    <div class="faq-answer" style="padding:0 18px 14px;font-size:14.5px;"><?= e($fq['answer']) ?></div>
-                  </details>
-                <?php endforeach; ?>
-              </div>
-              <div style="margin-top:14px;"><a class="primary-btn" href="/faqs">View All FAQs</a></div>
-            <?php endif; ?>
+          <div style="background:rgba(246,240,230,0.65);border:1px solid var(--line);border-radius:12px;padding:24px;">
+            <span style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px;">24/7 Concierge Desk</span>
+            <p style="font-size:15px;color:var(--ink);margin-bottom:10px;"><strong><?= e($address) ?></strong></p>
+            <p style="font-size:14.5px;color:var(--muted);margin-bottom:10px;">Telephone: <a href="tel:<?= e($phoneNumber) ?>" style="color:var(--burgundy);text-decoration:none;font-weight:600;"><?= e($phoneDisplay) ?></a><br>WhatsApp: <a href="https://wa.me/<?= e(wa_digits($waNumber)) ?>" target="_blank" rel="noopener" style="color:var(--burgundy);text-decoration:none;font-weight:600;"><?= e($waDisplay) ?></a></p>
+            <p style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">Check-in from <?= e(Settings::get('checkin_time', '1:00 PM')) ?> | Check-out by <?= e(Settings::get('checkout_time', '12:00 PM')) ?></p>
+            <a class="primary-btn" href="/contact">Contact Reservations Desk</a>
           </div>
         </div>
       </div>

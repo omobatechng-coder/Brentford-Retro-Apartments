@@ -11,7 +11,7 @@ $phoneDisplay = Settings::get('phone_display', '0905 555 0267');
   <div class="container breadcrumb-inner">
     <h1>Contact &amp; Enquiries</h1>
     <ul class="breadcrumb-trail"><li><a href="/">Home</a></li><li>/</li><li>Contact</li></ul>
-    <p class="breadcrumb-lead">Reach out to reserve your suite, plan an event, or share guest feedback. Our team responds promptly day or night.</p>
+    <p class="breadcrumb-lead">Reach out to reserve your suite or plan your stay in Ungwan Rimi, Kaduna. Our team responds promptly day or night.</p>
   </div>
 </section>
 
@@ -20,7 +20,7 @@ $phoneDisplay = Settings::get('phone_display', '0905 555 0267');
     <div>
       <span style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;">Direct Hospitality Desk</span>
       <h2 style="font-size:32px;margin-bottom:14px;">We Are Here to Assist</h2>
-      <p style="margin-bottom:26px;">For live suite availability and instant booking references, visit our <a href="/reservations" style="color:var(--burgundy);">Online Reservations page</a>. For general enquiries, group stays, or NDPA data requests, use the details or form here.</p>
+      <p style="margin-bottom:26px;">For suite reservations and instant booking references, visit our <a href="/reservations" style="color:var(--burgundy);">Online Reservations page</a>. For general enquiries, group stays, or NDPA data requests, use the details or form here.</p>
 
       <div class="info-row">
         <div class="info-badge"><?= app_icon('map') ?></div>
@@ -61,51 +61,6 @@ $phoneDisplay = Settings::get('phone_display', '0905 555 0267');
       </div>
       <div class="field"><label for="eqMsg">Message</label><textarea id="eqMsg" name="message" rows="4" required></textarea></div>
       <button class="gb-submit" type="submit">Submit Enquiry</button>
-    </form>
-  </div>
-</section>
-
-<!-- Guest Feedback, Verified Reviews & Complaints -->
-<section class="spad spad-cream" id="feedback">
-  <div class="container-narrow">
-    <div class="section-title" style="margin-bottom:32px;">
-      <span>Guest Reputation &amp; Care</span>
-      <h2>Share Guest Feedback or Lodge a Concern</h2>
-      <p>Stayed with us recently? Enter your booking reference to verify your stay for publication as a verified testimonial, or report any service concern directly to management.</p>
-    </div>
-    <form class="panel" method="post" action="/contact">
-      <?= csrf_field() ?>
-      <input type="hidden" name="form_type" value="feedback">
-      <input type="text" name="website_hp" style="display:none" tabindex="-1" autocomplete="off">
-      <div class="form-grid">
-        <div class="field"><label for="fbName">Your Full Name</label><input id="fbName" name="guest_name" type="text" required></div>
-        <div class="field"><label for="fbRef">Booking Reference (Optional for Verification)</label><input id="fbRef" name="booking_ref" type="text" placeholder="e.g. BRA-2026-0001"></div>
-      </div>
-      <div class="form-grid">
-        <div class="field"><label for="fbPhone">Phone (Optional)</label><input id="fbPhone" name="guest_phone" type="tel"></div>
-        <div class="field"><label for="fbEmail">Email (Optional)</label><input id="fbEmail" name="guest_email" type="email"></div>
-      </div>
-      <div class="form-grid">
-        <div class="field"><label for="fbType">Feedback Category</label>
-          <select id="fbType" name="feedback_type">
-            <option value="review">Stay Review / Testimonial</option>
-            <option value="suggestion">Suggestion</option>
-            <option value="complaint">Service Complaint (Private Resolution)</option>
-          </select>
-        </div>
-        <div class="field"><label for="fbRating">Rating (1 to 5)</label>
-          <select id="fbRating" name="rating">
-            <option value="5">5: Exceptional</option>
-            <option value="4">4: Very Good</option>
-            <option value="3">3: Satisfactory</option>
-            <option value="2">2: Needs Improvement</option>
-            <option value="1">1: Poor</option>
-          </select>
-        </div>
-      </div>
-      <div class="field"><label for="fbSubject">Subject</label><input id="fbSubject" name="subject" type="text" placeholder="Summary of your feedback"></div>
-      <div class="field"><label for="fbMsg">Your Experience / Details</label><textarea id="fbMsg" name="message" rows="4" required></textarea></div>
-      <button class="btn btn-dark" type="submit" style="width:100%;">Submit Guest Feedback</button>
     </form>
   </div>
 </section>
