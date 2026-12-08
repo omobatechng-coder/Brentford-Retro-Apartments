@@ -105,7 +105,8 @@ if (!$firstValidId) {
 
           <div class="field">
             <label for="bkSuite">Preferred Suite</label>
-            <select id="bkSuite" name="room_category_id" required>
+            <select id="bkSuite" name="room_category_id" required
+              onchange="const cid=this.value; document.querySelectorAll('[data-suite-card]').forEach(c=>c.style.borderColor=c.dataset.suiteCard===cid?'var(--gold)':'var(--line)'); document.querySelectorAll('[data-select-suite]').forEach(b=>{const on=b.dataset.selectSuite===cid; b.classList.toggle('btn-primary',on); b.classList.toggle('btn-outline',!on); b.textContent=on?'Selected':'Select Suite';});">
               <?php foreach ($availRooms as $item): $cat = $item['category']; ?>
                 <option value="<?= (int)$cat['id'] ?>" <?= (int)$cat['id'] === $firstValidId ? 'selected' : '' ?>>
                   <?= e($cat['name']) ?> — <?= e(money($cat['base_rate'])) ?>/night (<?= (int)$item['available_count'] ?> avail)
