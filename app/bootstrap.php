@@ -27,10 +27,14 @@ if (is_file($configPath)) {
         ],
     ];
 } else {
-    // Allow setup.php to run before config.php exists
+    // Allow setup.php to run before config.php exists; redirect all other web visits straight to /setup.php
     if (basename($_SERVER['SCRIPT_NAME'] ?? '') !== 'setup.php') {
+        if (PHP_SAPI !== 'cli' && !headers_sent()) {
+            header('Location: /setup.php', true, 302);
+            exit;
+        }
         http_response_code(503);
-        echo '<h1>Brentford Retro Apartments - Setup Required</h1><p>Please copy <code>config/config.example.php</code> to <code>config/config.php</code> or open <a href="/setup.php">/setup.php</a>.</p>';
+        echo '<h1>Brentford Retro Apartments - Setup Required</h1><p>Please open <a href="/setup.php">/setup.php</a> to connect your database and complete installation.</p>';
         exit;
     }
     $APP_CONFIG = [];
@@ -93,6 +97,19 @@ if (!empty($APP_CONFIG['db'])) {
 }
 
 set_exception_handler(function (Throwable $e) use ($isDev): void {
+    // On fresh cPanel installs where config.php exists but tables are not yet imported, send directly to /setup.php
+    if (
+        PHP_SAPI !== 'cli'
+        && $e instanceof PDOException
+        && ((string)$e->getCode() === '42S02' || str_contains($e->getMessage(), "doesn't exist"))
+        && basename($_SERVER['SCRIPT_NAME'] ?? '') !== 'setup.php'
+        && is_file(PUBLIC_PATH . '/setup.php')
+        && !is_file(STORAGE_PATH . '/private/setup.lock')
+        && !headers_sent()
+    ) {
+        header('Location: /setup.php', true, 302);
+        exit;
+    }
     if (class_exists('Logger')) {
         Logger::error('Uncaught exception: ' . $e->getMessage(), [
             'file' => $e->getFile(),

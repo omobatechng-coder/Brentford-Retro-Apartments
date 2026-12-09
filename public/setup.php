@@ -10,19 +10,78 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/app/bootstrap.php';
 
 $lockFile = STORAGE_PATH . '/private/setup.lock';
+$configFile = BASE_PATH . '/config/config.php';
+$configExists = is_file($configFile) || getenv('BRENTFORD_ENV_CONFIG') === '1';
 $existingAdmins = 0;
 $dbReady = false;
 $dbError = '';
+$errors = [];
+$success = '';
 
-try {
-    $pdo = Database::pdo();
-    $dbReady = true;
-    $tables = $pdo->query("SHOW TABLES LIKE 'admins'")->fetchAll();
-    if ($tables) {
-        $existingAdmins = (int)Database::fetchColumn('SELECT COUNT(*) FROM admins', [], 0);
+// Step 0: Allow creating config/config.php securely from the browser on fresh cPanel installs
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$configExists && (string)($_POST['action'] ?? '') === 'save_db_config') {
+    verify_csrf();
+    $dbHost = trim((string)($_POST['db_host'] ?? 'localhost')) ?: 'localhost';
+    $dbPort = max(1, (int)($_POST['db_port'] ?? 3306));
+    $dbName = trim((string)($_POST['db_name'] ?? ''));
+    $dbUser = trim((string)($_POST['db_user'] ?? ''));
+    $dbPass = (string)($_POST['db_pass'] ?? '');
+    $siteUrl = rtrim(trim((string)($_POST['app_url'] ?? app_url('/'))), '/');
+
+    if ($dbName === '' || $dbUser === '') {
+        $errors[] = 'Database name and database username are required.';
+    } else {
+        try {
+            $dsn = sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $dbHost, $dbPort, $dbName);
+            new PDO($dsn, $dbUser, $dbPass, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+
+            $appKey = bin2hex(random_bytes(32));
+            $phpCode = "<?php\n"
+                . "declare(strict_types=1);\n\n"
+                . "return [\n"
+                . "    'app_env'     => 'production',\n"
+                . "    'app_url'     => " . var_export($siteUrl, true) . ",\n"
+                . "    'app_key'     => " . var_export($appKey, true) . ",\n"
+                . "    'timezone'    => 'Africa/Lagos',\n"
+                . "    'force_https' => " . (str_starts_with($siteUrl, 'https://') ? 'true' : 'false') . ",\n"
+                . "    'db'          => [\n"
+                . "        'host'     => " . var_export($dbHost, true) . ",\n"
+                . "        'port'     => " . $dbPort . ",\n"
+                . "        'database' => " . var_export($dbName, true) . ",\n"
+                . "        'username' => " . var_export($dbUser, true) . ",\n"
+                . "        'password' => " . var_export($dbPass, true) . ",\n"
+                . "        'charset'  => 'utf8mb4',\n"
+                . "    ],\n"
+                . "];\n";
+
+            if (@file_put_contents($configFile, $phpCode) === false) {
+                $errors[] = 'Connected to MySQL successfully, but could not write config/config.php. Check folder permissions on config/ (755).';
+            } else {
+                @chmod($configFile, 0640);
+                Database::configure([
+                    'host' => $dbHost, 'port' => $dbPort, 'database' => $dbName,
+                    'username' => $dbUser, 'password' => $dbPass, 'charset' => 'utf8mb4',
+                ]);
+                $configExists = true;
+                $success = 'Database connected and config/config.php saved securely! Now install the database tables below.';
+            }
+        } catch (Throwable $e) {
+            $errors[] = 'Could not connect to MySQL with those credentials: ' . $e->getMessage();
+        }
     }
-} catch (Throwable $e) {
-    $dbError = $e->getMessage();
+}
+
+if ($configExists) {
+    try {
+        $pdo = Database::pdo();
+        $dbReady = true;
+        $tables = $pdo->query("SHOW TABLES LIKE 'admins'")->fetchAll();
+        if ($tables) {
+            $existingAdmins = (int)Database::fetchColumn('SELECT COUNT(*) FROM admins', [], 0);
+        }
+    } catch (Throwable $e) {
+        $dbError = $e->getMessage();
+    }
 }
 
 if (is_file($lockFile) || $existingAdmins >= 3) {
@@ -38,9 +97,6 @@ if (is_file($lockFile) || $existingAdmins >= 3) {
     <?php
     exit;
 }
-
-$errors = [];
-$success = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $dbReady) {
     verify_csrf();
@@ -163,7 +219,25 @@ if ($dbReady) {
     <div class="alert alert-ok"><?= e($success) ?></div>
   <?php endif; ?>
 
-  <?php if ($dbReady && !$schemaInstalled): ?>
+  <?php if (!$configExists): ?>
+    <form method="post">
+      <?= csrf_field() ?>
+      <input type="hidden" name="action" value="save_db_config">
+      <div class="card">
+        <h3>Step 0: Connect Your cPanel MySQL Database</h3>
+        <p style="font-size:.9rem;margin-top:0;color:#6E6257;">Enter the MySQL database details created in cPanel &gt; MySQL Databases. This securely creates <code>config/config.php</code> automatically.</p>
+        <div class="grid">
+          <div><label>Website URL</label><input type="url" name="app_url" required value="<?= e($_POST['app_url'] ?? rtrim(app_url('/'), '/')) ?>"></div>
+          <div><label>Database Host</label><input type="text" name="db_host" required value="<?= e($_POST['db_host'] ?? 'localhost') ?>"></div>
+          <div><label>Database Name</label><input type="text" name="db_name" required placeholder="cpaneluser_brentford" value="<?= e($_POST['db_name'] ?? '') ?>"></div>
+          <div><label>Database Username</label><input type="text" name="db_user" required placeholder="cpaneluser_dbuser" value="<?= e($_POST['db_user'] ?? '') ?>"></div>
+          <div><label>Database Password</label><input type="password" name="db_pass" required></div>
+          <div><label>Database Port</label><input type="number" name="db_port" value="<?= e($_POST['db_port'] ?? '3306') ?>"></div>
+        </div>
+        <div style="margin-top:1rem;"><button type="submit">Test Connection &amp; Save Database Config</button></div>
+      </div>
+    </form>
+  <?php elseif ($dbReady && !$schemaInstalled): ?>
     <form method="post">
       <?= csrf_field() ?>
       <input type="hidden" name="action" value="install_schema">

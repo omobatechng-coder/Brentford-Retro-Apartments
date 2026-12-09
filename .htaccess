@@ -1,0 +1,31 @@
+# ============================================================================
+# BRENTFORD RETRO APARTMENTS - Root cPanel / LiteSpeed / Apache Configuration
+# Allows extracting brentford-retro-apartments-cpanel.zip directly into
+# public_html without changing DocumentRoot and prevents directory listing.
+# ============================================================================
+
+Options -Indexes
+DirectorySlash Off
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Preserve cPanel AutoSSL / Let's Encrypt domain validation
+    RewriteCond %{REQUEST_URI} ^/\.well-known/ [NC]
+    RewriteRule ^ - [L]
+
+    # 2. Block all direct web access to private backend directories & sensitive files
+    RewriteRule ^(\.git|app|config|database|docs|storage|views|staging)(/|$) - [F,L,NC]
+    RewriteRule ^(router\.php|README\.md|.*\.(zip|tar|gz|sql|log|bak|env|ini|sh|lock))$ - [F,L,NC]
+
+    # 3. Direct routing for homepage, setup wizard, and administration portal
+    RewriteRule ^$ public/index.php [QSA,L]
+    RewriteRule ^setup\.php$ public/setup.php [QSA,L]
+    RewriteRule ^admin/?$ public/admin/index.php [QSA,L]
+    RewriteRule ^admin/(.+)$ public/admin/index.php?route=$1 [QSA,L]
+
+    # 4. Route all other public requests (assets, uploads, clean URLs) into public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [QSA,L]
+</IfModule>

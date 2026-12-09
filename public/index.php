@@ -4,6 +4,16 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/app/bootstrap.php';
 
 $rawRoute = (string)($_GET['route'] ?? '');
+if ($rawRoute === '' && !empty($_SERVER['REQUEST_URI'])) {
+    $reqPath = (string)(parse_url((string)$_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '');
+    $reqPath = trim($reqPath, '/');
+    if (str_starts_with($reqPath, 'public/')) {
+        $reqPath = substr($reqPath, 7);
+    }
+    if ($reqPath !== '' && $reqPath !== 'index.php' && $reqPath !== 'public') {
+        $rawRoute = $reqPath;
+    }
+}
 $route = trim($rawRoute, '/');
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
