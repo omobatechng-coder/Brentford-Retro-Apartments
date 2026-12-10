@@ -43,11 +43,6 @@ $defOut = date('Y-m-d', strtotime('+2 days'));
 
         <table class="sona-spec-table" style="max-width:560px;margin-bottom:24px;">
           <tbody>
-            <tr><td class="r-o">Size:</td><td><?= (int)$room['room_size_sqm'] ?> sqm</td></tr>
-            <tr><td class="r-o">Capacity:</td><td>Max <?= (int)$room['max_occupancy'] ?> guests</td></tr>
-            <tr><td class="r-o">Bed:</td><td><?= e($room['bed_configuration']) ?></td></tr>
-            <tr><td class="r-o">Bathroom:</td><td><?= e($room['bathroom_facilities']) ?></td></tr>
-            <tr><td class="r-o">Inclusions:</td><td><?= e(implode(', ', $feats)) ?></td></tr>
             <?php if ($room['weekend_rate'] !== null && (float)$room['weekend_rate'] > 0): ?>
               <tr><td class="r-o">Weekend Rate:</td><td><?= e(money($room['weekend_rate'])) ?> / night</td></tr>
             <?php endif; ?>

@@ -6,95 +6,65 @@
     <ul class="breadcrumb-trail">
       <li><a href="/">Home</a></li><li>/</li><li>Suites</li>
     </ul>
-    <p class="breadcrumb-lead">Four distinct accommodation categories uniting vintage elegance, warm tones, and executive modern comfort in Ungwan Rimi, Kaduna.</p>
+    <p class="breadcrumb-lead">Four one-bedroom accommodation tiers uniting vintage elegance, warm tones, and executive modern comfort in Ungwan Rimi, Kaduna.</p>
   </div>
 </section>
 
-<section class="spad" style="padding-top:44px;">
+<section class="spad">
   <div class="container">
-    <!-- Frosted Glass Live Availability Filter -->
-    <form class="panel" action="/rooms" method="get" style="margin-bottom:36px;padding:22px 24px;">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;align-items:end;">
-        <div class="field" style="margin:0;">
-          <label for="rmIn">Check In</label>
-          <input id="rmIn" name="check_in" type="date" data-role="checkin" min="<?= date('Y-m-d') ?>" value="<?= e($checkIn ?: date('Y-m-d', strtotime('+1 day'))) ?>" required>
-        </div>
-        <div class="field" style="margin:0;">
-          <label for="rmOut">Check Out</label>
-          <input id="rmOut" name="check_out" type="date" data-role="checkout" min="<?= date('Y-m-d', strtotime('+1 day')) ?>" value="<?= e($checkOut ?: date('Y-m-d', strtotime('+2 days'))) ?>" required>
-        </div>
-        <div class="field" style="margin:0;">
-          <label for="rmAdults">Adults</label>
-          <select id="rmAdults" name="adults">
-            <?php for ($i = 1; $i <= 4; $i++): ?>
-              <option value="<?= $i ?>" <?= $adults === $i ? 'selected' : '' ?>><?= $i ?> Adult<?= $i > 1 ? 's' : '' ?></option>
-            <?php endfor; ?>
-          </select>
-        </div>
-        <div class="field" style="margin:0;">
-          <label for="rmChildren">Children</label>
-          <select id="rmChildren" name="children">
-            <?php for ($i = 0; $i <= 3; $i++): ?>
-              <option value="<?= $i ?>" <?= $children === $i ? 'selected' : '' ?>><?= $i ?> Child<?= $i !== 1 ? 'ren' : '' ?></option>
-            <?php endfor; ?>
-          </select>
-        </div>
-        <button class="btn btn-primary" type="submit">Check Availability</button>
-      </div>
-    </form>
-
-    <?php if ($searchResult && !$searchResult['ok']): ?>
-      <div class="alert alert-error"><?= e($searchResult['error']) ?></div>
-    <?php elseif ($searchResult && $searchResult['ok']): ?>
-      <div class="alert alert-info">
-        Showing live suite availability for <strong><?= e(format_date_human($checkIn)) ?></strong> to <strong><?= e(format_date_human($checkOut)) ?></strong> (<?= $adults + $children ?> guest(s)).
-      </div>
-    <?php endif; ?>
-
-    <!-- Sona Boxed Glass Room Cards with 4-Row Spec Tables -->
-    <div class="rooms-boxed-grid">
-      <?php
-      $list = ($searchResult && $searchResult['ok']) ? $searchResult['rooms'] : array_map(fn($r) => ['category' => $r, 'available_count' => $r['unit_count'], 'pricing' => null, 'fits_guests' => true], $rooms);
-      foreach ($list as $item):
-        $r = $item['category'];
-        $avail = (int)$item['available_count'];
-        $feats = json_decode((string)$r['amenities_json'], true) ?: [];
-        $pricing = $item['pricing'];
+    <div class="suites-showcase-grid">
+      <?php foreach ($rooms as $r):
+        $photos = $roomPhotosByCat[(int)$r['id']] ?? [];
+        if (empty($photos)) {
+            $photos = [[
+                'id'       => (int)$r['primary_media_id'],
+                'title'    => $r['name'],
+                'alt_text' => $r['name'],
+            ]];
+        }
+        $firstUrl = MediaManager::url((int)$photos[0]['id']);
+        $firstCap = $photos[0]['alt_text'] ?: $r['name'];
       ?>
-        <article class="room-boxed-card">
-          <a href="/rooms/<?= e($r['slug']) ?>" class="room-boxed-photo">
-            <?= MediaManager::pictureTag((int)$r['primary_media_id'], $r['name']) ?>
-            <?php if ($searchResult && $searchResult['ok'] && $avail <= 0): ?>
-              <span class="room-avail-badge" style="color:var(--danger);">Unavailable for Dates</span>
+        <article class="suite-gallery-card">
+          <div class="suite-stage" data-lightbox-src="<?= e($firstUrl) ?>" data-lightbox-caption="<?= e($firstCap) ?>">
+            <img class="suite-stage-img" src="<?= e($firstUrl) ?>" alt="<?= e($firstCap) ?>" loading="lazy">
+            <?php if (count($photos) > 1): ?>
+              <button type="button" class="suite-nav-btn suite-nav-prev" aria-label="Previous photo of <?= e($r['name']) ?>">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="suite-nav-btn suite-nav-next" aria-label="Next photo of <?= e($r['name']) ?>">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+              <span class="suite-photo-count">1 / <?= count($photos) ?></span>
             <?php endif; ?>
-          </a>
-          <div class="room-boxed-body">
-            <h3><a href="/rooms/<?= e($r['slug']) ?>" style="text-decoration:none;"><?= e($r['name']) ?></a></h3>
-            <div class="room-boxed-price"><?= e(money($r['base_rate'])) ?> <span>/ per night</span></div>
-            <p style="font-size:15px;margin-bottom:10px;"><?= e($r['short_description']) ?></p>
+          </div>
 
-            <table class="sona-spec-table">
-              <tbody>
-                <tr><td class="r-o">Size:</td><td><?= (int)$r['room_size_sqm'] ?> sqm</td></tr>
-                <tr><td class="r-o">Capacity:</td><td>Max <?= (int)$r['max_occupancy'] ?> guests</td></tr>
-                <tr><td class="r-o">Bed:</td><td><?= e($r['bed_configuration']) ?></td></tr>
-                <tr><td class="r-o">Inclusions:</td><td><?= e(implode(', ', $feats)) ?></td></tr>
-              </tbody>
-            </table>
+          <?php if (count($photos) > 1): ?>
+            <div class="suite-thumb-strip" role="list" aria-label="<?= e($r['name']) ?> photographs">
+              <?php foreach ($photos as $pIdx => $p):
+                $fullSrc = MediaManager::url((int)$p['id']);
+                $thumbSrc = MediaManager::url((int)$p['id'], true);
+                $pCap = $p['title'] ?: $r['name'];
+              ?>
+                <button type="button" class="suite-thumb-btn <?= $pIdx === 0 ? 'active' : '' ?>"
+                  data-full-src="<?= e($fullSrc) ?>"
+                  data-caption="<?= e($pCap) ?>"
+                  aria-label="View <?= e($pCap) ?>">
+                  <img src="<?= e($thumbSrc) ?>" alt="<?= e($pCap) ?>" loading="lazy">
+                </button>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
 
-            <?php if ($pricing && $pricing['ok']): ?>
-              <div class="rate-summary" style="margin:0 0 18px;">
-                <div class="rate-row" style="border:none;"><span><?= (int)$pricing['nights'] ?> night(s) stay total</span><strong><?= e(money($pricing['total_amount'])) ?></strong></div>
-              </div>
-            <?php endif; ?>
-
-            <div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
-              <a class="primary-btn" href="/rooms/<?= e($r['slug']) ?>">More Details</a>
-              <?php if ($avail > 0 && $item['fits_guests']): ?>
-                <a class="btn btn-primary btn-sm" href="/reservations?suite=<?= (int)$r['id'] ?>&check_in=<?= e($checkIn) ?>&check_out=<?= e($checkOut) ?>&adults=<?= $adults ?>&children=<?= $children ?>">Book This Suite</a>
-              <?php else: ?>
-                <a class="btn btn-gold-outline btn-sm" href="/reservations?suite=<?= (int)$r['id'] ?>">Check Other Dates</a>
-              <?php endif; ?>
+          <div class="suite-card-body">
+            <div class="suite-card-head">
+              <h3><?= e($r['name']) ?></h3>
+              <div class="suite-card-price"><?= e(money($r['base_rate'])) ?> <span>/ night</span></div>
+            </div>
+            <p><?= e($r['short_description']) ?></p>
+            <div class="suite-card-actions">
+              <a class="btn btn-primary btn-sm" href="/reservations?suite=<?= (int)$r['id'] ?>">Book This Suite</a>
+              <a class="primary-btn" href="/rooms/<?= e($r['slug']) ?>">Full Page View</a>
             </div>
           </div>
         </article>

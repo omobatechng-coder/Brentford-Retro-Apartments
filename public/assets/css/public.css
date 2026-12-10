@@ -335,7 +335,7 @@ a { color: inherit; }
 }
 .hero-grid {
   position: relative; z-index: 4;
-  display: grid; grid-template-columns: 1.15fr 380px; gap: 56px; align-items: center;
+  display: block; max-width: 740px;
 }
 .hero-text-slide { display: none; }
 .hero-text-slide.active { display: block; animation: fadeUp 0.6s var(--ease); }
@@ -808,6 +808,145 @@ a { color: inherit; }
 .cookie-bar.show { display: block; }
 .cookie-actions { display: flex; gap: 10px; margin-top: 12px; }
 
+/* ---------- All-In-One Interactive Suite Photo Gallery Cards (Homepage & Suites) ---------- */
+.suites-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+.suite-gallery-card {
+  background: var(--glass-card-strong);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.suite-gallery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 56px rgba(24, 18, 15, 0.13);
+}
+.suite-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--charcoal);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.suite-stage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s var(--ease);
+}
+.suite-stage:hover .suite-stage-img { transform: scale(1.03); }
+.suite-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(24, 19, 16, 0.52);
+  backdrop-filter: blur(10px);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.suite-nav-btn:hover { background: var(--burgundy); border-color: var(--burgundy); }
+.suite-nav-prev { left: 12px; }
+.suite-nav-next { right: 12px; }
+.suite-photo-count {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(24, 19, 16, 0.64);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.suite-thumb-strip {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.suite-thumb-btn {
+  flex: 0 0 76px;
+  height: 52px;
+  padding: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: var(--charcoal);
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
+}
+.suite-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.suite-thumb-btn:hover { opacity: 1; }
+.suite-thumb-btn.active { opacity: 1; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+
+.suite-card-body {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.suite-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.suite-card-head h3 { font-size: 25px; color: var(--ink); }
+.suite-card-price {
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 600;
+  color: var(--burgundy);
+  white-space: nowrap;
+}
+.suite-card-price span {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.suite-card-body p {
+  font-size: 15px;
+  color: var(--body);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+.suite-card-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
 /* ---------- Multi-Device Responsive Breakpoints (1920 -> 360px) ---------- */
 @media (max-width: 1180px) {
   .hp-room-grid { grid-template-columns: repeat(2, 1fr); }
@@ -816,8 +955,8 @@ a { color: inherit; }
 @media (max-width: 991px) {
   .top-nav, .mainmenu { display: none; }
   .canvas-open { display: inline-flex; }
-  .hero-section { padding: 48px 0 68px; min-height: auto; }
-  .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+  .hero-section { padding: 48px 0 68px; min-height: 520px; }
+  .suites-showcase-grid { grid-template-columns: 1fr; }
   .about-grid, .contact-grid, .detail-layout { grid-template-columns: 1fr; gap: 32px; }
   .services-grid { grid-template-columns: repeat(2, 1fr); }
   .ed-card, .ed-card.wide { grid-column: span 6; height: 340px; }
@@ -836,6 +975,8 @@ a { color: inherit; }
     grid-template-columns: 1fr;
   }
   .hp-room-item { height: 460px; }
+  .suite-thumb-btn { flex: 0 0 64px; height: 46px; }
+  .suite-card-body { padding: 18px 18px 20px; }
   /* Show room details cleanly on touch screens without requiring hover */
   .hr-details-reveal { max-height: 280px; opacity: 1; margin-top: 12px; }
   .ed-card, .ed-card.wide { grid-column: span 12; height: 300px; }

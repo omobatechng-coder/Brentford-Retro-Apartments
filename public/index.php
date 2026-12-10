@@ -253,6 +253,14 @@ if ($route === '' || $route === 'home') {
 
     $sections   = Database::fetchAll('SELECT * FROM homepage_sections WHERE is_published = 1 ORDER BY sort_order ASC, id ASC');
     $rooms      = Database::fetchAll('SELECT * FROM room_categories WHERE is_published = 1 ORDER BY sort_order ASC, id ASC');
+    $allRoomPhotos = Database::fetchAll(
+        'SELECT rp.category_id, m.* FROM room_photos rp JOIN media_library m ON m.id = rp.media_id
+         WHERE m.is_visible = 1 ORDER BY rp.category_id ASC, rp.is_primary DESC, rp.sort_order ASC'
+    );
+    $roomPhotosByCat = [];
+    foreach ($allRoomPhotos as $rp) {
+        $roomPhotosByCat[(int)$rp['category_id']][] = $rp;
+    }
     $amenities  = Database::fetchAll('SELECT * FROM amenities WHERE is_active = 1 ORDER BY sort_order ASC, id ASC');
     $gallery    = Database::fetchAll(
         'SELECT g.*, m.title, m.alt_text, m.filename FROM gallery_items g
@@ -268,6 +276,7 @@ if ($route === '' || $route === 'home') {
         'heroBackgrounds' => $heroBackgrounds,
         'sections'        => $sections,
         'rooms'           => $rooms,
+        'roomPhotosByCat' => $roomPhotosByCat,
         'amenities'       => $amenities,
         'gallery'         => $gallery,
     ]);
@@ -283,34 +292,21 @@ if ($route === 'about') {
 }
 
 if ($route === 'rooms') {
-    $checkIn  = (string)($_GET['check_in'] ?? '');
-    $checkOut = (string)($_GET['check_out'] ?? '');
-    $adults   = max(1, (int)($_GET['adults'] ?? 1));
-    $children = max(0, (int)($_GET['children'] ?? 0));
-    $searchResult = null;
-
-    if ($checkIn !== '' && $checkOut !== '') {
-        $searchResult = ReservationEngine::searchAvailability($checkIn, $checkOut, $adults, $children);
-    }
     $rooms = Database::fetchAll('SELECT * FROM room_categories WHERE is_published = 1 ORDER BY sort_order ASC, id ASC');
-    foreach ($rooms as &$r) {
-        $r['unit_count'] = (int)Database::fetchColumn(
-            "SELECT COUNT(*) FROM physical_rooms WHERE category_id = ? AND is_bookable = 1 AND status NOT IN ('maintenance','out_of_service')",
-            [$r['id']],
-            0
-        );
+    $allRoomPhotos = Database::fetchAll(
+        'SELECT rp.category_id, m.* FROM room_photos rp JOIN media_library m ON m.id = rp.media_id
+         WHERE m.is_visible = 1 ORDER BY rp.category_id ASC, rp.is_primary DESC, rp.sort_order ASC'
+    );
+    $roomPhotosByCat = [];
+    foreach ($allRoomPhotos as $rp) {
+        $roomPhotosByCat[(int)$rp['category_id']][] = $rp;
     }
-    unset($r);
 
     render_public('rooms.php', [
-        'pageKey'      => 'rooms',
-        'seo'          => Settings::seo('rooms'),
-        'rooms'        => $rooms,
-        'searchResult' => $searchResult,
-        'checkIn'      => $checkIn,
-        'checkOut'     => $checkOut,
-        'adults'       => $adults,
-        'children'     => $children,
+        'pageKey'         => 'rooms',
+        'seo'             => Settings::seo('rooms'),
+        'rooms'           => $rooms,
+        'roomPhotosByCat' => $roomPhotosByCat,
     ]);
 }
 
@@ -351,8 +347,8 @@ if ($route === 'reservations') {
     $adults   = max(1, (int)($_GET['adults'] ?? 1));
     $children = max(0, (int)($_GET['children'] ?? 0));
     $selectedCatId = (int)($_GET['suite'] ?? 0);
+    $rooms = Database::fetchAll('SELECT * FROM room_categories WHERE is_published = 1 ORDER BY sort_order ASC, id ASC');
 
-    $search = ReservationEngine::searchAvailability($checkIn, $checkOut, $adults, $children, false, false, '');
     render_public('reservations.php', [
         'pageKey'       => 'reservations',
         'seo'           => Settings::seo('reservations'),
@@ -361,7 +357,7 @@ if ($route === 'reservations') {
         'adults'        => $adults,
         'children'      => $children,
         'selectedCatId' => $selectedCatId,
-        'search'        => $search,
+        'rooms'         => $rooms,
     ]);
 }
 

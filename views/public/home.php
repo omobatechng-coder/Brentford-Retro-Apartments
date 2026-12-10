@@ -12,7 +12,7 @@ $phoneDisplay   = Settings::get('phone_display', '0905 555 0267');
 $bgList         = !empty($heroBackgrounds) ? $heroBackgrounds : array_map(fn($s) => ['media_id' => (int)$s['media_id'], 'alt' => $s['headline']], $heroSlides);
 ?>
 
-<!-- SONA HERO SECTION: Full-Bleed Dynamic Real-Photo Slider + Floating Apple Glass Booking Card -->
+<!-- FULL-BLEED DYNAMIC REAL-PHOTO HERO SHOWCASE (Booking Form Placed Cleanly at Bottom) -->
 <section class="hero-section" aria-label="Featured property showcase">
   <div class="hero-slides">
     <?php foreach ($bgList as $i => $bg): ?>
@@ -40,48 +40,14 @@ $bgList         = !empty($heroBackgrounds) ? $heroBackgrounds : array_map(fn($s)
           <?php endif; ?>
           <div class="hero-links">
             <?php if (!empty($slide['cta_primary_text'])): ?>
-              <a class="primary-btn primary-btn-light" href="<?= e($slide['cta_primary_url'] ?: '/rooms') ?>"><?= e($slide['cta_primary_text']) ?></a>
+              <a class="primary-btn primary-btn-light" href="<?= e($slide['cta_primary_url'] ?: '#suites') ?>"><?= e($slide['cta_primary_text']) ?></a>
             <?php endif; ?>
             <?php if (!empty($slide['cta_secondary_text'])): ?>
-              <a class="btn btn-glass btn-sm" href="<?= e($slide['cta_secondary_url'] ?: '/reservations') ?>"><?= e($slide['cta_secondary_text']) ?></a>
+              <a class="btn btn-glass btn-sm" href="<?= e($slide['cta_secondary_url'] ?: '#book') ?>"><?= e($slide['cta_secondary_text']) ?></a>
             <?php endif; ?>
           </div>
         </div>
       <?php endforeach; ?>
-    </div>
-
-    <!-- Sona Right-Side Booking Card with Apple Liquid Glassmorphism -->
-    <div class="glass-booking-card">
-      <h2>Booking Your Stay</h2>
-      <form action="/reservations" method="get" aria-label="Check suite availability">
-        <div class="gb-field">
-          <label for="hbCheckIn">Check In:</label>
-          <input id="hbCheckIn" name="check_in" type="date" data-role="checkin" min="<?= date('Y-m-d') ?>" value="<?= e($todayTomorrow) ?>" required>
-        </div>
-        <div class="gb-field">
-          <label for="hbCheckOut">Check Out:</label>
-          <input id="hbCheckOut" name="check_out" type="date" data-role="checkout" min="<?= e($todayTomorrow) ?>" value="<?= e($dayAfter) ?>" required>
-        </div>
-        <div class="gb-field">
-          <label for="hbGuests">Guests:</label>
-          <select id="hbGuests" name="adults">
-            <option value="1">1 Adult</option>
-            <option value="2" selected>2 Adults</option>
-            <option value="3">3 Adults</option>
-            <option value="4">4 Adults</option>
-          </select>
-        </div>
-        <div class="gb-field">
-          <label for="hbSuite">Preferred Suite:</label>
-          <select id="hbSuite" name="suite">
-            <option value="">All Suites</option>
-            <?php foreach ($rooms as $r): ?>
-              <option value="<?= (int)$r['id'] ?>"><?= e($r['name']) ?> (<?= e(money($r['base_rate'])) ?>/night)</option>
-            <?php endforeach; ?>
-          </select>
-        </div>
-        <button class="gb-submit" type="submit">Check Availability</button>
-      </form>
     </div>
   </div>
 
@@ -119,7 +85,7 @@ $bgList         = !empty($heroBackgrounds) ? $heroBackgrounds : array_map(fn($s)
     </section>
 
   <?php elseif ($key === 'about'): ?>
-    <!-- Sona About Us: 2-Column Split with Dual Portrait Photographs -->
+    <!-- About Us: 2-Column Split with Dual Real Photographs -->
     <section class="spad" id="about">
       <div class="container about-grid">
         <div class="about-text">
@@ -140,72 +106,99 @@ $bgList         = !empty($heroBackgrounds) ? $heroBackgrounds : array_map(fn($s)
             <?= MediaManager::pictureTag($aboutMedia1, 'Reception at ' . $hotelName) ?>
           </div>
           <div class="about-pic-frame">
-            <?= MediaManager::pictureTag($aboutMedia2, 'Vintage suite interior at ' . $hotelName) ?>
+            <?= MediaManager::pictureTag($aboutMedia2, 'Suite interior at ' . $hotelName) ?>
           </div>
         </div>
       </div>
     </section>
 
   <?php elseif ($key === 'amenities'): ?>
-    <!-- Sona Services / Amenities: 3-Column Frosted Glass Grid with Minimal Line Icons -->
+    <!-- Services / Amenities: 3-Column Frosted Glass Grid with Minimal Line Icons -->
     <section class="spad services-section" id="amenities">
       <div class="container">
         <div class="section-title">
-          <span><?= e($sec['eyebrow'] ?: 'Executive Modern Amenities') ?></span>
+          <span><?= e($sec['eyebrow'] ?: 'What We Offer') ?></span>
           <h2><?= e($sec['heading'] ?: 'Everything You Need, Done Beautifully') ?></h2>
           <?php if (!empty($sec['subheading'])): ?><p><?= e($sec['subheading']) ?></p><?php endif; ?>
         </div>
         <div class="services-grid">
-          <?php foreach ($amenities as $a): ?>
+          <?php foreach ($amenities as $am): ?>
             <article class="service-item">
-              <div class="service-icon"><?= app_icon($a['icon_key']) ?></div>
-              <h3><?= e($a['name']) ?></h3>
-              <p><?= e($a['short_description']) ?></p>
+              <div class="service-icon"><?= app_icon((string)$am['icon_key']) ?></div>
+              <h3><?= e($am['name']) ?></h3>
+              <p><?= e($am['short_description']) ?></p>
             </article>
           <?php endforeach; ?>
+        </div>
+        <div style="text-align:center;margin-top:38px;">
+          <a class="primary-btn" href="/amenities">Explore All Facilities</a>
         </div>
       </div>
     </section>
 
   <?php elseif ($key === 'rooms'): ?>
-    <!-- Sona Full-Width 4-Column Edge-to-Edge Room Showcase with Frosted Glass Hover Reveal -->
-    <section class="spad" id="suites" style="padding-top:40px;">
+    <!-- All-In-One Interactive Suite Galleries Right on the Main Page (No Size/Capacity/Bed/Features Clutter) -->
+    <section class="spad spad-cream" id="suites">
       <div class="container">
         <div class="section-title">
           <span><?= e($sec['eyebrow'] ?: 'Accommodation') ?></span>
           <h2><?= e($sec['heading'] ?: 'Our Signature Suites') ?></h2>
           <?php if (!empty($sec['subheading'])): ?><p><?= e($sec['subheading']) ?></p><?php endif; ?>
         </div>
-      </div>
-      <div class="hp-room-section">
-        <div class="hp-room-grid">
+
+        <div class="suites-showcase-grid">
           <?php foreach ($rooms as $r):
-            $feats = json_decode((string)$r['amenities_json'], true) ?: [];
-            $servicesSummary = implode(', ', array_slice($feats, 0, 3));
+            $photos = $roomPhotosByCat[(int)$r['id']] ?? [];
+            if (empty($photos)) {
+                $photos = [[
+                    'id'       => (int)$r['primary_media_id'],
+                    'title'    => $r['name'],
+                    'alt_text' => $r['name'],
+                ]];
+            }
+            $firstUrl = MediaManager::url((int)$photos[0]['id']);
+            $firstCap = $photos[0]['alt_text'] ?: $r['name'];
           ?>
-            <article class="hp-room-item">
-              <div class="hp-room-bg">
-                <?= MediaManager::pictureTag((int)$r['primary_media_id'], $r['name']) ?>
+            <article class="suite-gallery-card">
+              <div class="suite-stage" data-lightbox-src="<?= e($firstUrl) ?>" data-lightbox-caption="<?= e($firstCap) ?>">
+                <img class="suite-stage-img" src="<?= e($firstUrl) ?>" alt="<?= e($firstCap) ?>" loading="lazy">
+                <?php if (count($photos) > 1): ?>
+                  <button type="button" class="suite-nav-btn suite-nav-prev" aria-label="Previous photo of <?= e($r['name']) ?>">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                  </button>
+                  <button type="button" class="suite-nav-btn suite-nav-next" aria-label="Next photo of <?= e($r['name']) ?>">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                  </button>
+                  <span class="suite-photo-count">1 / <?= count($photos) ?></span>
+                <?php endif; ?>
               </div>
-              <div class="hp-room-scrim"></div>
-              <div class="hr-glass-panel">
-                <h3><?= e($r['name']) ?></h3>
-                <div class="hr-price"><?= e(money($r['base_rate'])) ?> <span>/ per night</span></div>
-                <div class="hr-details-reveal">
-                  <table class="hr-spec-table">
-                    <tbody>
-                      <tr><td class="r-o">Size:</td><td><?= (int)$r['room_size_sqm'] ?> sqm</td></tr>
-                      <tr><td class="r-o">Capacity:</td><td>Max <?= (int)$r['max_occupancy'] ?> guests</td></tr>
-                      <tr><td class="r-o">Bed:</td><td><?= e($r['bed_configuration']) ?></td></tr>
-                      <?php if ($servicesSummary !== ''): ?>
-                        <tr><td class="r-o">Features:</td><td><?= e($servicesSummary) ?></td></tr>
-                      <?php endif; ?>
-                    </tbody>
-                  </table>
-                  <div class="hr-actions">
-                    <a class="primary-btn primary-btn-light" href="/rooms/<?= e($r['slug']) ?>">More Details</a>
-                    <a class="btn btn-primary btn-sm" href="/reservations?suite=<?= (int)$r['id'] ?>">Reserve</a>
-                  </div>
+
+              <?php if (count($photos) > 1): ?>
+                <div class="suite-thumb-strip" role="list" aria-label="<?= e($r['name']) ?> photographs">
+                  <?php foreach ($photos as $pIdx => $p):
+                    $fullSrc = MediaManager::url((int)$p['id']);
+                    $thumbSrc = MediaManager::url((int)$p['id'], true);
+                    $pCap = $p['title'] ?: $r['name'];
+                  ?>
+                    <button type="button" class="suite-thumb-btn <?= $pIdx === 0 ? 'active' : '' ?>"
+                      data-full-src="<?= e($fullSrc) ?>"
+                      data-caption="<?= e($pCap) ?>"
+                      aria-label="View <?= e($pCap) ?>">
+                      <img src="<?= e($thumbSrc) ?>" alt="<?= e($pCap) ?>" loading="lazy">
+                    </button>
+                  <?php endforeach; ?>
+                </div>
+              <?php endif; ?>
+
+              <div class="suite-card-body">
+                <div class="suite-card-head">
+                  <h3><?= e($r['name']) ?></h3>
+                  <div class="suite-card-price"><?= e(money($r['base_rate'])) ?> <span>/ night</span></div>
+                </div>
+                <p><?= e($r['short_description']) ?></p>
+                <div class="suite-card-actions">
+                  <a class="btn btn-primary btn-sm" href="#book" data-book-suite="<?= (int)$r['id'] ?>">Book This Suite</a>
+                  <a class="primary-btn" href="/rooms/<?= e($r['slug']) ?>">Full Page View</a>
                 </div>
               </div>
             </article>
@@ -215,7 +208,7 @@ $bgList         = !empty($heroBackgrounds) ? $heroBackgrounds : array_map(fn($s)
     </section>
 
   <?php elseif ($key === 'gallery' && !empty($gallery)): ?>
-    <!-- Sona Asymmetric 2-Row Editorial Photo Grid (Row 1: 3 Cards; Row 2: Wide 2/3 + 1/3 Card) -->
+    <!-- Asymmetric 2-Row Editorial Photo Grid -->
     <section class="spad" id="gallery">
       <div class="container">
         <div class="section-title">
@@ -287,24 +280,86 @@ $bgList         = !empty($heroBackgrounds) ? $heroBackgrounds : array_map(fn($s)
     </section>
 
   <?php elseif ($key === 'contact_cta'): ?>
+    <!-- SINGLE GENERAL ONE-STEP BOOKING FORM AT THE BOTTOM -> SENDS STRAIGHT TO WHATSAPP -->
     <section class="spad" id="book">
       <div class="container">
-        <div class="panel contact-grid" style="align-items:center;">
-          <div>
-            <span style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;"><?= e($sec['eyebrow'] ?: 'Reservations') ?></span>
-            <h2 style="font-size:clamp(1.8rem,3vw,2.35rem);margin-bottom:12px;"><?= e($sec['heading'] ?: 'Book Your Stay') ?></h2>
-            <p style="margin-bottom:22px;"><?= e($sec['subheading'] ?: 'Reach out to reserve your suite or plan an event. Our team responds promptly day or night.') ?></p>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;">
-              <a class="btn btn-primary" href="/reservations">Reserve Online Now</a>
-              <a class="btn btn-whatsapp" href="https://wa.me/<?= e(wa_digits($waNumber)) ?>" target="_blank" rel="noopener">WhatsApp <?= e($waDisplay) ?></a>
+        <div class="section-title" style="margin-bottom:40px;">
+          <span><?= e($sec['eyebrow'] ?: 'Direct Reservations') ?></span>
+          <h2><?= e($sec['heading'] ?: 'Book Your Stay') ?></h2>
+          <p><?= e($sec['subheading'] ?: 'Complete your reservation request below in one simple step and send it straight to our WhatsApp desk for confirmation.') ?></p>
+        </div>
+
+        <div class="contact-grid" style="align-items:start;">
+          <form class="glass-booking-card" method="post" action="/reservations" data-live-quote>
+            <?= csrf_field() ?>
+            <input type="text" name="website_hp" style="display:none" tabindex="-1" autocomplete="off">
+
+            <div class="field">
+              <label for="homeBookSuite">Preferred Suite</label>
+              <select id="homeBookSuite" name="room_category_id" required>
+                <?php foreach ($rooms as $r): ?>
+                  <option value="<?= (int)$r['id'] ?>"><?= e($r['name']) ?>: <?= e(money($r['base_rate'])) ?> / night</option>
+                <?php endforeach; ?>
+              </select>
             </div>
-          </div>
-          <div style="background:rgba(246,240,230,0.65);border:1px solid var(--line);border-radius:12px;padding:24px;">
-            <span style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px;">24/7 Concierge Desk</span>
-            <p style="font-size:15px;color:var(--ink);margin-bottom:10px;"><strong><?= e($address) ?></strong></p>
-            <p style="font-size:14.5px;color:var(--muted);margin-bottom:10px;">Telephone: <a href="tel:<?= e($phoneNumber) ?>" style="color:var(--burgundy);text-decoration:none;font-weight:600;"><?= e($phoneDisplay) ?></a><br>WhatsApp: <a href="https://wa.me/<?= e(wa_digits($waNumber)) ?>" target="_blank" rel="noopener" style="color:var(--burgundy);text-decoration:none;font-weight:600;"><?= e($waDisplay) ?></a></p>
-            <p style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">Check-in from <?= e(Settings::get('checkin_time', '1:00 PM')) ?> | Check-out by <?= e(Settings::get('checkout_time', '12:00 PM')) ?></p>
-            <a class="primary-btn" href="/contact">Contact Reservations Desk</a>
+
+            <div class="form-grid">
+              <div class="field"><label for="hbIn">Check In</label><input id="hbIn" name="check_in_date" type="date" data-role="checkin" min="<?= date('Y-m-d') ?>" value="<?= e($todayTomorrow) ?>" required></div>
+              <div class="field"><label for="hbOut">Check Out</label><input id="hbOut" name="check_out_date" type="date" data-role="checkout" min="<?= e($todayTomorrow) ?>" value="<?= e($dayAfter) ?>" required></div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field"><label for="hbAdults">Adults</label>
+                <select id="hbAdults" name="adults">
+                  <option value="1">1 Adult</option>
+                  <option value="2" selected>2 Adults</option>
+                  <option value="3">3 Adults</option>
+                  <option value="4">4 Adults</option>
+                </select>
+              </div>
+              <div class="field"><label for="hbChildren">Children</label>
+                <select id="hbChildren" name="children">
+                  <option value="0" selected>0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="rate-summary" data-quote-output></div>
+
+            <div class="field"><label for="hbName">Full Name</label><input id="hbName" name="full_name" type="text" placeholder="Your full name" required></div>
+            <div class="form-grid">
+              <div class="field"><label for="hbPhone">Telephone / WhatsApp</label><input id="hbPhone" name="phone" type="tel" placeholder="0812 000 0000" required></div>
+              <div class="field"><label for="hbEmail">Email Address (Optional)</label><input id="hbEmail" name="email" type="email" placeholder="Optional"></div>
+            </div>
+            <div class="field"><label for="hbReq">Special Requests</label><textarea id="hbReq" name="special_requests" rows="2" placeholder="Late arrival or preferences"></textarea></div>
+
+            <button class="gb-submit" type="submit">Book &amp; Send via WhatsApp</button>
+            <p style="font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center;">Saves your booking reference and opens WhatsApp (<?= e($waDisplay) ?>) with your pre-filled reservation request.</p>
+          </form>
+
+          <div class="panel" style="padding:32px;">
+            <span style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;">24/7 Hospitality Desk</span>
+            <h3 style="font-size:26px;margin-bottom:14px;">Instant WhatsApp Confirmation</h3>
+            <p style="font-size:15px;color:var(--muted);margin-bottom:24px;">Every booking request submitted here generates an official Booking Reference and opens WhatsApp directly to our reservations desk so our team can confirm your suite right away.</p>
+            <div class="info-row">
+              <div class="info-badge"><?= app_icon('whatsapp') ?></div>
+              <div><strong>WhatsApp Desk</strong><span><a href="https://wa.me/<?= e(wa_digits($waNumber)) ?>" target="_blank" rel="noopener"><?= e($waDisplay) ?></a></span></div>
+            </div>
+            <div class="info-row">
+              <div class="info-badge"><?= app_icon('phone') ?></div>
+              <div><strong>Direct Telephone</strong><span><a href="tel:<?= e($phoneNumber) ?>"><?= e($phoneDisplay) ?></a></span></div>
+            </div>
+            <div class="info-row">
+              <div class="info-badge"><?= app_icon('map') ?></div>
+              <div><strong>Official Address</strong><span><?= e($address) ?></span></div>
+            </div>
+            <div class="info-row">
+              <div class="info-badge"><?= app_icon('clock') ?></div>
+              <div><strong>Check-in &amp; Check-out</strong><span>Check-in from <?= e(Settings::get('checkin_time', '1:00 PM')) ?> | Check-out by <?= e(Settings::get('checkout_time', '12:00 PM')) ?></span></div>
+            </div>
           </div>
         </div>
       </div>

@@ -202,6 +202,69 @@
     });
   });
 
+  // All-In-One Inline Suite Photo Gallery Cards (Homepage & Suites Page)
+  document.querySelectorAll('.suite-gallery-card').forEach(card => {
+    const mainImg = card.querySelector('.suite-stage-img');
+    const stageWrap = card.querySelector('.suite-stage');
+    const counterEl = card.querySelector('.suite-photo-count');
+    const thumbs = Array.from(card.querySelectorAll('.suite-thumb-btn'));
+    const prevBtn = card.querySelector('.suite-nav-prev');
+    const nextBtn = card.querySelector('.suite-nav-next');
+    if (!mainImg || thumbs.length === 0) return;
+
+    let current = 0;
+    const showIndex = (nextIdx) => {
+      current = (nextIdx + thumbs.length) % thumbs.length;
+      const btn = thumbs[current];
+      const src = btn.getAttribute('data-full-src') || '';
+      const cap = btn.getAttribute('data-caption') || '';
+      if (src) {
+        mainImg.src = src;
+        mainImg.alt = cap;
+        if (stageWrap) {
+          stageWrap.setAttribute('data-lightbox-src', src);
+          stageWrap.setAttribute('data-lightbox-caption', cap);
+        }
+      }
+      thumbs.forEach((t, i) => t.classList.toggle('active', i === current));
+      if (counterEl) counterEl.textContent = `${current + 1} / ${thumbs.length}`;
+    };
+
+    thumbs.forEach((t, i) => {
+      t.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showIndex(i);
+      });
+    });
+    if (prevBtn) {
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showIndex(current - 1);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showIndex(current + 1);
+      });
+    }
+  });
+
+  // One-Click "Reserve This Suite" -> Selects Suite in Bottom Booking Form & Scrolls Smoothly
+  document.querySelectorAll('[data-book-suite]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const suiteId = btn.getAttribute('data-book-suite');
+      const selectEl = document.getElementById('homeBookSuite');
+      const bookSec = document.getElementById('book');
+      if (suiteId && selectEl && bookSec) {
+        e.preventDefault();
+        selectEl.value = suiteId;
+        selectEl.dispatchEvent(new Event('change'));
+        bookSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
   // NDPA 2023 Cookie Consent Banner
   const cookieBar = document.getElementById('cookieBar');
   if (cookieBar && !localStorage.getItem('brentford_cookie_consent')) {
