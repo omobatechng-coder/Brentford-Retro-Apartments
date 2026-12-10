@@ -20,18 +20,21 @@ INSERT INTO media_library (id, filename, webp_filename, thumb_filename, original
 (1, 'hero-lobby.jpg', 'hero-lobby.webp', 'thumb_hero-lobby.jpg', 'hero-lobby.jpg', 'image/jpeg', 194500, 1600, 900, 'Archived Placeholder Lobby', 'Archived placeholder image', 'archived', 50, 50, 0, 99),
 (2, 'hero-suite.jpg', 'hero-suite.webp', 'thumb_hero-suite.jpg', 'hero-suite.jpg', 'image/jpeg', 185000, 1600, 900, 'Archived Placeholder Suite', 'Archived placeholder image', 'archived', 50, 50, 0, 99),
 (3, 'room-studio.jpg', 'room-studio.webp', 'thumb_room-studio.jpg', 'room-studio.jpg', 'image/jpeg', 69530, 1024, 571, 'Studio Room Bedroom', 'Studio Room at Brentford Retro Apartments featuring queen bed, warm wood headboard, bedside reading lamps and en-suite bathroom', 'rooms', 50, 50, 1, 1),
-(4, 'room-executive.jpg', 'room-executive.webp', 'thumb_room-executive.jpg', 'room-executive.jpg', 'image/jpeg', 164000, 1400, 1050, 'Executive Suite', 'Executive Suite at Brentford Retro Apartments featuring king bed, sitting area and executive work desk', 'rooms_pending', 50, 50, 1, 20),
+(4, 'room-executive.jpg', 'room-executive.webp', 'thumb_room-executive.jpg', 'room-executive.jpg', 'image/jpeg', 58698, 1024, 571, 'Executive Suite Bedroom', 'Executive Suite bedroom at Brentford Retro Apartments featuring king bed, crisp white linens, warm wood headboard and golden drapes', 'rooms', 50, 50, 1, 4),
 (5, 'room-vip.jpg', 'room-vip.webp', 'thumb_room-vip.jpg', 'room-vip.jpg', 'image/jpeg', 200000, 1400, 1050, 'VIP Suite', 'VIP Suite at Brentford Retro Apartments with private lounge and luxury bath access', 'rooms_pending', 50, 50, 1, 21),
 (6, 'room-presidential.jpg', 'room-presidential.webp', 'thumb_room-presidential.jpg', 'room-presidential.jpg', 'image/jpeg', 245000, 1400, 1050, 'Presidential Suite', 'Presidential Suite at Brentford Retro Apartments with sprawling lounge and classic elegance', 'rooms_pending', 50, 50, 1, 22),
 (7, 'cafe-lounge.jpg', 'cafe-lounge.webp', 'thumb_cafe-lounge.jpg', 'cafe-lounge.jpg', 'image/jpeg', 95390, 1024, 571, 'Brentford In-House Cafe Interior', 'In-house cafe interior with warm wood paneling, display shelving, and brass dining tables at Brentford Retro Apartments', 'cafe', 50, 50, 1, 2),
 (8, 'reception-desk.jpg', 'reception-desk.webp', 'thumb_reception-desk.jpg', 'reception-desk.jpg', 'image/jpeg', 74458, 778, 584, 'Front Desk & Reception', 'Modern reception desk with warm wood slat feature wall, ambient circular lighting, and marble floors at Brentford Retro Apartments, Kaduna', 'reception', 50, 50, 1, 3),
 (9, 'luxury-bath.jpg', 'luxury-bath.webp', 'thumb_luxury-bath.jpg', 'luxury-bath.jpg', 'image/jpeg', 171000, 1400, 1050, 'Archived Placeholder Bath', 'Archived placeholder image', 'archived', 50, 50, 0, 99),
 (10, 'brentford-crest.jpg', 'brentford-crest.webp', 'thumb_brentford-crest.jpg', 'brentford-official-logo.jpg', 'image/jpeg', 13015, 442, 331, 'Brentford Official Logo', 'Brentford Retro Apartments official gold brand logo', 'brand', 50, 50, 1, 10),
-(11, 'cafe-seating.jpg', 'cafe-seating.webp', 'thumb_cafe-seating.jpg', 'cafe-seating.jpg', 'image/jpeg', 93776, 1024, 571, 'Brentford Cafe Dining Tables', 'Warm leather armchairs and brass-base dining tables inside Brentford Cafe, Ungwan Rimi, Kaduna', 'cafe', 50, 50, 1, 5),
-(12, 'cafe-banquette.jpg', 'cafe-banquette.webp', 'thumb_cafe-banquette.jpg', 'cafe-banquette.jpg', 'image/jpeg', 84528, 1024, 571, 'Brentford Cafe Lounge Booths', 'Comfortable leather banquette seating inside Brentford Retro Apartments Cafe and Lounge', 'cafe', 50, 50, 1, 6),
-(13, 'room-studio-lounge.jpg', 'room-studio-lounge.webp', 'thumb_room-studio-lounge.jpg', 'room-studio-lounge.jpg', 'image/jpeg', 61552, 1024, 571, 'Studio Room Sitting Area & Smart TV', 'Studio Room lounge corner with plush beige armchairs, nested wooden tables and wall-mounted Smart TV at Brentford Retro Apartments', 'rooms', 50, 50, 1, 4),
-(14, 'room-studio-seating.jpg', 'room-studio-seating.webp', 'thumb_room-studio-seating.jpg', 'room-studio-seating.jpg', 'image/jpeg', 63011, 1024, 571, 'Studio Room Lounge & Sofa Seating', 'Studio Room spacious seating area with twin velvet armchairs, sofa and Smart TV at Brentford Retro Apartments', 'rooms', 50, 50, 1, 7),
-(15, 'room-studio-kitchenette.jpg', 'room-studio-kitchenette.webp', 'thumb_room-studio-kitchenette.jpg', 'room-studio-kitchenette.jpg', 'image/jpeg', 46083, 1024, 571, 'Studio Room Private Kitchenette', 'Studio Room private kitchenette with marble countertop, sink, microwave and electric kettle at Brentford Retro Apartments', 'rooms', 50, 50, 1, 8)
+(11, 'cafe-seating.jpg', 'cafe-seating.webp', 'thumb_cafe-seating.jpg', 'cafe-seating.jpg', 'image/jpeg', 93776, 1024, 571, 'Brentford Cafe Dining Tables', 'Warm leather armchairs and brass-base dining tables inside Brentford Cafe, Ungwan Rimi, Kaduna', 'cafe', 50, 50, 1, 6),
+(12, 'cafe-banquette.jpg', 'cafe-banquette.webp', 'thumb_cafe-banquette.jpg', 'cafe-banquette.jpg', 'image/jpeg', 84528, 1024, 571, 'Brentford Cafe Lounge Booths', 'Comfortable leather banquette seating inside Brentford Retro Apartments Cafe and Lounge', 'cafe', 50, 50, 1, 7),
+(13, 'room-studio-lounge.jpg', 'room-studio-lounge.webp', 'thumb_room-studio-lounge.jpg', 'room-studio-lounge.jpg', 'image/jpeg', 61552, 1024, 571, 'Studio Room Sitting Area & Smart TV', 'Studio Room lounge corner with plush beige armchairs, nested wooden tables and wall-mounted Smart TV at Brentford Retro Apartments', 'rooms', 50, 50, 1, 5),
+(14, 'room-studio-seating.jpg', 'room-studio-seating.webp', 'thumb_room-studio-seating.jpg', 'room-studio-seating.jpg', 'image/jpeg', 63011, 1024, 571, 'Studio Room Lounge & Sofa Seating', 'Studio Room spacious seating area with twin velvet armchairs, sofa and Smart TV at Brentford Retro Apartments', 'rooms', 50, 50, 1, 8),
+(15, 'room-studio-kitchenette.jpg', 'room-studio-kitchenette.webp', 'thumb_room-studio-kitchenette.jpg', 'room-studio-kitchenette.jpg', 'image/jpeg', 46083, 1024, 571, 'Studio Room Private Kitchenette', 'Studio Room private kitchenette with marble countertop, sink, microwave and electric kettle at Brentford Retro Apartments', 'rooms', 50, 50, 1, 9),
+(16, 'room-executive-lounge.jpg', 'room-executive-lounge.webp', 'thumb_room-executive-lounge.jpg', 'room-executive-lounge.jpg', 'image/jpeg', 74330, 1024, 571, 'Executive Suite Chesterfield Lounge', 'Executive Suite private living room with tufted cream Chesterfield sofas, wooden coffee table and Smart TV at Brentford Retro Apartments', 'rooms', 50, 50, 1, 10),
+(17, 'room-executive-sitting.jpg', 'room-executive-sitting.webp', 'thumb_room-executive-sitting.jpg', 'room-executive-sitting.jpg', 'image/jpeg', 67230, 1024, 584, 'Executive Suite Sitting Area & Refreshments', 'Executive Suite sitting room with reclining lounge chair, sofa, Moroccan leather pouf, mini fridge, microwave and kettle', 'rooms', 50, 50, 1, 11),
+(18, 'room-executive-tv.jpg', 'room-executive-tv.webp', 'thumb_room-executive-tv.jpg', 'room-executive-tv.jpg', 'image/jpeg', 66380, 1024, 584, 'Executive Suite Entertainment Lounge', 'Executive Suite lounge showing wall-mounted Smart TV, walnut media console, mini fridge and microwave at Brentford Retro Apartments', 'rooms', 50, 50, 1, 12)
 ON DUPLICATE KEY UPDATE title = VALUES(title), alt_text = VALUES(alt_text), section_tag = VALUES(section_tag), is_visible = VALUES(is_visible), width = VALUES(width), height = VALUES(height), file_size = VALUES(file_size), sort_order = VALUES(sort_order);
 
 -- 3. SITE SETTINGS (Migrated directly from preview NEW.html; 100% Admin Editable)
@@ -163,9 +166,9 @@ ON DUPLICATE KEY UPDATE name = VALUES(name), base_rate = VALUES(base_rate), shor
 -- Room Photos
 INSERT IGNORE INTO room_photos (category_id, media_id, is_primary, sort_order) VALUES
 (1, 3, 1, 1), (1, 13, 0, 2), (1, 14, 0, 3), (1, 15, 0, 4),
-(2, 4, 1, 1), (2, 9, 0, 2), (2, 2, 0, 3),
-(3, 5, 1, 1), (3, 9, 0, 2), (3, 1, 0, 3),
-(4, 6, 1, 1), (4, 9, 0, 2), (4, 5, 0, 3);
+(2, 4, 1, 1), (2, 16, 0, 2), (2, 17, 0, 3), (2, 18, 0, 4),
+(3, 5, 1, 1),
+(4, 6, 1, 1);
 
 -- Physical Room Units (Starter units; confirm exact property inventory in Admin > Rooms)
 INSERT IGNORE INTO physical_rooms (id, category_id, room_number, floor_label, status, is_bookable, notes) VALUES
@@ -183,7 +186,7 @@ INSERT IGNORE INTO amenities (id, name, icon_key, short_description, full_descri
 (1, '24/7 Front Desk', 'concierge', 'Round-the-clock reception and concierge assistance.', 'Round-the-clock reception and concierge assistance at House 1, Queen Amina Road, Ungwan Rimi, Kaduna.', 8, 1, 0, 1, 1),
 (2, 'High-Speed Wi-Fi', 'wifi', 'Fast, secure internet across all rooms and lounges.', 'Fast, secure wireless internet available across all suites, workspaces, and lounges.', 13, 1, 1, 1, 2),
 (3, 'Cafe', 'cafe', 'In-house cafe serving continental breakfast, coffee and light meals daily.', 'In-house cafe serving continental breakfast, freshly brewed coffee and light meals daily.', 7, 1, 0, 1, 3),
-(4, 'Full Air Conditioning', 'climate', 'Individually controlled climate in every suite.', 'Individually controlled air conditioning across every suite and private lounge.', 3, 1, 1, 1, 4),
+(4, 'Full Air Conditioning', 'climate', 'Individually controlled climate in every suite.', 'Individually controlled air conditioning across every suite and private lounge.', 4, 1, 1, 1, 4),
 (5, 'Secure Parking', 'parking', 'Fenced, guarded on-site parking for all guests.', 'Fenced, guarded on-site parking within our Ungwan Rimi premises for all resident guests.', 8, 1, 1, 1, 5),
 (6, 'Housekeeping', 'housekeeping', 'Daily cleaning with crisp linens and vintage touches.', 'Daily cleaning with crisp linens, attentive servicing, and vintage hospitality touches.', 14, 1, 1, 1, 6),
 (7, 'Power Backup', 'power', 'Uninterrupted electricity, day and night.', 'Uninterrupted electricity day and night so every modern comfort remains available.', 11, 1, 1, 1, 7);
@@ -197,13 +200,17 @@ INSERT IGNORE INTO cafe_categories (id, name, description, sort_order, is_active
 -- 9. GALLERY ITEMS (100% Real Uploaded Brentford Photography; managed in Admin)
 INSERT IGNORE INTO gallery_items (id, media_id, category, caption, is_featured, is_visible, sort_order) VALUES
 (1, 8, 'lobby_reception', 'Reception and Front Desk at House 1, Queen Amina Road', 1, 1, 1),
-(2, 3, 'suites', 'Studio Room: Queen Bed, Wood Headboard and En-Suite Bath', 1, 1, 2),
+(2, 4, 'suites', 'Executive Suite: King Bed, Warm Headboard and Golden Drapes', 1, 1, 2),
 (3, 7, 'cafe_lounge', 'In-House Cafe Interior: Warm Wood Paneling and Dining Lounge', 1, 1, 3),
-(4, 13, 'suites', 'Studio Room: Plush Armchairs and Smart TV Lounge', 1, 1, 4),
-(5, 11, 'cafe_lounge', 'Brentford Cafe: Brass Pedestal Tables and Leather Armchairs', 1, 1, 5),
-(6, 12, 'cafe_lounge', 'Brentford Cafe: Cozy Leather Banquette Seating', 0, 1, 6),
-(7, 14, 'suites', 'Studio Room: Spacious Twin-Armchair and Sofa Seating', 0, 1, 7),
-(8, 15, 'suites', 'Studio Room: Private Kitchenette with Microwave and Kettle', 0, 1, 8);
+(4, 16, 'suites', 'Executive Suite: Private Chesterfield Lounge and Smart TV', 1, 1, 4),
+(5, 3, 'suites', 'Studio Room: Queen Bed, Wood Headboard and En-Suite Bath', 1, 1, 5),
+(6, 11, 'cafe_lounge', 'Brentford Cafe: Brass Pedestal Tables and Leather Armchairs', 0, 1, 6),
+(7, 12, 'cafe_lounge', 'Brentford Cafe: Cozy Leather Banquette Seating', 0, 1, 7),
+(8, 17, 'suites', 'Executive Suite: Reclining Lounge Chair and Refreshment Corner', 0, 1, 8),
+(9, 18, 'suites', 'Executive Suite: Entertainment Console and Sitting Area', 0, 1, 9),
+(10, 13, 'suites', 'Studio Room: Plush Armchairs and Smart TV Lounge', 0, 1, 10),
+(11, 14, 'suites', 'Studio Room: Spacious Twin-Armchair and Sofa Seating', 0, 1, 11),
+(12, 15, 'suites', 'Studio Room: Private Kitchenette with Microwave and Kettle', 0, 1, 12);
 
 -- 11. WEBSITE CMS PAGES
 INSERT IGNORE INTO website_pages (slug, title, subtitle, hero_media_id, body_html, is_published) VALUES
